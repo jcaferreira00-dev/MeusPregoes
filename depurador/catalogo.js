@@ -14,6 +14,10 @@
     pdf: 'Proposta (PDF)', conf: 'Config e dados', sync: 'Nuvem e aplicativo', cod: 'Código interno',
   };
 
+  F('autofit-texto', AR.cod, 4, 'manter', 'Texto que não sai do bloco',
+    `Número ou texto numa linha só que passaria da borda do cartão diminui a letra só o necessário para caber (e volta ao tamanho normal quando sobra espaço). Não mexe em texto que quebra linha, campos de digitação nem áreas que rolam para o lado. Mesmo código em todos os apps do João.`,
+    { ev: ['__autoFit', 'data-fit-orig'], para: 'Manter.' });
+
   F('ganhos-topo', AR.item, 4, 'manter', 'Itens ganhos no topo da página do pregão',
     `Na página do pregão, os itens ganhos (Venci) aparecem primeiro, na ordem do edital; os outros logo abaixo, também na ordem do edital. A ordem dos cartões da guia Pregões não muda.`,
     { ev: ['ganhosNoTopo'], para: 'Manter.' });
