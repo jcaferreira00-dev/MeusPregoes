@@ -1830,7 +1830,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.179.5';
+  const APP_VERSION = '1.179.6';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -7379,8 +7379,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         ${r.semValor ? `<div class="alert warn" style="margin:10px 0">${icon('alert', 'sm')}<span>Gerado com ${r.semValor} item(ns) sem valor.</span></div>` : ''}
         <div class="grid2" style="margin-top:12px"><button class="btn" data-act="pdf-abrir">${icon('eye', 'sm')} Abrir</button><button class="btn" data-act="pdf-baixar">${icon('download', 'sm')} Baixar</button></div>
         ${navigator.canShare ? `<button class="btn block" style="margin-top:10px" data-act="pdf-compartilhar">${icon('share', 'sm')} Compartilhar</button>` : ''}</div>` : ''}
-    </div>
-    <button type="button" class="fab fab-prop" data-act="pdf-fab" ${UI.pdf.busy ? 'disabled' : ''} aria-label="Gerar proposta">${icon('pdf', 'sm')}<span>${UI.pdf.busy ? 'Gerando…' : 'Proposta'}</span></button>`;
+    </div>`;
   }
 
   /* ---------- catálogo dos produtos: fotos ficam neste aparelho (IndexedDB); a descrição detalhada fica no item (vai para a nuvem) ---------- */
@@ -8414,7 +8413,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       case 'rascunho': openDraft(t.dataset.key); break;
       case 'modo-pregao': abrirModoPregao(id); break;
       case 'pdf-pregao': UI.pdf.pregaoId = id; UI.pdf.fonte = 'auto'; UI.pdf.result = null; saveUI(); setTab('pdf'); break;
-      case 'pdf-gerar': case 'pdf-fab': gerarPDF(); break;
+      case 'pdf-gerar': gerarPDF(); break;
       case 'pdf-fab-pz': {
         // botão flutuante na página do pregão (pedido do João, 30/11/2026): gera a proposta sem rolar até o fim da lista de itens
         commitAllPending(); UI.pdf.pregaoId = id; UI.pdf.fonte = 'auto'; UI.pdf.result = null; UI.pdf.tipo = ganhoDe(id) ? 'final' : 'inicial'; saveUI();
