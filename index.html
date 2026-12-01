@@ -154,6 +154,9 @@ html[data-theme="dark"] .st-Falta-dados { color: #ff8a7a; } html[data-theme="dar
 .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; color: inherit; }
 .fab { position: fixed; right: 16px; bottom: calc(var(--nav-h) + var(--safe-b) + 18px); z-index: 25; width: 56px; height: 56px; border-radius: 18px; border: 0; background: var(--blue); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(46,117,182,.45); cursor: pointer; }
 .fab svg { width: 26px; height: 26px; stroke-width: 2.4; }
+.fab.fab-prop { width: auto; height: 52px; padding: 0 20px; gap: 8px; display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 800; font-size: 15px; background: var(--navy, #1f3864); box-shadow: 0 10px 24px rgba(16,32,61,.45); }
+.fab.fab-prop svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.fab.fab-prop:disabled { opacity: .6; cursor: default; }
 @media (min-width: 900px) { .fab { bottom: 24px; right: 28px; } }
 
 /* barras */
@@ -1827,7 +1830,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.179.3';
+  const APP_VERSION = '1.179.4';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -7375,7 +7378,8 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         ${r.semValor ? `<div class="alert warn" style="margin:10px 0">${icon('alert', 'sm')}<span>Gerado com ${r.semValor} item(ns) sem valor.</span></div>` : ''}
         <div class="grid2" style="margin-top:12px"><button class="btn" data-act="pdf-abrir">${icon('eye', 'sm')} Abrir</button><button class="btn" data-act="pdf-baixar">${icon('download', 'sm')} Baixar</button></div>
         ${navigator.canShare ? `<button class="btn block" style="margin-top:10px" data-act="pdf-compartilhar">${icon('share', 'sm')} Compartilhar</button>` : ''}</div>` : ''}
-    </div>`;
+    </div>
+    <button type="button" class="fab fab-prop" data-act="pdf-fab" ${UI.pdf.busy ? 'disabled' : ''} aria-label="Gerar proposta">${icon('pdf', 'sm')}<span>${UI.pdf.busy ? 'Gerando…' : 'Proposta'}</span></button>`;
   }
 
   /* ---------- catálogo dos produtos: fotos ficam neste aparelho (IndexedDB); a descrição detalhada fica no item (vai para a nuvem) ---------- */
@@ -7877,6 +7881,16 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     commitAllPending();
     const id = UI.pdf.pregaoId;
     if (!id) { toast('Escolha um pregão'); return; }
+    if (!previa) {
+      // pedido do João (30/11/2026): antes de gerar, sempre perguntar se é proposta inicial ou final
+      const atual = UI.pdf.tipo === 'final' ? 'final' : 'inicial';
+      const esc2 = await dialog({ title: 'Qual proposta gerar?', text: 'Escolha o tipo da proposta que vai sair agora.', buttons: [
+        { label: 'Proposta inicial', value: 'inicial', cls: atual === 'inicial' ? 'primary' : '' },
+        { label: 'Proposta final (readequada)', value: 'final', cls: atual === 'final' ? 'primary' : '' },
+        { label: 'Cancelar', value: null, cls: 'ghost' }] });
+      if (!esc2) return;
+      if (esc2 !== UI.pdf.tipo) { UI.pdf.tipo = esc2; UI.pdf.result = null; saveUI(); }
+    }
     const falt = previa ? [] : C.faltasOferta(store.get(), id, UI.pdf.tipo, UI.pdf.fonte);
     if (falt.length) {
       const v = await dialog({ title: 'Falta marca, modelo ou descritivo', text: 'Preencha, em cada item, a marca e o modelo (no item, iguais aos escritos no descritivo) e o descritivo do item ofertado (no catálogo da guia Proposta) antes de gerar a proposta:\n' + falt.map((x) => '• ' + x.rotulo + ' · ' + x.descricao + ' — falta ' + x.falta.join(' e ')).join('\n'), buttons: [{ label: 'Preencher o primeiro', value: true, cls: 'primary' }, { label: 'Fechar', value: false, cls: 'ghost' }] });
@@ -8399,7 +8413,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       case 'rascunho': openDraft(t.dataset.key); break;
       case 'modo-pregao': abrirModoPregao(id); break;
       case 'pdf-pregao': UI.pdf.pregaoId = id; UI.pdf.fonte = 'auto'; UI.pdf.result = null; saveUI(); setTab('pdf'); break;
-      case 'pdf-gerar': gerarPDF(); break;
+      case 'pdf-gerar': case 'pdf-fab': gerarPDF(); break;
       case 'pdf-previa': gerarPDF(true); break;
       case 'ir-proposta-final': commitAllPending(); UI.pdf.pregaoId = id; UI.pdf.tipo = 'final'; UI.pdf.result = null; UI.tab = 'pdf'; UI.detailId = null; saveUI(); render(); window.scrollTo(0, 0); break;
       case 'pdf-ident-edital': commitAllPending(); identConformeEdital(UI.pdf.pregaoId); UI.pdf.result = null; UI.keepScroll = true; render(); toast('Ajustado conforme o edital'); break;
