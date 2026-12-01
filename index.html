@@ -1830,7 +1830,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.179.4';
+  const APP_VERSION = '1.179.5';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -6914,7 +6914,8 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       <div class="card"><h3><span class="grow">Itens deste pregão (${pst.nItens})</span><button class="btn sm primary" data-act="novo-item" data-pid="${p.id}">${icon('plus', 'sm')} Item</button></h3>
         ${pst.todosItens.length ? `<div class="list">${ganhosNoTopo(porItemEdital(pst.todosItens), R).map((it) => itemCard(it, R.iMap.get(it.id), { pst, showOrg: false })).join('')}</div>` : `<p class="muted small">Nenhum item ainda. Toque em “Item” para adicionar o primeiro.</p>`}</div>
       <div class="grid2"><button class="btn" data-act="editar-pregao" data-id="${p.id}">${icon('edit', 'sm')} Editar dados</button>
-        <button class="btn navy" data-act="pdf-pregao" data-id="${p.id}">${icon('pdf', 'sm')} Proposta PDF</button></div></div>`;
+        <button class="btn navy" data-act="pdf-pregao" data-id="${p.id}">${icon('pdf', 'sm')} Proposta PDF</button></div></div>
+      <button type="button" class="fab fab-prop" data-act="pdf-fab-pz" data-id="${p.id}" ${UI.pdf.busy ? 'disabled' : ''} aria-label="Gerar proposta deste pregão">${icon('pdf', 'sm')}<span>${UI.pdf.busy ? 'Gerando…' : 'Proposta'}</span></button>`;
   }
 
   // nome curto para o bloco: corta no primeiro separador e, se ainda longo, no fim de uma palavra
@@ -8414,6 +8415,12 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       case 'modo-pregao': abrirModoPregao(id); break;
       case 'pdf-pregao': UI.pdf.pregaoId = id; UI.pdf.fonte = 'auto'; UI.pdf.result = null; saveUI(); setTab('pdf'); break;
       case 'pdf-gerar': case 'pdf-fab': gerarPDF(); break;
+      case 'pdf-fab-pz': {
+        // botão flutuante na página do pregão (pedido do João, 30/11/2026): gera a proposta sem rolar até o fim da lista de itens
+        commitAllPending(); UI.pdf.pregaoId = id; UI.pdf.fonte = 'auto'; UI.pdf.result = null; UI.pdf.tipo = ganhoDe(id) ? 'final' : 'inicial'; saveUI();
+        gerarPDF().then(() => { if (UI.pdf.result && !UI.pdf.busy) { UI.detailId = null; UI.tab = 'pdf'; saveUI(); render(); window.scrollTo(0, 0); const c = $('#pdfPronto'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
+        break;
+      }
       case 'pdf-previa': gerarPDF(true); break;
       case 'ir-proposta-final': commitAllPending(); UI.pdf.pregaoId = id; UI.pdf.tipo = 'final'; UI.pdf.result = null; UI.tab = 'pdf'; UI.detailId = null; saveUI(); render(); window.scrollTo(0, 0); break;
       case 'pdf-ident-edital': commitAllPending(); identConformeEdital(UI.pdf.pregaoId); UI.pdf.result = null; UI.keepScroll = true; render(); toast('Ajustado conforme o edital'); break;
