@@ -1818,6 +1818,9 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   html[data-theme="dark"]:not(.cwb) .nav button.on { background: #2E5090; }
   .main, .main.wide, .main.pn, .main.pg { max-width: none; margin: 0; padding-left: 0; padding-right: 0; padding-top: 0; }
 }
+.cp-row { display: flex; gap: 6px; align-items: stretch; }
+.cp-row > .input { flex: 1 1 0; min-width: 0; width: auto; }
+.cp-row > .cp-btn { flex: none; width: 38px; min-width: 38px; padding: 0; }
 </style>
 </head>
 <body>
@@ -1830,7 +1833,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.179.6';
+  const APP_VERSION = '1.180.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -2093,6 +2096,16 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   }
   const corTesouro = (t) => (!t || t.vezes == null ? '' : t.vezes < 1 ? 'var(--red)' : t.vezes < 2 ? 'var(--amber)' : 'var(--green)');
 
+  /* Lance final automático (pedido do João, 04/12/2026): sem lance digitado, vale o teto menos 2 centavos, acompanhando o teto.
+   * Vale para pregão ainda em preparação; ao sair da preparação ganha `folga2c` e continua valendo. Pregão enviado antes disso segue no teto. */
+  const emPreparo = (p) => !!p && ['Falta dados', 'Analisando'].includes(LEG(p.status || 'Falta dados'));
+  function lancePadrao(p, teto) {
+    if (!p || teto === null || teto === undefined || !(p.folga2c === true || emPreparo(p))) return null;
+    const v = Math.round((floor2(teto) - 0.02) * 100) / 100;
+    return v > 0 ? v : null;
+  }
+  const marcaFolga = (antes, depois) => { if (emPreparo(antes) && !emPreparo(depois)) depois.folga2c = true; };
+
   function calcItem(it, pst, cfg) {
     const qtd = n0(it.qtd), custo = custoCompra(it), frete = freteCompra(it);
     const compra = compraBase(it);
@@ -2147,7 +2160,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const minTotal = minimo !== null ? round2(minimo * qtd) : null;
     const tetoTotal = teto !== null ? round2(teto * qtd) : null;
     const tes = tesouro(custoTotal, lucro, qtd, pst && pst.p, cfg, impPct);
-    return { tesouro: tes, qtd, unidade: it.unidade, nota, viab, viabTipo, sitCurta, margemReal, estrelas, minTotal, tetoTotal, compra, entrega, custoTotal, custoUnit, margem, minimo, teto, lance, folgaRs, folgaPct, totalVenda, lucro, situacao, sitTipo, produtos: qtd * custo, frete, custoCompra: custo, imposto, impostoTotal: imposto };
+    return { tesouro: tes, qtd, unidade: it.unidade, nota, viab, viabTipo, sitCurta, margemReal, estrelas, minTotal, tetoTotal, compra, entrega, custoTotal, custoUnit, margem, minimo, teto, lance, padrao: lancePadrao(pst && pst.p, teto), emPreparo: emPreparo(pst && pst.p), folgaRs, folgaPct, totalVenda, lucro, situacao, sitTipo, produtos: qtd * custo, frete, custoCompra: custo, imposto, impostoTotal: imposto };
   }
 
   // "se eu ganhar só este item": ele paga sozinho a viagem inteira da rota dele (frete do fornecedor já é do item).
@@ -2549,7 +2562,8 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     if (fonte === 'minimo') unit = c.minimo;
     else if (fonte === 'teto') unit = tetoU;
     else if (fonte === 'lance') unit = c.lance;
-    else unit = c.lance !== null ? c.lance : (tetoU !== null ? tetoU : c.minimo);   // sem lance final: teto do edital (sem teto, o mínimo)
+    else if (fonte === 'lance' && c.lance === null) unit = c.padrao != null ? c.padrao : null;
+    else unit = c.lance !== null ? c.lance : (c.padrao != null ? c.padrao : (tetoU !== null ? tetoU : c.minimo));   // sem lance final: teto − 0,02 (sem teto, o mínimo)
     const doLance = c.lance !== null && fonte !== 'minimo' && fonte !== 'teto';
     const original = unit;
     let limitado = false;
@@ -2698,6 +2712,8 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       // lance final preenchido prevalece também na inicial (enquanto o pregão não tem itens ganhos: depois disso o lance é ajuste da final e não mexe na inicial)
       // preço guardado acima do teto (ex.: arredondado para cima antes da v1.130.0): refaz pelo teto em centavos para baixo, enquanto não há item ganho
       if (tipo === 'inicial' && !pst.ganho && temIni(it) && c && c.teto !== null && c.lance === null && it.precoInicial > c.teto + 1e-9) velho = true;
+      // pregão ainda em preparação com preço guardado igual ao teto (regra antiga): passa para o teto − 0,02
+      if (tipo === 'inicial' && !pst.ganho && temIni(it) && c && c.emPreparo && c.lance === null && c.padrao != null && Math.abs(it.precoInicial - floor2(c.teto)) < 0.005) velho = true;
       const lanceIni = tipo === 'inicial' && !pst.ganho && c && c.lance !== null && fonte !== 'minimo' && fonte !== 'teto';
       if (lanceIni && temIni(it) && Math.abs(it.precoInicial - c.lance) >= 0.005) velho = true;   // preço guardado diferente do lance: regrava com o lance
       if (tipo === 'inicial') {
@@ -2862,7 +2878,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       upsertPregao(data) {
         const t = now();
         const i = state.pregoes.findIndex((p) => p.id === data.id);
-        if (i >= 0) state.pregoes[i] = Object.assign({}, state.pregoes[i], data, { updatedAt: t, deleted: false });
+        if (i >= 0) { const antes = state.pregoes[i]; state.pregoes[i] = Object.assign({}, antes, data, { updatedAt: t, deleted: false }); marcaFolga(antes, state.pregoes[i]); }
         else {
           const id = data.id || uid();
           state.pregoes.push(Object.assign({ status: 'Falta dados', viagens: 1, km: 0, pedagio: 0 }, extraNovo ? extraNovo() : {}, data, { id, createdAt: t, updatedAt: t, deleted: false }));
@@ -2875,7 +2891,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       patchPregao(id, fn, silent) {
         const p = state.pregoes.find((x) => x.id === id && !x.deleted);
         if (!p) return false;
-        fn(p); p.updatedAt = now(); persist(silent ? 'silent' : 'change'); return true;
+        const antes = { status: p.status }; fn(p); marcaFolga(antes, p); p.updatedAt = now(); persist(silent ? 'silent' : 'change'); return true;
       },
       removePregao(id) {
         const t = now();
@@ -2953,6 +2969,9 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       mergeFrom(remote) {
         const merged = mergeState(state, remote);
         if (!diffState(state, merged)) return false;
+        // importar/sincronizar não pode perder o "lance automático" de quem já estava com ele
+        const eram = new Map(state.pregoes.map((p) => [p.id, p]));
+        merged.pregoes.forEach((p) => { const a = eram.get(p.id); if (a && !p.deleted && !emPreparo(p) && (a.folga2c || (!a.deleted && emPreparo(a)))) p.folga2c = true; });
         state = merged; persist('remote'); return true;
       },
       hasData() { return state.pregoes.some((p) => !p.deleted) || state.itens.some((i) => !i.deleted); },
@@ -2978,7 +2997,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   const api = {
     APP_VERSION, STATUS, STATUS_SEL, INATIVOS, LEG, MIGRA_ST, FIM_RESULT, SEM_DISPUTA, PERDA_ST, fimP, faturadoP, PARTICIPOU, DECL_PADRAO, DECL_PROPOSTA, faixaEdital, uid, n0, round2, ceil2, floor2, parseBR, brl, brl0, pct, numBR, qtdBR,
     fmtSessao, dataExtensa, hojeISO, defaultConfig, emptyState, migrate, custoViagem, localEntregaPadrao, calcItem, limiteMEI, isSRP, temEmpenho, pracaDe, viewPraca, acertoCwb,
-    custoUnitOpc, embDe, tesouro, corTesouro, agora, setClockOffset, getClockOffset, pendenciasNuvem, computeAll, custoCompra, freteCompra, ordemLoteItem, padLE, dasMensal, mesesAtivos, previewItem, linhasProposta, faltasOferta, marcaModeloDoTexto, normMM, horizontal, separarObservacao, capitalizarTitulos, unitProposta, resolverPdfOpts, camposModelo, pendenciasModelo, CAMPOS_MODELO, identificaEmpresa, COLUNAS_DESC, CAMPOS_FORNECEDOR, CAMPOS_BANCO, mergeState, diffState, paraNuvem, createStore, };
+    custoUnitOpc, lancePadrao, embDe, tesouro, corTesouro, agora, setClockOffset, getClockOffset, pendenciasNuvem, computeAll, custoCompra, freteCompra, ordemLoteItem, padLE, dasMensal, mesesAtivos, previewItem, linhasProposta, faltasOferta, marcaModeloDoTexto, normMM, horizontal, separarObservacao, capitalizarTitulos, unitProposta, resolverPdfOpts, camposModelo, pendenciasModelo, CAMPOS_MODELO, identificaEmpresa, COLUNAS_DESC, CAMPOS_FORNECEDOR, CAMPOS_BANCO, mergeState, diffState, paraNuvem, createStore, };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Core = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -5011,6 +5030,8 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   }
 
   function opcoesParaForm(it) { return Array.isArray(it.alternativas) ? it.alternativas : []; }
+  const lanceAuto = (pid, teto) => C.lancePadrao(store.get().pregoes.find((q) => q.id === pid && !q.deleted), teto);
+  const lanceAutoTxt = (pid, teto) => { const v = lanceAuto(pid, teto == null ? null : Number(teto)); return v == null ? '' : C.numBR(v, 2); };
   function itemValues(it) {
     return {
       pregaoId: it.pregaoId || '', loteEdital: it.loteEdital || '', itemEdital: it.itemEdital || '', descricao: it.descricao || '', descEdital: it.descEdital || '', marca: it.marca || '', modelo: it.modelo || '', catalogoDesc: it.catalogoDesc || '', especificacoes: it.especificacoes || '', unidade: it.unidade || 'Un',
@@ -5018,7 +5039,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       ...(() => { const o = {}; const L = opcoesParaForm(it); ALTS.forEach((n) => { const a = L[n] || {}; o['alt' + n + 'Usar'] = !!a.usar; o['alt' + n + 'Loja'] = a.loja || ''; o['alt' + n + 'Link'] = a.link || ''; o['alt' + n + 'Custo'] = a.custo == null ? '' : C.numBR(a.custo); o['alt' + n + 'Emb'] = a.emb > 1 ? C.numBR(a.emb, 0) : ''; o['alt' + n + 'Frete'] = a.frete ? C.numBR(a.frete) : ''; o['alt' + n + 'Qtd'] = a.qtd ? C.numBR(a.qtd, 3) : ''; }); return o; })(),
       // custo/frete efetivos (item antigo com opções marcadas: o calculado delas), para o campo abrir com o valor que vale nas contas
       custo: it.custo == null ? '' : C.numBR(Math.round(Number(it.custo) * 10000) / 10000, 4), teto: it.teto == null ? '' : C.numBR(it.teto, 4), frete: Number(it.frete) ? C.numBR(Number(it.frete)) : '',
-      margem: it.margem == null ? '' : C.numBR(it.margem * 100, 2), lanceFinal: it.lanceFinal == null ? '' : C.numBR(it.lanceFinal), colocacao: it.colocacao == null ? '' : String(it.colocacao),
+      margem: it.margem == null ? '' : C.numBR(it.margem * 100, 2), lanceFinal: it.lanceFinal == null ? lanceAutoTxt(it.pregaoId, it.teto) : C.numBR(it.lanceFinal), colocacao: it.colocacao == null ? '' : String(it.colocacao),
       entregaId: it.entregaId || '',
       localEntrega: it.localEntrega || '', kmEntrega: it.kmEntrega ? C.numBR(it.kmEntrega, 1) : '',
       viagensEntrega: it.viagensEntrega == null ? '' : String(it.viagensEntrega), pedagioEntrega: it.pedagioEntrega ? C.numBR(it.pedagioEntrega) : '',
@@ -5037,7 +5058,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       qtd: C.parseBR(x.qtd), obs: String(x.obs || '').trim(), possivelGanhar: !!x.possivelGanhar, vencedor: C.parseBR(x.vencedor),
       alternativas: opts,
       custo: custoItem, teto: C.parseBR(x.teto), frete: freteItem,
-      margem: m == null ? null : m / 100, lanceFinal: C.parseBR(x.lanceFinal), colocacao: colocacaoDe(x.colocacao),
+      margem: m == null ? null : m / 100, lanceFinal: ((v) => (v != null && v === lanceAuto(x.pregaoId, C.parseBR(x.teto)) ? null : v))(C.parseBR(x.lanceFinal)),   // igual ao automático: não grava, continua seguindo o teto colocacao: colocacaoDe(x.colocacao),
       // campos retirados do formulário: o que já estava salvo no item continua valendo
       entregaId: x.entregaId || '',
       localEntrega: (x.localEntrega || '').trim(), kmEntrega: C.parseBR(x.kmEntrega) || 0,
@@ -5157,7 +5178,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         ${field({ label: 'Teto', name: 'teto', value: v.teto, inputmode: 'decimal' })}
         </div>
         <span hidden data-mv-home="lance"></span><div class="full" data-mv="lance">
-        ${field({ label: 'Lance final (R$ unit., opcional)', labelHtml: 'Lance final<span class="lf-x"> (R$ unit., opcional)</span>', name: 'lanceFinal', value: v.lanceFinal, inputmode: 'decimal', full: true, cls: 'destaque', hint: 'Preenchido, é este o valor que sai na proposta em PDF. Vazio = sai o teto do edital.' })}
+        ${field({ label: 'Lance final (R$ unit., opcional)', labelHtml: 'Lance final<span class="lf-x"> (R$ unit., opcional)</span>', name: 'lanceFinal', value: v.lanceFinal, inputmode: 'decimal', full: true, cls: 'destaque', hint: 'Vem sozinho com o teto menos R$ 0,02 e acompanha o teto; se digitar outro, vale o seu. É este o valor que sai na proposta.' })}
         </div>
         <div class="field full" id="linkBox"><label>Opções de compra</label>
           <div class="linkrow">
@@ -5196,6 +5217,17 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
           form.addEventListener('click', (e) => { const b = e.target.closest('[data-loc]'); if (!b) return; e.preventDefault(); if (b.dataset.loc === 'abrir') { locP.hidden = false; locI.focus(); } else { locP.hidden = true; locPinta(); } });
           locI.addEventListener('input', locPinta);
           coloca(); [mq, mqL].forEach((m) => { if (m.addEventListener) m.addEventListener('change', coloca); else m.addListener(coloca); }); }
+        // botão de copiar em marca, modelo e lance final (para colar na plataforma)
+        ['marca', 'modelo', 'lanceFinal'].forEach((n) => {
+          const el = $('[name=' + n + ']', form); if (!el) return;
+          const row = document.createElement('div'); row.className = 'cp-row'; el.before(row); row.appendChild(el);
+          const nome = n === 'lanceFinal' ? 'lance final' : n;
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ibtn cp-btn'; b.title = 'Copiar ' + nome; b.setAttribute('aria-label', 'Copiar ' + nome); b.innerHTML = icon('copy', 'sm');
+          b.addEventListener('click', async (e) => { e.preventDefault(); const t = el.value.trim(); if (!t) { toast('Nada para copiar em ' + nome); return; } toast((await copiarTexto(t)) ? 'Copiado: ' + t : 'Não consegui copiar'); });
+          row.appendChild(b);
+        });
+        // lance final automático: guarda o que foi preenchido sozinho, para acompanhar o teto até ele digitar outro
+        { const lf = $('[name=lanceFinal]', form); if (lf) { const a = lanceAutoTxt(($('[name=pregaoId]', form) || {}).value, C.parseBR(($('[name=teto]', form) || {}).value)); if (lf.value === a) lf.dataset.auto = a; lf.addEventListener('blur', () => { if (!lf.value.trim() && form.isConnected) lf.dispatchEvent(new Event('input', { bubbles: true })); }); lf.addEventListener('focusout', () => setTimeout(() => { if (form.isConnected && !lf.value.trim()) lf.dispatchEvent(new Event('input', { bubbles: true })); }, 0)); } }
         // imagens e descritivo do catálogo dentro do item (a opção da guia Proposta continua existindo)
         const taC = $('[name=catalogoDesc]', form);
         const disp = () => taC.dispatchEvent(new Event('input', { bubbles: true }));
@@ -5302,6 +5334,11 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         { const mm = C.marcaModeloDoTexto(($('[name=catalogoDesc]', form) || {}).value), mi = $('[name=marca]', form), mo = $('[name=modelo]', form);
           if (mm.marca && mi && C.normMM(mm.marca) !== C.normMM(mi.value)) { mi.value = mm.marca; mi.classList.add('calc'); mi.title = 'Veio do descritivo do item ofertado (MARCA:)'; }
           if (mm.modelo && mo && C.normMM(mm.modelo) !== C.normMM(mo.value)) { mo.value = mm.modelo; mo.classList.add('calc'); mo.title = 'Veio do descritivo do item ofertado (MODELO:)'; } }
+        { const lf = $('[name=lanceFinal]', form);
+          if (lf && document.activeElement !== lf && (!lf.value.trim() || lf.value === lf.dataset.auto)) {
+            const a = lanceAutoTxt(($('[name=pregaoId]', form) || {}).value, C.parseBR(($('[name=teto]', form) || {}).value));
+            lf.value = a; lf.dataset.auto = a;
+          } }
         let x = readForm(form);
         { const tem = ALTS.some((n) => x['alt' + n + 'Usar'] && C.parseBR(x['alt' + n + 'Custo']) != null), ci = $('[name=custo]', form), fi = $('[name=frete]', form);
           [ci, fi].forEach((el) => { if (el) { el.readOnly = false; el.classList.toggle('calc', tem); el.title = tem ? 'Vem das opções de compra marcadas. Pode digitar: ao digitar, as opções ficam desmarcadas (continuam salvas) e vale o valor digitado.' : ''; } });
@@ -6262,6 +6299,10 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   // itens sempre na ordem do edital (04, 10, 4A…); sem número ficam no fim, na ordem de cadastro
   // itens sempre na ordem do edital: lote e depois item
   const porItemEdital = (list) => C.ordemLoteItem(list);
+  // depois de "Pronto" (cotação terminada): os itens escolhidos vêm primeiro e os descartados (fora da disputa) vão para o fim,
+  // cada grupo na ordem do edital (pedido do João, 04/12/2026). Em Falta dados/Cotando segue só a ordem do edital.
+  const cotacaoPronta = (p) => !!p && (p.status === 'Pronto' || !['Falta dados', 'Analisando'].includes(LEG(p.status || 'Falta dados')));
+  const escolhidosNoTopo = (p, list) => (cotacaoPronta(p) ? list.filter((it) => !it.semLance).concat(list.filter((it) => it.semLance)) : list);
   // página do pregão: itens ganhos (Venci) primeiro, na ordem do edital; os outros logo abaixo, também na ordem do edital
   // (pedido do João, 27/11/2026, v1.177.0)
   const ganhosNoTopo = (list, R) => { const g = (it) => { const c = R && R.iMap.get(it.id); return c && c.ganhou ? 1 : 0; }; return list.filter((it) => g(it)).concat(list.filter((it) => !g(it))); };
@@ -6421,8 +6462,8 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const acimaT = c.lance !== null && c.teto != null && c.lance > c.teto + 0.004;
     const baixo = acimaT || abaixoSolo(c, meuLance) ? ' solo-baixo' : '', baixoTip = acimaT ? ` title="${esc('Acima do teto ' + C.brl(c.teto) + ': desclassifica')}"` : baixo ? ` title="${esc('Abaixo do mínimo se ganhar só este item: ' + C.brl(soloMin(c)))}"` : '';
     const dc = decisao(c);
-    const mVals = `<div class="i-mvals"><div class="v-lance${baixo}"${baixoTip}><span>${c.lance !== null ? 'Meu lance' : 'Meu lance (teto)'}</span><b>${meuLance != null ? C.brl(meuLance) : '—'}</b></div><div class="v-min ${dc.tipo}"><span>Lance mínimo</span><b>${dc.min != null ? C.brl(dc.min) : 'Não compensa'}</b></div></div>`;
-    const vals = mVals + `<div class="i-vals"><div class="v-lance-pc ${viabCls(c)}${baixo}"${baixoTip}><span>${c.lance !== null ? 'Meu lance (unit.)' : 'Meu lance (teto)'}</span><b>${meuLance != null ? C.brl(meuLance) : '—'}</b></div><div><span>Custo total</span><b>${it.custo > 0 && it.qtd > 0 ? C.brl(c.produtos) : '—'}</b></div></div>`;
+    const mVals = `<div class="i-mvals"><div class="v-lance${baixo}"${baixoTip}><span>${c.lance !== null ? 'Meu lance' : c.padrao != null ? 'Meu lance (auto)' : 'Meu lance (teto)'}</span><b>${meuLance != null ? C.brl(meuLance) : '—'}</b></div><div class="v-min ${dc.tipo}"><span>Lance mínimo</span><b>${dc.min != null ? C.brl(dc.min) : 'Não compensa'}</b></div></div>`;
+    const vals = mVals + `<div class="i-vals"><div class="v-lance-pc ${viabCls(c)}${baixo}"${baixoTip}><span>${c.lance !== null ? 'Meu lance (unit.)' : c.padrao != null ? 'Meu lance (auto)' : 'Meu lance (teto)'}</span><b>${meuLance != null ? C.brl(meuLance) : '—'}</b></div><div><span>Custo total</span><b>${it.custo > 0 && it.qtd > 0 ? C.brl(c.produtos) : '—'}</b></div></div>`;
     // resultado do item: seletor (toque de novo no mesmo volta para "aguardando")
     const RES = [['venci', 'Venci', 'acomp'], ['perdi', 'Não ganhei', 'x'], ['desc', 'Desclassif.', 'alert']];
     const acao = `<div class="res-sel" role="group" aria-label="Resultado do item">${RES.map(([v, l, ic]) => `<button type="button" class="btn sm res-${v}${c.resultado === v ? ' on' : ''}" data-act="item-res" data-v="${v}" data-id="${it.id}" title="${c.resultado === v ? 'Desmarcar ' + l : l}" aria-label="${l}">${icon(ic, 'sm')}${c.resultado === v ? '<span>' + l + '</span>' : ''}</button>`).join('')}</div>`
@@ -6471,7 +6512,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   }
   function simLanceHtml(it, c, meuLance) {
     const v = UI.sim[it.id] || '';
-    const atual = c.lance !== null ? 'lance gravado ' + C.brl(c.lance) : 'sem lance gravado (vale o teto ' + C.brl(meuLance) + ')';
+    const atual = c.lance !== null ? 'lance gravado ' + C.brl(c.lance) : 'sem lance gravado (vale ' + (c.padrao != null ? 'teto − 0,02: ' : 'o teto ') + C.brl(meuLance) + ')';
     return `<div class="sim" data-act="noop">
       <div class="sim-hd"><b>${icon('acomp', 'sm')} Simular lance</b><span class="tiny muted sim-ajuda">${atual} · simulação não altera a proposta</span></div>
       <div class="sim-row"><span class="sim-rs">R$</span><input class="input${v && abaixoSolo(simCalc(it, C.parseBR(v)), C.parseBR(v)) ? ' solo-baixo' : ''}" inputmode="decimal" autocomplete="off" data-sim="${it.id}" value="${esc(v)}" placeholder="valor unitário">
@@ -6482,7 +6523,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   async function gravarLanceSimulado(id) {
     const it = store.get().itens.find((i) => i.id === id && !i.deleted); if (!it) return;
     const v = C.parseBR(UI.sim[id]); if (!(v > 0)) { toast('Digite o valor do lance'); return; }
-    const c = simCalc(it, v), antes = it.lanceFinal != null ? C.brl(it.lanceFinal) : 'nenhum (vale o teto)';
+    const c = simCalc(it, v), antes = it.lanceFinal != null ? C.brl(it.lanceFinal) : 'nenhum (vale o automático)';
     const nome = (C.padLE(it.itemEdital) ? 'Item ' + C.padLE(it.itemEdital) + ' · ' : '') + it.descricao;
     if (abaixoSolo(c, v) && !(await confirmar('Lance abaixo do mínimo', nome + '\n' + avisoSoloTxt(c, v) + '\nContinuar mesmo assim?', 'Continuar mesmo assim', true))) return;
     const ok1 = await confirmar('Gravar este lance?', `${nome}\nNovo lance: ${C.brl(v)} (total ${C.brl(c && c.totalVenda)})\nLucro ${C.brl(c && c.lucro)} · margem ${C.pct(c && c.margemReal, 1)} · ${c && c.viab ? c.viab : ''}\nLance atual: ${antes}`, 'Sim, continuar', false);
@@ -6521,7 +6562,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       if (/\b(vidro|cer[aâ]mica|porcelana|espelho|fr[aá]gil|l[aâ]mpada|monitor|televis)/.test(txt)) riscos.push('Item frágil: risco de quebra no transporte.');
       if (/\b(inmetro|anvisa|anatel|ibama|marinha)\b|\bCA\b/i.test(String(it.obs || '') + ' ' + String(it.descEdital || ''))) riscos.push('Pode exigir registro/selo (Inmetro, CA, Anatel...): confira antes de ofertar.');
       if (it.revisar) riscos.push('Marcado para revisar: ' + String(it.revisar).slice(0, 90));
-      itens.push({ riscos, id: it.id, n: C.padLE(it.itemEdital) || '', lote: C.padLE(it.loteEdital) || '', nome: nomeCurto(it.descricao, 34), qtd: C.n0(it.qtd), teto: c.teto, piso, meta, custoSolo: s ? s.custoTotal : c.custoTotal, custoJunto: c.custoTotal, res: c.resultado === 'desc' ? 'desc' : (c.resultado === 'venci' || c.resultado === 'perdi' ? c.resultado : ''), lanceApp: c.lance });
+      itens.push({ riscos, id: it.id, n: C.padLE(it.itemEdital) || '', lote: C.padLE(it.loteEdital) || '', nome: nomeCurto(it.descricao, 34), qtd: C.n0(it.qtd), teto: c.teto, piso, meta, custoSolo: s ? s.custoTotal : c.custoTotal, custoJunto: c.custoTotal, res: c.resultado === 'desc' ? 'desc' : (c.resultado === 'venci' || c.resultado === 'perdi' ? c.resultado : ''), lanceApp: c.lance, padrao: c.padrao });
     }
     // destaca o número que muda no edital (pedido do João, 19/11/2026): lote variando com o item sempre igual (ex.: Ventania 19, Lote 1..33 e Item 1) = destaque no LOTE; senão, no ITEM
     const _lts = new Set(itens.map((x) => x.lote).filter(Boolean)), _ns = new Set(itens.map((x) => x.n));
@@ -6557,7 +6598,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       avT = setTimeout(function () { d.classList.add('sai'); setTimeout(function () { d.remove(); }, 300); }, ms);
       d.onclick = function () { d.remove(); };
     }
-    function def(it) { return it.lanceApp > 0 ? it.lanceApp : (it.teto != null ? fl2(it.teto) : null); }   // sem nada digitado: o lance do cadastro; sem lance, o teto
+    function def(it) { return it.lanceApp > 0 ? it.lanceApp : it.padrao > 0 ? it.padrao : (it.teto != null ? fl2(it.teto) : null); }   // sem nada digitado: o lance do cadastro; sem lance, o teto
     function ef(it) { return V[it.id] > 0 ? V[it.id] : def(it); }
     function res(it) { return S[it.id] !== undefined ? S[it.id] : it.res; }   // o que foi marcado aqui vale; senão, o que já estava no app
     function envia(it, r, lance, coloc, venc) {
@@ -6603,7 +6644,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       var v = ef(it), e = est(it, v), nome = it.rotN;
       if (v > 0 && e === 'bad') { alert('O lance digitado está fora dos limites (piso ' + R(it.piso) + ', teto ' + T(it.teto) + '). Corrija antes de marcar Venci.'); return; }
       var msg = v > 0 ? nome + ': venci por '  + R(v) + '?\n\nIsso grava ' + R(v) + ' como lance final no app e leva o item para a proposta final.'
-        : nome + ': venci sem lance digitado aqui?\n\nO item vai para a proposta final pelo valor que já está no app (' + (it.lanceApp != null ? 'lance gravado ' + R(it.lanceApp) : 'o teto ' + T(it.teto)) + ').';
+        : nome + ': venci sem lance digitado aqui?\n\nO item vai para a proposta final pelo valor que já está no app (' + (it.lanceApp != null ? 'lance gravado ' + R(it.lanceApp) : it.padrao > 0 ? 'teto − 0,02: ' + R(it.padrao) : 'o teto ' + T(it.teto)) + ').';
       if (!confirm(msg)) return;
       S[it.id] = 'venci'; if (v > 0) W[it.id] = v; sv(); envia(it, 'venci', v > 0 ? v : null); tudo();
     }
@@ -6912,7 +6953,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         <div class="kpi" style="--c:#b7791f"><div class="l">Margem real</div><div class="v">${C.pct(pst.margem, 1)}</div></div>
       </div>
       <div class="card"><h3><span class="grow">Itens deste pregão (${pst.nItens})</span><button class="btn sm primary" data-act="novo-item" data-pid="${p.id}">${icon('plus', 'sm')} Item</button></h3>
-        ${pst.todosItens.length ? `<div class="list">${ganhosNoTopo(porItemEdital(pst.todosItens), R).map((it) => itemCard(it, R.iMap.get(it.id), { pst, showOrg: false })).join('')}</div>` : `<p class="muted small">Nenhum item ainda. Toque em “Item” para adicionar o primeiro.</p>`}</div>
+        ${pst.todosItens.length ? `<div class="list">${ganhosNoTopo(escolhidosNoTopo(p, porItemEdital(pst.todosItens)), R).map((it) => itemCard(it, R.iMap.get(it.id), { pst, showOrg: false })).join('')}</div>` : `<p class="muted small">Nenhum item ainda. Toque em “Item” para adicionar o primeiro.</p>`}</div>
       <div class="grid2"><button class="btn" data-act="editar-pregao" data-id="${p.id}">${icon('edit', 'sm')} Editar dados</button>
         <button class="btn navy" data-act="pdf-pregao" data-id="${p.id}">${icon('pdf', 'sm')} Proposta PDF</button></div></div>
       <button type="button" class="fab fab-prop" data-act="pdf-fab-pz" data-id="${p.id}" ${UI.pdf.busy ? 'disabled' : ''} aria-label="Gerar proposta deste pregão">${icon('pdf', 'sm')}<span>${UI.pdf.busy ? 'Gerando…' : 'Proposta'}</span></button>`;
@@ -6955,7 +6996,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const lt = C.padLE(it.loteEdital), ie = C.padLE(it.itemEdital);
     const num = (lt || ie) ? (lt ? 'L' + esc(lt) + (ie ? ' · ' : '') : '') + (ie ? 'ITEM ' + esc(ie) : '') : 'S/Nº';
     const cps = comprasDoItem(it).filter((k) => k.href), k = cps[0];
-    const lanceU = c.lance != null ? c.lance : c.teto;
+    const lanceU = c.lance != null ? c.lance : c.padrao != null ? c.padrao : c.teto;
     const tag = c.fora ? '<span class="badge off">Fora</span>' : c.ganhou ? '<span class="acp-tag venci">Venci</span>' : c.desclass ? '<span class="badge bad">Desclass.</span>' : (it.possivelGanhar ? '<span class="acp-tag posso">Posso</span>' : '');
     const colocTag = it.colocacao && !c.ganhou ? `<span class="coloc-badge ${it.colocacao === 1 ? 'c1' : it.colocacao <= 3 ? 'c3' : ''}" title="Minha colocação">${colocTxt(it.colocacao)}</span>` : '';
     const lucroCor = c.lucro == null ? '' : c.lucro < 0 ? 'var(--red)' : 'var(--green)';
@@ -6966,7 +7007,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       <div class="ib-grid">
         ${kv('Qtd', C.qtdBR(it.qtd) + (it.unidade ? ' <em>' + esc(String(it.unidade).toLowerCase()) + '</em>' : ''))}
         ${kv('Custo un.', C.brl(it.custo))}
-        ${kv(c.lance != null ? 'Meu lance' : 'Lance (teto)', lanceU != null ? C.brl(lanceU) : '—', c.lance != null ? 'dest' : '')}
+        ${kv(c.lance != null ? 'Meu lance' : c.padrao != null ? 'Lance (auto)' : 'Lance (teto)', lanceU != null ? C.brl(lanceU) : '—', c.lance != null ? 'dest' : '')}
         ${kv('Lance total', c.totalVenda != null ? C.brl(c.totalVenda) : '—', 'dest')}
         ${kv('Teto un.', c.teto != null ? C.brl(c.teto) : '—')}
         ${kv('Lucro', c.lucro == null ? '—' : `<span style="color:${lucroCor}">${C.brl(c.lucro)}</span>`)}
@@ -7001,7 +7042,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     for (const g of groups) {
       if (UI.fPregaoI && g.p.id !== UI.fPregaoI) continue;
       if (UI.pendI && enc(g)) continue;
-      const its = porItemEdital(g.todosItens).filter((i) => !UI.pendI || (UI.pendI === 'foto' ? semFotoItem(g, i) : temRevisar(i))).filter((i) => !q || (i.descricao + ' ' + (i.marca || '') + ' ' + (Array.isArray(i.alternativas) ? i.alternativas.map((a) => (a && a.loja) || '').join(' ') : '') + ' ' + g.p.orgao + ' ' + g.p.numero).toLowerCase().includes(q));
+      const its = escolhidosNoTopo(g.p, porItemEdital(g.todosItens)).filter((i) => !UI.pendI || (UI.pendI === 'foto' ? semFotoItem(g, i) : temRevisar(i))).filter((i) => !q || (i.descricao + ' ' + (i.marca || '') + ' ' + (Array.isArray(i.alternativas) ? i.alternativas.map((a) => (a && a.loja) || '').join(' ') : '') + ' ' + g.p.orgao + ' ' + g.p.numero).toLowerCase().includes(q));
       if (!its.length) continue;
       n += its.length;
       if (enc(g)) { html += miniPregao(g.p, g.nPode > 0); continue; }
@@ -7130,7 +7171,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
           <td class="r m-off" data-l="Mínimo">${minSegTxt(c)}</td>
           <td class="r m-off" data-l="Teto">${C.brl(c.teto)}</td>
           <td class="r a-col" data-l="Colocação">${colocacaoInput(it)}</td>
-          <td class="r a-val" data-l="Valor"><input class="input${l.venci && it.lanceFinal == null ? ' vazio' : ''}" inputmode="decimal" data-acomp-lance="${it.id}" value="${it.lanceFinal == null ? '' : Number(it.lanceFinal).toFixed(2).replace('.', ',')}" placeholder="${l.unit == null ? '' : Number(l.unit).toFixed(2).replace('.', ',')}" title="Valor final unitário (lance). Vazio = valor do edital (teto)"></td>
+          <td class="r a-val" data-l="Valor"><input class="input${l.venci && it.lanceFinal == null ? ' vazio' : ''}" inputmode="decimal" data-acomp-lance="${it.id}" value="${it.lanceFinal == null ? '' : Number(it.lanceFinal).toFixed(2).replace('.', ',')}" placeholder="${l.unit == null ? '' : Number(l.unit).toFixed(2).replace('.', ',')}" title="Valor final unitário (lance). Vazio = teto − R$ 0,02"></td>
           <td class="r a-tot" data-l="Total"><b>${C.brl(l.total)}</b></td>
           <td class="r m-off" data-l="Lucro">${l.lucro == null ? '—' : `<span style="color:${l.lucro < 0 ? '#c0392b' : '#217a2c'}" title="Lucro com o valor final desta linha (depois do custo, entrega e imposto)">${C.brl(l.lucro)}</span>`}</td>
           <td class="r a-buy" data-l="Comprar">${buy}</td>
@@ -7268,7 +7309,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       const msg = x.unit == null ? '<span class="pm-st bad">sem valor</span>' : x.acimaTeto ? '<span class="pm-st warn">acima do teto</span>' : abaixo ? '<span class="pm-st bad">abaixo do mínimo (' + C.brl(x.minimo) + ')</span>' : '<span class="pm-st ok">ok</span>';
       return `<div class="pm-it${abaixo ? ' bad' : ''}"><div class="pm-n">${esc(C.padLE(x.numeroItem) ? 'Item ' + esc(x.numeroItem) + ' · ' : '')}${esc(x.descricao)}</div>
         <div class="pm-sub">${C.qtdBR(x.qtd)} ${esc(x.un)} · custo ${c.custoUnit != null ? C.brl(c.custoUnit) : '—'} · teto ${x.teto != null ? C.brl(x.teto) : '—'}</div>
-        <label class="pm-in"><span>Meu lance (un.)</span><input class="input" inputmode="decimal" autocomplete="off" data-pm-lance="${esc(x.id)}" value="${x.lance != null ? C.numBR(x.lance, 2) : ''}" placeholder="${x.teto != null ? C.numBR(C.floor2(x.teto), 2) : ''}"></label>
+        <label class="pm-in"><span>Meu lance (un.)</span><input class="input" inputmode="decimal" autocomplete="off" data-pm-lance="${esc(x.id)}" value="${x.lance != null ? C.numBR(x.lance, 2) : c.padrao != null && x.unit != null ? C.numBR(x.unit, 2) : ''}" placeholder="${x.teto != null ? C.numBR(C.floor2(x.teto), 2) : ''}"></label>
         <div class="pm-tot"><span>Total ${x.total != null ? C.brl(x.total) : '—'}${lucro != null ? ' · lucro ' + C.pct(lucro, 0) : ''}</span>${msg}</div></div>`;
     }).join('')}<div class="pm-sum"><span>Total da proposta</span><b>${C.brl(L.total)}</b></div></div>`;
   }
