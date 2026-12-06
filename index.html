@@ -1059,6 +1059,8 @@ input[type=color].input { padding: 4px; height: 46px; }
 .linkrow { flex-wrap: wrap; }
 .altpar { display: inline-flex; gap: 8px; }
 .altpar[hidden] { display: none; }
+.altcp[hidden] { display: none; }
+.sheet-wide .opc-slot .btn.ibtn.altcp { width: 34px !important; min-width: 34px !important; max-width: 34px !important; min-height: 34px !important; height: 34px; padding: 0 !important; }
 .btn.ibtn.altc { color: var(--red); border-color: color-mix(in srgb, var(--red) 45%, var(--line)); background: var(--red-soft); }
 .altc .altc-n { position: absolute; bottom: 2px; right: 4px; font-size: 10px; font-weight: 800; line-height: 1; }
 .altplus-n { font-size: 11px; font-weight: 800; background: var(--blue); color: #fff; border-radius: 99px; padding: 1px 7px; }
@@ -1836,7 +1838,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.182.1';
+  const APP_VERSION = '1.182.2';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -5196,7 +5198,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         </div>
         <div class="field full" id="linkBox"><label>Opções de compra</label>
           <div class="linkrow">
-          ${ALTS.map((n) => `<span class="altpar" data-altpar="${n}" hidden><input type="checkbox" name="alt${n}Usar" hidden><a class="btn ibtn altc" data-alt-go="${n}" href="#" target="_blank" rel="noopener noreferrer" aria-label="Abrir a loja da opção ${n + 1}" title="Abrir a loja da opção ${n + 1}">${icon('cart')}<span class="altc-t"></span></a><button type="button" class="btn ghost ibtn altc" data-alt="abrir" data-alt-n="${n}" aria-label="Editar opção ${n + 1}" title="Editar opção ${n + 1}">${icon('edit', 'sm')}</button></span>`).join('')}
+          ${ALTS.map((n) => `<span class="altpar" data-altpar="${n}" hidden><input type="checkbox" name="alt${n}Usar" hidden><button type="button" class="btn ghost ibtn altcp" data-alt-copy="${n}" aria-label="Copiar o link da opção ${n + 1}" title="Copiar o link da opção ${n + 1}" hidden>${icon('copy', 'sm')}</button><a class="btn ibtn altc" data-alt-go="${n}" href="#" target="_blank" rel="noopener noreferrer" aria-label="Abrir a loja da opção ${n + 1}" title="Abrir a loja da opção ${n + 1}">${icon('cart')}<span class="altc-t"></span></a><button type="button" class="btn ghost ibtn altc" data-alt="abrir" data-alt-n="${n}" aria-label="Editar opção ${n + 1}" title="Editar opção ${n + 1}">${icon('edit', 'sm')}</button></span>`).join('')}
           <button type="button" class="btn ibtn altplus" data-alt="abrir" aria-label="Incluir opção de compra" title="Incluir opção de compra">${icon('plus')}<span class="altplus-n"${altQtd ? '' : ' hidden'}>${altQtd}</span></button>
           </div>
           <div class="hint">Toque no + para incluir uma opção (link, loja, preço do anúncio e frete). As opções são links para conferir: o custo e o frete do item são os que você digita.</div>
@@ -5305,9 +5307,11 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
           const k = ALTS.filter((n) => ['Loja', 'Link', 'Custo'].some((f) => $('[name=alt' + n + f + ']', form).value.trim())).length; const s = $('.altplus-n', form); s.textContent = k; s.hidden = !k; $('.altplus', form).hidden = k >= ALT_NOVAS;
           // cada opção preenchida vira: tique + cesta (se tiver link) + lápis
           ALTS.forEach((n) => { const g = (f) => $('[name=alt' + n + f + ']', form).value.trim(), h = urlSeg(g('Link')), par = $('[data-altpar="' + n + '"]', form), loja = g('Loja'), a = $('[data-alt-go]', par);
-            par.hidden = !(h || loja || g('Custo') || g('Frete')); a.hidden = !h; if (h) { a.href = h; a.title = 'Abrir' + (loja ? ' ' + loja : ' a opção ' + (n + 1)); let host = 'Opção ' + (n + 1); try { host = new URL(h).hostname.replace(/^www\./, ''); } catch (_) { /* usa o padrão */ } $('.altc-t', a).textContent = loja || host; } });
+            par.hidden = !(h || loja || g('Custo') || g('Frete')); a.hidden = !h; const cp = $('[data-alt-copy]', par); if (cp) { cp.hidden = !h; cp.dataset.url = h || ''; } if (h) { a.href = h; a.title = 'Abrir' + (loja ? ' ' + loja : ' a opção ' + (n + 1)); let host = 'Opção ' + (n + 1); try { host = new URL(h).hostname.replace(/^www\./, ''); } catch (_) { /* usa o padrão */ } $('.altc-t', a).textContent = loja || host; } });
         };
         form.addEventListener('click', (e) => {
+          const bc = e.target.closest('[data-alt-copy]');
+          if (bc) { e.preventDefault(); const u = bc.dataset.url || ''; if (!u) { toast('Opção sem link'); return; } copiarTexto(u).then((ok) => toast(ok ? 'Link de compra copiado' : 'Não consegui copiar. Selecione e copie à mão')); return; }
           const b = e.target.closest('[data-alt]'); if (!b) return;
           if (b.dataset.alt === 'abrir' || b.dataset.alt === 'limpar') {
             const vazio = (n) => ['Loja', 'Link', 'Custo', 'Frete', 'Emb'].every((f) => !$('[name=alt' + n + f + ']', form).value.trim());
