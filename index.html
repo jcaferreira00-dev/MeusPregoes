@@ -1833,7 +1833,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.180.0';
+  const APP_VERSION = '1.181.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -2475,11 +2475,20 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   ];
   // Nº do edital diferente do nº do pregão (pedido do João, 27/11/2026: Piraí do Sul = Edital 061/2026, Pregão 053/2026):
   // com `numeroEdital` preenchido a faixa sai "EDITAL DE LICITAÇÃO Nº X - PREGÃO ELETRÔNICO Nº Y"; vazio, o texto de sempre
+  // cabeçalho da proposta (pedido do João, 05/12/2026): o número sai limpo ("65/2026 (PCE 97)" → "65/2026", "Dispensa 08/2026" → "08/2026")
+  // e a dispensa eletrônica não sai como pregão
+  function numeroPregao(preg) {
+    const n = String((preg && preg.numero) || '').trim();
+    return n.replace(/^(dispensa( eletr[ôo]nica)?|preg[ãa]o( eletr[ôo]nico)?|pce|pde|pe)\.?\s*(n[ºo°]\.?\s*)?(?=\d)/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim() || n;
+  }
+  function ehDispensa(preg) { return String((preg && preg.modalidade) || '') === 'Dispensa' || /^\s*dispensa/i.test(String((preg && preg.numero) || '')); }
+  function modalidadeTitulo(preg) { return ehDispensa(preg) ? 'DISPENSA ELETRÔNICA' : 'PREGÃO ELETRÔNICO'; }
   function faixaEdital(preg, texto) {
-    const ne = String((preg && preg.numeroEdital) || '').trim();
-    if (!ne) return texto;
-    const disp = String((preg && preg.modalidade) || '') === 'Dispensa';
-    return 'EDITAL DE LICITAÇÃO Nº ' + ne + ' - ' + (disp ? 'DISPENSA ELETRÔNICA' : 'PREGÃO ELETRÔNICO') + ' Nº ' + String(preg.numero || '');
+    const ne = String((preg && preg.numeroEdital) || '').trim(), num = numeroPregao(preg);
+    if (ne) return 'EDITAL DE LICITAÇÃO Nº ' + ne + ' - ' + modalidadeTitulo(preg) + ' Nº ' + num;
+    let t = String(texto || '');
+    if (ehDispensa(preg)) t = t.replace(/PREG[ÃA]O ELETR[ÔO]NICO(\s*-\s*EDITAL)?/i, 'DISPENSA ELETRÔNICA');
+    return t.replace(/\{numero\}/g, num);
   }
   function pdfOptsBase(cfg) {
     const p = cfg.proposta || {};
@@ -2995,7 +3004,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   /* ---------- dados de exemplo (os mesmos da planilha) ---------- */
 
   const api = {
-    APP_VERSION, STATUS, STATUS_SEL, INATIVOS, LEG, MIGRA_ST, FIM_RESULT, SEM_DISPUTA, PERDA_ST, fimP, faturadoP, PARTICIPOU, DECL_PADRAO, DECL_PROPOSTA, faixaEdital, uid, n0, round2, ceil2, floor2, parseBR, brl, brl0, pct, numBR, qtdBR,
+    APP_VERSION, STATUS, STATUS_SEL, INATIVOS, LEG, MIGRA_ST, FIM_RESULT, SEM_DISPUTA, PERDA_ST, fimP, faturadoP, PARTICIPOU, DECL_PADRAO, DECL_PROPOSTA, faixaEdital, numeroPregao, ehDispensa, modalidadeTitulo, uid, n0, round2, ceil2, floor2, parseBR, brl, brl0, pct, numBR, qtdBR,
     fmtSessao, dataExtensa, hojeISO, defaultConfig, emptyState, migrate, custoViagem, localEntregaPadrao, calcItem, limiteMEI, isSRP, temEmpenho, pracaDe, viewPraca, acertoCwb,
     custoUnitOpc, lancePadrao, embDe, tesouro, corTesouro, agora, setClockOffset, getClockOffset, pendenciasNuvem, computeAll, custoCompra, freteCompra, ordemLoteItem, padLE, dasMensal, mesesAtivos, previewItem, linhasProposta, faltasOferta, marcaModeloDoTexto, normMM, horizontal, separarObservacao, capitalizarTitulos, unitProposta, resolverPdfOpts, camposModelo, pendenciasModelo, CAMPOS_MODELO, identificaEmpresa, COLUNAS_DESC, CAMPOS_FORNECEDOR, CAMPOS_BANCO, mergeState, diffState, paraNuvem, createStore, };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -3896,7 +3905,8 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const prazoEnt = o.prazoEntrega || (preg.prazoEntregaDias ? preg.prazoEntregaDias + ' dias' : 'Conforme edital');
     if (op.com.grade) {
       grade([
-        ['ÓRGÃO / CLIENTE', preg.orgao], ['PROCESSO', preg.numero],
+        ['ÓRGÃO / CLIENTE', preg.orgao, !!preg.processo], [C.modalidadeTitulo(preg), 'Nº ' + C.numeroPregao(preg)],
+        ...(preg.processo ? [['PROCESSO ADMINISTRATIVO', preg.processo]] : []),
         ['VALIDADE DA PROPOSTA', validadeTxt(o.validadeDias)], ['PRAZO DE PAGAMENTO', o.condPagamento || 'Conforme edital'],
         ['LOCAL DE ENTREGA', o.localEntrega || C.localEntregaPadrao(preg, itensPdf)], ['PRAZO DE ENTREGA', prazoEnt],
       ]);
@@ -4660,7 +4670,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   function uasgChip(p, cls) { const u = uasgDe(p); return u ? `<span class="uasg-chip ${cls || ''}" title="Unidade compradora (UASG) no Compras.gov.br">UASG ${u}</span>` : ''; }
   function pregaoValues(p) {
     return {
-      numero: p.numero || '', numeroEdital: p.numeroEdital || '', orgao: p.orgao || '', plataforma: p.plataforma || '', uasg: p.uasg || '', tipoCompra: tipoVisual(p), cidadeUf: p.cidadeUf || '', sessao: p.sessao || '', prazoPropostas: p.prazoPropostas || '',
+      numero: p.numero || '', numeroEdital: p.numeroEdital || '', processo: p.processo || '', orgao: p.orgao || '', plataforma: p.plataforma || '', uasg: p.uasg || '', tipoCompra: tipoVisual(p), cidadeUf: p.cidadeUf || '', sessao: p.sessao || '', prazoPropostas: p.prazoPropostas || '',
       prazoEntregaDias: p.prazoEntregaDias == null ? '' : String(p.prazoEntregaDias), exigencias: p.exigencias || '', status: p.status || 'Falta dados',
       km: p.km ? C.numBR(p.km, 1) : '', viagens: p.viagens == null ? '1' : String(p.viagens), pedagio: p.pedagio ? C.numBR(p.pedagio) : '',
       entregaDiferente: !!p.entregaDiferente, locaisEntrega: p.locaisEntrega || '',
@@ -4797,6 +4807,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       <div class="formgrid">
         ${field({ label: 'Nº do pregão *', name: 'numero', value: v.numero, ph: 'ex.: 90001/2026', inputmode: 'text', hint: 'Só números e . - / (a proposta já escreve “Pregão nº” antes).' })}
         ${field({ label: 'Nº do edital (se for outro)', name: 'numeroEdital', value: v.numeroEdital, ph: 'ex.: 061/2026', inputmode: 'text', hint: 'Só quando o edital tem número diferente do pregão. A faixa da proposta sai “Edital de licitação nº … - Pregão eletrônico nº …”.' })}
+        ${field({ label: 'Nº do processo administrativo', name: 'processo', value: v.processo, ph: 'ex.: 181/2026', inputmode: 'text', hint: 'Sai no quadro de dados da proposta. Vem sozinho na análise do edital.' })}
         ${field({ label: 'Status', name: 'status', type: 'select', value: v.status, options: (C.STATUS_SEL.includes(v.status) || !v.status ? C.STATUS_SEL : [v.status].concat(C.STATUS_SEL)).map((s) => ({ v: s, l: s })), hint: 'Padrão da BLL. Itens ganhos: marque “Venci” no item (com Venci o pregão ganha selo e borda verde em qualquer status). Concluído = terminou (sai do painel).' })}
         ${field({ label: 'Órgão / entidade *', name: 'orgao', value: v.orgao, full: true, ph: 'ex.: Universidade de Londrina' })}
         ${field({ label: 'Plataforma do pregão', name: 'plataforma', value: v.plataforma, ph: 'ex.: BLL, Compras.gov.br', list: PLATAFORMAS, hint: 'Onde a disputa acontece. Se ficar vazio, o app tenta reconhecer pelo site da proposta.' })}
@@ -4978,7 +4989,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         if (!x.entregaDiferente && !(km > 0) && !PREG_SEM_KM_OK.includes(LEG(x.status)) && !C.FIM_RESULT.includes(x.status)) { $('[name=km]', form).classList.add('err'); $('[name=km]', form).scrollIntoView({ block: 'center' }); return 'Informe o km da entrega (ida e volta). Toque em “Recalcular trajeto” para o app calcular pela cidade.'; }
         if (x.entregaDiferente && ent.some((e) => !(C.n0(e.km) > 0)) && !PREG_SEM_KM_OK.includes(LEG(x.status)) && !C.FIM_RESULT.includes(x.status)) return 'Informe o km de cada local de entrega.';
         const data = {
-          numero: x.numero.trim(), numeroEdital: String(x.numeroEdital || '').trim(), orgao: x.orgao.trim(), plataforma: (x.plataforma || '').trim(), uasg: String(x.uasg || '').replace(/\D/g, ''), ...tipoGravar(x.tipoCompra), cidadeUf: x.cidadeUf.trim(), sessao: x.sessao || '', prazoPropostas: x.prazoPropostas || '',
+          numero: x.numero.trim(), numeroEdital: String(x.numeroEdital || '').trim(), processo: String(x.processo || '').trim(), orgao: x.orgao.trim(), plataforma: (x.plataforma || '').trim(), uasg: String(x.uasg || '').replace(/\D/g, ''), ...tipoGravar(x.tipoCompra), cidadeUf: x.cidadeUf.trim(), sessao: x.sessao || '', prazoPropostas: x.prazoPropostas || '',
           entregaDiferente: !!x.entregaDiferente, kmManual: form.dataset.kmManual === '1',
           prazoEntregaDias: x.prazoEntregaDias ? parseInt(x.prazoEntregaDias, 10) : null, exigencias: '', status: x.status,
           link: x.link.trim(), linkProposta: (x.linkProposta || '').trim(), linkLicitacao: (x.linkLicitacao || '').trim(), obs: x.obs.trim(),

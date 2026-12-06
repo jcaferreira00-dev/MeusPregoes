@@ -22,6 +22,10 @@
     `Na página do pregão, os itens ganhos (Venci) aparecem primeiro, na ordem do edital; os outros logo abaixo, também na ordem do edital. A ordem dos cartões da guia Pregões não muda.`,
     { ev: ['ganhosNoTopo'], para: 'Manter.' });
 
+  /* ================= Cabeçalho da proposta (v1.181.0) ================= */
+  F('cabecalho-processo', AR.pdf, 3, 'manter', 'Cabeçalho da proposta com processo e modalidade',
+    `Quadro de dados da proposta: ÓRGÃO / CLIENTE, PREGÃO ou DISPENSA ELETRÔNICA Nº (número limpo) e PROCESSO ADMINISTRATIVO (campo “processo” do pregão). A faixa da dispensa sai como DISPENSA ELETRÔNICA.`,
+    { ev: ['numeroPregao', 'modalidadeTitulo'], para: 'Manter.' });
   /* ================= Nº do edital e declaração de MPE (v1.176.0) ================= */
   F('numero-edital', AR.pdf, 3, 'manter', 'Nº do edital diferente do pregão',
     `Campo “Nº do edital (se for outro)” no cadastro do pregão (numeroEdital). Preenchido, a faixa da proposta, do catálogo e do Word sai “EDITAL DE LICITAÇÃO Nº X - PREGÃO ELETRÔNICO Nº Y” (dispensa: DISPENSA ELETRÔNICA). Vazio, fica o texto de sempre. Frase Enquadramento com a declaração de MPE da LC 123/2006 (§ 4º do art. 3º) e “( X ) Declaramos que SIM”, como nos modelos de proposta das prefeituras (Piraí do Sul PE 53, Anexo II).`,
