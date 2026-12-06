@@ -919,6 +919,8 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
 .ib-kv b { display: block; font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ib-kv b em { font-style: normal; font-weight: 600; font-size: 11px; color: var(--muted); }
 .ib-ft { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 38px; padding-top: 6px; box-sizing: border-box; border-top: 1px dashed var(--line); }
+.ib-buyg { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 75%; }
+.ib-buyg .ib-buy { max-width: none; min-width: 0; }
 .ib-buy { max-width: 62%; min-height: 30px; padding: 2px 10px; gap: 5px; }
 .ib-buy { text-decoration: none; }
 .ib-buy .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1834,7 +1836,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.182.0';
+  const APP_VERSION = '1.182.1';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -7025,7 +7027,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         ${kv('Teto un.', c.teto != null ? C.brl(c.teto) : '—')}
         ${kv('Lucro', c.lucro == null ? '—' : `<span style="color:${lucroCor}">${C.brl(c.lucro)}</span>`)}
       </div>
-      <div class="ib-ft">${c.estrelas != null ? `<span class="stars s${c.estrelas}" title="${c.estrelas} de 5 estrelas · lucro ${C.pct(c.margemReal, 0)}">★${c.estrelas}${c.margemReal != null ? ' <small>' + C.pct(c.margemReal, 0) + '</small>' : ''}</span>` : '<span></span>'}${k ? `<a class="btn sm lk ib-buy" href="${esc(k.href)}" target="_blank" rel="noopener noreferrer" data-act="link-externo" title="Comprar: ${esc(k.label || 'link')}">${icon('cart', 'sm')}<span class="ell">Comprar</span></a>` : '<span class="muted tiny">sem link</span>'}</div>
+      <div class="ib-ft">${c.estrelas != null ? `<span class="stars s${c.estrelas}" title="${c.estrelas} de 5 estrelas · lucro ${C.pct(c.margemReal, 0)}">★${c.estrelas}${c.margemReal != null ? ' <small>' + C.pct(c.margemReal, 0) + '</small>' : ''}</span>` : '<span></span>'}${k ? `<span class="ib-buyg"><button type="button" class="ic-btn i-copy" data-act="copiar-link-compra" data-id="${it.id}" title="Copiar o link de compra" aria-label="Copiar o link de compra">${icon('copy', 'sm')}</button><a class="btn sm lk ib-buy" href="${esc(k.href)}" target="_blank" rel="noopener noreferrer" data-act="link-externo" title="Comprar: ${esc(k.label || 'link')}">${icon('cart', 'sm')}<span class="ell">Comprar</span></a></span>` : '<span class="muted tiny">sem link</span>'}</div>
     </article>`;
   }
   // guia Itens: aviso de itens sem foto no catálogo e de preços cotados para revisar (pedido do João, 04/11/2026)
@@ -8394,6 +8396,13 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       case 'pos-pago': UI.keepScroll = true; store.upsertPregao({ id, pagoEm: C.hojeISO() }); toast('Pagamento registrado'); break;
       case 'pos-desfaz-entrega': UI.keepScroll = true; store.get().itens.filter((i) => i.pregaoId === id && i.entregueEm).forEach((i) => store.upsertItem({ id: i.id, entregueEm: '' })); store.upsertPregao({ id, entregueEm: '', pagoEm: '' }); toast('Entrega desfeita'); break;
       case 'pos-desfaz-pago': UI.keepScroll = true; store.upsertPregao({ id, pagoEm: '' }); toast('Pagamento desfeito'); break;
+      case 'copiar-link-compra': {
+        e.stopPropagation();
+        const it1 = store.get().itens.find((i) => i.id === id), k1 = it1 ? comprasDoItem(it1).filter((x) => x.href)[0] : null;
+        if (!k1) { toast('Item sem link de compra'); break; }
+        copiarTexto(k1.href).then((ok) => toast(ok ? 'Link de compra copiado' : 'Não consegui copiar. Selecione e copie à mão'));
+        break;
+      }
       case 'copiar-desc-item': {
         const it0 = store.get().itens.find((i) => i.id === id);
         const txt = it0 ? String((it0.descEdital && it0.descEdital.trim()) || it0.descricao || '').trim() : '';
