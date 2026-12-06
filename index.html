@@ -1293,7 +1293,8 @@ html .pq-grid > .pcard.falta-dados { padding: 15px; }
 .icard:hover { border-color: var(--blue, #2c6fb7); }
 .i-tags { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .i-tetotag { font-size: 12px; font-weight: 700; color: var(--ink); background: var(--card-2, #f1f3f6); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
-.icard .i-edit { width: 28px; height: 28px; flex: none; }
+.icard .i-edit, .icard .i-copy { width: 28px; height: 28px; flex: none; }
+.cp-row > textarea ~ .cp-btn { align-self: flex-start; height: 38px; }
 /* simulador de lance */
 .sim { border: 1.5px dashed color-mix(in srgb, var(--blue) 55%, var(--line)); border-radius: 12px; padding: 10px 12px; background: color-mix(in srgb, var(--blue) 5%, var(--card)); display: flex; flex-direction: column; gap: 8px; cursor: default; }
 .sim-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
@@ -1833,7 +1834,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.181.0';
+  const APP_VERSION = '1.182.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -5229,12 +5230,12 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
           locI.addEventListener('input', locPinta);
           coloca(); [mq, mqL].forEach((m) => { if (m.addEventListener) m.addEventListener('change', coloca); else m.addListener(coloca); }); }
         // botão de copiar em marca, modelo e lance final (para colar na plataforma)
-        ['marca', 'modelo', 'lanceFinal'].forEach((n) => {
+        ['marca', 'modelo', 'lanceFinal', 'descEdital'].forEach((n) => {
           const el = $('[name=' + n + ']', form); if (!el) return;
           const row = document.createElement('div'); row.className = 'cp-row'; el.before(row); row.appendChild(el);
-          const nome = n === 'lanceFinal' ? 'lance final' : n;
+          const nome = n === 'lanceFinal' ? 'lance final' : n === 'descEdital' ? 'descrição do edital' : n;
           const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ibtn cp-btn'; b.title = 'Copiar ' + nome; b.setAttribute('aria-label', 'Copiar ' + nome); b.innerHTML = icon('copy', 'sm');
-          b.addEventListener('click', async (e) => { e.preventDefault(); const t = el.value.trim(); if (!t) { toast('Nada para copiar em ' + nome); return; } toast((await copiarTexto(t)) ? 'Copiado: ' + t : 'Não consegui copiar'); });
+          b.addEventListener('click', async (e) => { e.preventDefault(); const t = el.value.trim(); if (!t) { toast('Nada para copiar em ' + nome); return; } toast((await copiarTexto(t)) ? (n === 'descEdital' ? 'Descrição copiada' : 'Copiado: ' + t) : 'Não consegui copiar'); });
           row.appendChild(b);
         });
         // lance final automático: guarda o que foi preenchido sozinho, para acompanhar o teto até ele digitar outro
@@ -6449,7 +6450,8 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const tetoTag = !c.fora && c.teto != null ? `<span class="i-tetotag">Teto ${C.brl(c.teto)}</span>` : '';
     const desc = `<h4 class="i-desc" title="${esc(it.descricao)}">${esc(it.descricao)}</h4>`;
     // editar só pelo lápis (clicar no cartão não abre mais a edição)
-    const btnEditar = `<button type="button" class="ic-btn i-edit" data-act="editar-item" data-id="${it.id}" title="Editar item" aria-label="Editar item">${icon('edit', 'sm')}</button>`;
+    const btnCopiarD = `<button type="button" class="ic-btn i-copy" data-act="copiar-desc-item" data-id="${it.id}" title="Copiar a descrição do item (como está no edital)" aria-label="Copiar descrição do item">${icon('copy', 'sm')}</button>`;
+    const btnEditar = btnCopiarD + `<button type="button" class="ic-btn i-edit" data-act="editar-item" data-id="${it.id}" title="Editar item" aria-label="Editar item">${icon('edit', 'sm')}</button>`;
     if (c.fora) {
       return `<article class="icard fora${temRevisar(it) ? ' revisar' : ''}" data-id="${it.id}">
         <div class="i-hd">${tag}<div class="rcol"><span class="badge off">Fora da disputa</span>${btnEditar}</div></div>${desc}${motivoForaHtml(it)}${revHtml(it)}
@@ -7013,7 +7015,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const lucroCor = c.lucro == null ? '' : c.lucro < 0 ? 'var(--red)' : 'var(--green)';
     const kv = (l, v, cls) => `<div class="ib-kv${cls ? ' ' + cls : ''}"><span>${l}</span><b>${v}</b></div>`;
     return `<article class="ibox${c.fora || (c.naoGanhou && !it.possivelGanhar) ? ' apagado' : ''}${temRevisar(it) ? ' revisar' : ''}" data-id="${it.id}">
-      <div class="ib-hd"><span class="ib-num">${num}</span>${colocTag}${tag}${temRevisar(it) ? `<span class="badge warn" title="${esc('Revisar: ' + it.revisar)}">Revisar</span>` : ''}${!c.fora && !it.semLance && !(String(it.marca || '').trim() && String(it.modelo || '').trim()) ? '<span class="badge bad ib-ic" title="' + (!String(it.marca || '').trim() && !String(it.modelo || '').trim() ? 'Sem marca/modelo' : !String(it.marca || '').trim() ? 'Sem marca' : 'Sem modelo') + ': a proposta não é gerada sem eles">' + icon('alert', 'sm') + '</span>' : ''}${!c.fora && !it.semLance && !(Number(it.fotosN) > 0) ? '<span class="badge bad ib-ic" title="Sem foto no catálogo">' + icon('image', 'sm') + '</span>' : ''}<button type="button" class="ic-btn" data-act="editar-item" data-id="${it.id}" title="Editar item" aria-label="Editar item">${icon('edit', 'sm')}</button></div>
+      <div class="ib-hd"><span class="ib-num">${num}</span>${colocTag}${tag}${temRevisar(it) ? `<span class="badge warn" title="${esc('Revisar: ' + it.revisar)}">Revisar</span>` : ''}${!c.fora && !it.semLance && !(String(it.marca || '').trim() && String(it.modelo || '').trim()) ? '<span class="badge bad ib-ic" title="' + (!String(it.marca || '').trim() && !String(it.modelo || '').trim() ? 'Sem marca/modelo' : !String(it.marca || '').trim() ? 'Sem marca' : 'Sem modelo') + ': a proposta não é gerada sem eles">' + icon('alert', 'sm') + '</span>' : ''}${!c.fora && !it.semLance && !(Number(it.fotosN) > 0) ? '<span class="badge bad ib-ic" title="Sem foto no catálogo">' + icon('image', 'sm') + '</span>' : ''}<button type="button" class="ic-btn" data-act="copiar-desc-item" data-id="${it.id}" title="Copiar a descrição do item (como está no edital)" aria-label="Copiar descrição do item">${icon('copy', 'sm')}</button><button type="button" class="ic-btn" data-act="editar-item" data-id="${it.id}" title="Editar item" aria-label="Editar item">${icon('edit', 'sm')}</button></div>
       <div class="ib-nm${c.fora ? ' fora' : ''}"><h4 class="ib-nome" title="${esc(it.descricao)}">${esc(nomeCurto(it.descricao, 38))}</h4>${c.fora ? motivoForaHtml(it) : ''}</div>
       <div class="ib-grid">
         ${kv('Qtd', C.qtdBR(it.qtd) + (it.unidade ? ' <em>' + esc(String(it.unidade).toLowerCase()) + '</em>' : ''))}
@@ -8392,6 +8394,13 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       case 'pos-pago': UI.keepScroll = true; store.upsertPregao({ id, pagoEm: C.hojeISO() }); toast('Pagamento registrado'); break;
       case 'pos-desfaz-entrega': UI.keepScroll = true; store.get().itens.filter((i) => i.pregaoId === id && i.entregueEm).forEach((i) => store.upsertItem({ id: i.id, entregueEm: '' })); store.upsertPregao({ id, entregueEm: '', pagoEm: '' }); toast('Entrega desfeita'); break;
       case 'pos-desfaz-pago': UI.keepScroll = true; store.upsertPregao({ id, pagoEm: '' }); toast('Pagamento desfeito'); break;
+      case 'copiar-desc-item': {
+        const it0 = store.get().itens.find((i) => i.id === id);
+        const txt = it0 ? String((it0.descEdital && it0.descEdital.trim()) || it0.descricao || '').trim() : '';
+        if (!txt) { toast('Item sem descrição para copiar'); break; }
+        copiarTexto(txt).then((ok) => toast(ok ? 'Descrição copiada' : 'Não consegui copiar. Selecione e copie à mão'));
+        break;
+      }
       case 'copiar-cnpj': {
         const v = String(((store.get().config || {}).empresa || {}).cnpj || '').trim();
         if (!v) { toast('CNPJ não preenchido (Config › Meus dados)'); break; }
