@@ -315,6 +315,9 @@
     `Gera o catálogo isolado em PDF ou em Word (montado “na mão”: XML do Word + zip sem compressão, cerca de 100 linhas).`, { red: ['pdf-catalogo'], para: 'Manter só se você realmente envia o catálogo em Word.', sel: ['[data-act=cat-docx]', '[data-act=cat-gerar]'] });
   F('pdf-compartilhar', AR.pdf, 2, 'revisar', 'Botão Compartilhar o PDF',
     `Usa a folha de compartilhamento do celular. Em PC não aparece.`, { sel: ['[data-act=pdf-compartilhar]'] });
+  F('armazenamento-compactado', AR.sync, 5, 'manter', 'Dados do aparelho compactados (limite do iPhone)',
+    `v1.185.0 (07/12/2026): o bloco de dados do aparelho (mp.state.v1) passou de 2 milhões de caracteres e o iPhone, que deixa ~5 MB por site, avisava "Armazenamento do aparelho cheio". Acima de 800 mil caracteres o bloco é gravado compactado (LZ-string, ~7x menor, marca no começo); abaixo disso continua JSON puro. Compactado, a gravação espera 1,5 s de sossego e é forçada ao esconder/fechar o app (store.flush). Memória, nuvem e backup não mudam. Teste: tests/armazenamento_lz.py.`,
+    { ev: ['LIMITE_PLANO', 'gravarAgora'], para: 'Manter.' });
   F('copiar-revisao-item', AR.item, 4, 'manter', 'Copiar dados do item para a revisão',
     `v1.184.0 (07/12/2026): o botão de copiar do cartão do item (guia Pregões e guia Itens) copia num texto só o pregão, lote/item, quantidade, teto, custo, a descrição do edital, os links de compra e os ids, para colar na conversa da revisão (etapa 3). O botão da janela do item continua copiando só a descrição.`,
     { sel: ['[data-act=copiar-revisao-item]'] });
