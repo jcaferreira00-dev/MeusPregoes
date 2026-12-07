@@ -315,6 +315,9 @@
     `Gera o catálogo isolado em PDF ou em Word (montado “na mão”: XML do Word + zip sem compressão, cerca de 100 linhas).`, { red: ['pdf-catalogo'], para: 'Manter só se você realmente envia o catálogo em Word.', sel: ['[data-act=cat-docx]', '[data-act=cat-gerar]'] });
   F('pdf-compartilhar', AR.pdf, 2, 'revisar', 'Botão Compartilhar o PDF',
     `Usa a folha de compartilhamento do celular. Em PC não aparece.`, { sel: ['[data-act=pdf-compartilhar]'] });
+  F('copiar-revisao-item', AR.item, 4, 'manter', 'Copiar dados do item para a revisão',
+    `v1.184.0 (07/12/2026): o botão de copiar do cartão do item (guia Pregões e guia Itens) copia num texto só o pregão, lote/item, quantidade, teto, custo, a descrição do edital, os links de compra e os ids, para colar na conversa da revisão (etapa 3). O botão da janela do item continua copiando só a descrição.`,
+    { sel: ['[data-act=copiar-revisao-item]'] });
   F('foto-tela-cheia', AR.item, 4, 'manter', 'Ver foto do catálogo em tela cheia',
     `v1.183.0 (07/12/2026): tocar ou clicar na miniatura da foto (catálogo da guia Proposta e janela do item) abre a foto grande, com fundo escuro; setas, teclado (← → Esc) ou arrastar no celular passam de foto; X ou toque fora fecha. Só visualização: não muda a foto nem o PDF.`,
     { sel: ['img[data-foto-ver]', '.fv-wrap'], ev: 'FotoVer (abrir/fechar), data-foto-ver nas miniaturas.' });

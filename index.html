@@ -1849,7 +1849,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.183.0';
+  const APP_VERSION = '1.184.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -6467,7 +6467,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const tetoTag = !c.fora && c.teto != null ? `<span class="i-tetotag">Teto ${C.brl(c.teto)}</span>` : '';
     const desc = `<h4 class="i-desc" title="${esc(it.descricao)}">${esc(it.descricao)}</h4>`;
     // editar só pelo lápis (clicar no cartão não abre mais a edição)
-    const btnCopiarD = `<button type="button" class="ic-btn i-copy" data-act="copiar-desc-item" data-id="${it.id}" title="Copiar a descrição do item (como está no edital)" aria-label="Copiar descrição do item">${icon('copy', 'sm')}</button>`;
+    const btnCopiarD = `<button type="button" class="ic-btn i-copy" data-act="copiar-revisao-item" data-id="${it.id}" title="Copiar para a revisão: descrição do edital, quantidade, teto e links" aria-label="Copiar dados do item para a revisão">${icon('copy', 'sm')}</button>`;
     const btnEditar = btnCopiarD + `<button type="button" class="ic-btn i-edit" data-act="editar-item" data-id="${it.id}" title="Editar item" aria-label="Editar item">${icon('edit', 'sm')}</button>`;
     if (c.fora) {
       return `<article class="icard fora${temRevisar(it) ? ' revisar' : ''}" data-id="${it.id}">
@@ -7032,7 +7032,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const lucroCor = c.lucro == null ? '' : c.lucro < 0 ? 'var(--red)' : 'var(--green)';
     const kv = (l, v, cls) => `<div class="ib-kv${cls ? ' ' + cls : ''}"><span>${l}</span><b>${v}</b></div>`;
     return `<article class="ibox${c.fora || (c.naoGanhou && !it.possivelGanhar) ? ' apagado' : ''}${temRevisar(it) ? ' revisar' : ''}" data-id="${it.id}">
-      <div class="ib-hd"><span class="ib-num">${num}</span>${colocTag}${tag}${temRevisar(it) ? `<span class="badge warn" title="${esc('Revisar: ' + it.revisar)}">Revisar</span>` : ''}${!c.fora && !it.semLance && !(String(it.marca || '').trim() && String(it.modelo || '').trim()) ? '<span class="badge bad ib-ic" title="' + (!String(it.marca || '').trim() && !String(it.modelo || '').trim() ? 'Sem marca/modelo' : !String(it.marca || '').trim() ? 'Sem marca' : 'Sem modelo') + ': a proposta não é gerada sem eles">' + icon('alert', 'sm') + '</span>' : ''}${!c.fora && !it.semLance && !(Number(it.fotosN) > 0) ? '<span class="badge bad ib-ic" title="Sem foto no catálogo">' + icon('image', 'sm') + '</span>' : ''}<button type="button" class="ic-btn" data-act="copiar-desc-item" data-id="${it.id}" title="Copiar a descrição do item (como está no edital)" aria-label="Copiar descrição do item">${icon('copy', 'sm')}</button><button type="button" class="ic-btn" data-act="editar-item" data-id="${it.id}" title="Editar item" aria-label="Editar item">${icon('edit', 'sm')}</button></div>
+      <div class="ib-hd"><span class="ib-num">${num}</span>${colocTag}${tag}${temRevisar(it) ? `<span class="badge warn" title="${esc('Revisar: ' + it.revisar)}">Revisar</span>` : ''}${!c.fora && !it.semLance && !(String(it.marca || '').trim() && String(it.modelo || '').trim()) ? '<span class="badge bad ib-ic" title="' + (!String(it.marca || '').trim() && !String(it.modelo || '').trim() ? 'Sem marca/modelo' : !String(it.marca || '').trim() ? 'Sem marca' : 'Sem modelo') + ': a proposta não é gerada sem eles">' + icon('alert', 'sm') + '</span>' : ''}${!c.fora && !it.semLance && !(Number(it.fotosN) > 0) ? '<span class="badge bad ib-ic" title="Sem foto no catálogo">' + icon('image', 'sm') + '</span>' : ''}<button type="button" class="ic-btn" data-act="copiar-revisao-item" data-id="${it.id}" title="Copiar para a revisão: descrição do edital, quantidade, teto e links" aria-label="Copiar dados do item para a revisão">${icon('copy', 'sm')}</button><button type="button" class="ic-btn" data-act="editar-item" data-id="${it.id}" title="Editar item" aria-label="Editar item">${icon('edit', 'sm')}</button></div>
       <div class="ib-nm${c.fora ? ' fora' : ''}"><h4 class="ib-nome" title="${esc(it.descricao)}">${esc(nomeCurto(it.descricao, 38))}</h4>${c.fora ? motivoForaHtml(it) : ''}</div>
       <div class="ib-grid">
         ${kv('Qtd', C.qtdBR(it.qtd) + (it.unidade ? ' <em>' + esc(String(it.unidade).toLowerCase()) + '</em>' : ''))}
@@ -8463,6 +8463,28 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         const it1 = store.get().itens.find((i) => i.id === id), k1 = it1 ? comprasDoItem(it1).filter((x) => x.href)[0] : null;
         if (!k1) { toast('Item sem link de compra'); break; }
         copiarTexto(k1.href).then((ok) => toast(ok ? 'Link de compra copiado' : 'Não consegui copiar. Selecione e copie à mão'));
+        break;
+      }
+      case 'copiar-revisao-item': {
+        // pacote da etapa 3 (pedido do João, 07/12/2026, v1.184.0): descrição do edital, qtd, teto e links de compra, para colar na conversa com o Claude
+        const it0 = store.get().itens.find((i) => i.id === id);
+        if (!it0) break;
+        const pz0 = store.get().pregoes.find((p) => p.id === it0.pregaoId) || {};
+        const num = [it0.loteEdital ? 'Lote ' + it0.loteEdital : '', it0.itemEdital ? 'Item ' + it0.itemEdital : ''].filter(Boolean).join(' · ') || 'Item';
+        const links = comprasDoItem(it0).map((k, i) => `${i + 1}. ${k.label || 'link'}${k.custo != null ? ' · ' + C.brl(k.custo) : ''}${k.href ? ' · ' + k.href : ''}`);
+        const txt = [
+          `PREGÃO: ${pz0.orgao || ''} · Nº ${pz0.numero || ''}${pz0.cidadeUf ? ' · ' + pz0.cidadeUf : ''}`,
+          `${num.toUpperCase()}: ${it0.descricao || ''}`,
+          `QUANTIDADE: ${C.qtdBR(it0.qtd)} ${it0.unidade || ''}`.trim(),
+          `TETO (unit.): ${it0.teto != null ? C.brl(it0.teto) : 'não informado'}`,
+          `CUSTO ATUAL (unit.): ${it0.custo != null ? C.brl(it0.custo) : 'não informado'}`,
+          'DESCRIÇÃO DO EDITAL:',
+          String((it0.descEdital && it0.descEdital.trim()) || it0.descricao || '').trim(),
+          'LINKS:',
+          ...(links.length ? links : ['(nenhum link cadastrado)']),
+          `IDs: ${it0.id} · ${it0.pregaoId}`,
+        ].join('\n');
+        copiarTexto(txt).then((ok) => toast(ok ? 'Dados do item copiados para a revisão' : 'Não consegui copiar. Selecione e copie à mão'));
         break;
       }
       case 'copiar-desc-item': {
