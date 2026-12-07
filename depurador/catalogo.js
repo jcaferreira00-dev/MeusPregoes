@@ -315,6 +315,12 @@
     `Gera o catálogo isolado em PDF ou em Word (montado “na mão”: XML do Word + zip sem compressão, cerca de 100 linhas).`, { red: ['pdf-catalogo'], para: 'Manter só se você realmente envia o catálogo em Word.', sel: ['[data-act=cat-docx]', '[data-act=cat-gerar]'] });
   F('pdf-compartilhar', AR.pdf, 2, 'revisar', 'Botão Compartilhar o PDF',
     `Usa a folha de compartilhamento do celular. Em PC não aparece.`, { sel: ['[data-act=pdf-compartilhar]'] });
+  F('foto-tela-cheia', AR.item, 4, 'manter', 'Ver foto do catálogo em tela cheia',
+    `v1.183.0 (07/12/2026): tocar ou clicar na miniatura da foto (catálogo da guia Proposta e janela do item) abre a foto grande, com fundo escuro; setas, teclado (← → Esc) ou arrastar no celular passam de foto; X ou toque fora fecha. Só visualização: não muda a foto nem o PDF.`,
+    { sel: ['img[data-foto-ver]', '.fv-wrap'], ev: 'FotoVer (abrir/fechar), data-foto-ver nas miniaturas.' });
+  F('tela-atualiza-botao', AR.cod, 4, 'manter', 'Tela atualiza na hora depois de um botão',
+    `v1.183.0 (07/12/2026): a tela só deixa de redesenhar se o campo em foco é o que está sendo digitado (antes qualquer campo pendente travava, e no iPhone o toque no botão não tira o foco do campo: "Revisado" ou "Deixar de fora" só apareciam ao fechar e abrir). Se precisar segurar, redesenha assim que o campo perde o foco.`,
+    { ev: 'render(): UI.renderAdiado + focusout.' });
   F('catalogo-dois-lugares', AR.item, 2, 'revisar', 'Descritivo/fotos no item E no catálogo da guia Proposta',
     `É o mesmo dado (descritivo + fotos) editável em dois lugares (janela do item e catálogo da guia Proposta). O atalho “Fotos e descrição para o catálogo”, que saía da janela do item, foi tirado em 04/11/2026 a pedido do João.`, { red: ['pdf-catalogo'], para: 'Se um dos lugares quase não for usado, tirar.', sel: ['[data-ir-catalogo]', '[data-cat-desc]'] });
   F('titulos-catalogo', AR.item, 2, 'fundir', 'Sugestões de título (MARCA, MODELO, DIMENSÕES…)',
