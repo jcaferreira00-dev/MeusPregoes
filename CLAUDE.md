@@ -175,6 +175,7 @@ O João baixa os documentos da plataforma (BLL, Compras.gov etc.), que vêm em v
 - Valor e capital de giro NÃO são motivo de descarte (nem o limite anual do MEI).
 - Entrega de carro: Strada com carretinha, até 3 viagens. Fora: itens grandes, pesados, frágeis
   ou que exigem instalação (geladeira, móveis grandes, barras de 6 m, telhas, toneladas…).
+- Critério de tamanho e quantidade (decisão do João, 09/12/2026; vale na busca e na análise): o que conta é o VOLUME TOTAL que cabe numa Strada com carretinha, não só o tipo do item. Cadeira empilhável: até ~50 un. cabe (ok); mais que isso, avisar. Poltrona, sofá grande, frigobar, geladeira e móveis volumosos: poucas unidades já inviabilizam (5 sofás = fora; 4 geladeiras = fora; geladeira nem 1). Máquina agrícola: fora (1 já quebra). Lote com mais de 100 unidades do mesmo item: cortar, mesmo sendo item pequeno, porque é difícil comprar essa quantidade no ML, principalmente em registro de preços. Na dúvida (volume no limite), não cortar sozinho: trazer com aviso e o João decide. Isso vale como padrão; a liberação de "itens grandes" de 09/12 foi só para aquela rodada.
 - Registros e selos (conferir em TODO item, mesmo que o edital não fale — decisão de 24/10/2026):
   ANVISA (produto para saúde: MEI não tem AFE nem licença sanitária → item fora/sem lance);
   CA (todo EPI); Inmetro (brinquedos e jogos para criança, entre outros → comprar só com selo);
