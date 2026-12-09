@@ -157,7 +157,7 @@ O João baixa os documentos da plataforma (BLL, Compras.gov etc.), que vêm em v
    - prazo de entrega (ex.: Castro 157 = 48 h úteis);
    - locais de entrega (um endereço ou vários);
    - tipo de julgamento (item ou lote/grupo), tipo de compra (registro de preços ou aquisição → `tipoCompra`) e plataforma real (o PNCP às vezes erra: Castro 157 e 163 apareciam como IPM e são BLL).
-3. **Mostrar a conferência ao João** (o que veio, o que falta, os pontos acima) e só então cotar. Atestado exigido = Desisti sem cotar (avisar). **Balanço exigido (decisão do João, 12/11/2026): NÃO descartar** — cotar normalmente e mandar no LEIA-ME o texto do pedido de esclarecimento (MEI dispensado de escrituração; aberto em 2026, sem exercício encerrado; aceitar CCMEI/DASN-SIMEI ou balanço de abertura), com o prazo.
+3. **Mostrar a conferência ao João** (o que veio, o que falta, os pontos acima) e só então cotar. Atestado exigido = Desisti sem cotar (avisar). **Balanço exigido = Desisti sem cotar (decisão do João, 08/12/2026; substitui a de 12/11):** avisar em 1 linha e não gastar tempo nem token com ele, também na busca (se o aviso já mostrar a exigência). Exceção: o edital dispensa o MEI do balanço de forma expressa.
 
 - `descEdital` ("Exigido no edital") é CÓPIA FIEL do edital (decisão de 30/10/2026): copiar e colar o texto do item exatamente como está no edital/TR, completo, sem resumir nem limpar (só tirar quebras de página e cabeçalhos de tabela que entraram no meio). O João confere tudo ao revisar as cotações.
 
@@ -182,7 +182,7 @@ O João baixa os documentos da plataforma (BLL, Compras.gov etc.), que vêm em v
   e, quando o item não puder ser vendido, `semLance: true`.
 - Certificação: procurar "Inmetro" no edital inteiro (inclusive execução/entrega). Ex.: balança do
   PE 87 de Ortigueira; capacete de skate exige EN1078; bola de tênis de mesa "oficial" pode exigir ITTF.
-- Habilitação: ainda não tem atestado de capacidade técnica (descartar se exigido); MEI não tem balanço: se exigido, cotar e pedir esclarecimento (decisão de 12/11/2026).
+- Habilitação: ainda não tem atestado de capacidade técnica (descartar se exigido); MEI não tem balanço: se exigido, Desisti sem cotar (decisão de 08/12/2026).
   Tem SICAF.
 - Pregão inviável: avisar o motivo em 1–2 linhas; no JSON ele entra como Desisti com o motivo no `obs`, sem pasta no Drive.
 - Julgamento por LOTE/GRUPO (ter que comprar o grupo inteiro): descartar. Julgamento por item, ou edital em que
