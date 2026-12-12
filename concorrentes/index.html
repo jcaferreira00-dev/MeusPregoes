@@ -384,6 +384,31 @@ function cardItem(it) {
     <div class="foot"><div class="row"><span>${ic(tipo)} ${esc(ondeCompra(it))}</span></div><div class="row lb"><span>${esc(empNome(it.empresa))}</span><span>${esc(pzNome(it.pregao))}</span></div>${meu}</div>
   </div>`;
 }
+/* ---------- resumo para colar no Claude ---------- */
+const itensVitrine = () => { const q = norm(UI.q); return lista('itens').filter((i) => (!UI.cat || i.categoria === UI.cat) && (!UI.pz || i.pregao === UI.pz) && (!q || norm([i.nome, i.marca, i.modelo, i.sub, i.obs, empNome(i.empresa), pzNome(i.pregao), ondeCompra(i)].join(' ')).includes(q))); };
+function briefing(its) {
+  const n = (v) => v == null || v === '' ? '' : String(v).replace(/\s+/g, ' ').trim(), L = [];
+  L.push(`BASE DE CONCORRENTES (vencedores de pregões) · filtro: ${UI.q || UI.cat || (UI.pz ? pzNome(UI.pz) : 'tudo')} · ${its.length} itens`);
+  L.push('Formato: item | marca modelo | preço do vencedor (ou proposta inicial) | teto | queda | onde compra | empresa | pregão');
+  its.slice(0, 80).forEach((i) => { const p = precoMostra(i), t = tetoDe(i), d = desc(i), m = meuDo(i);
+    L.push(`- ${n(i.nome)} | ${n(i.marca) || '—'} ${n(i.modelo)} | ${p != null ? brl(p) : '—'}${precoReal(i) == null && precoVenc(i) == null ? ' (inicial)' : ''} | ${t ? brl(t) : '—'} | ${d != null ? '-' + Math.round(d * 100) + '%' : '—'} | ${n(ondeCompra(i)) || '—'} | ${empNome(i.empresa)} | ${pzNome(i.pregao)}${m ? ' | MEU: custo ' + brl(num(m.custo)) + ', lance ' + brl(num(m.lanceFinal)) + ', ' + resTxt(m) : ''}${i.obs ? ' | obs: ' + n(i.obs).slice(0, 140) : ''}`); });
+  if (its.length > 80) L.push(`(+${its.length - 80} itens omitidos; refine a busca)`);
+  const pz = [...new Set(its.map((i) => i.pregao))].map((id) => get('pregoes', id)).filter(Boolean);
+  const ex = pz.map((p) => { const e = exigDe(p); return e.length ? `- ${pzNome(p.id)}: ${e.map(([, l, v]) => l + ' ' + (v === 'c' ? 'exigiu e cobrou' : v === 'f' ? 'exigiu, não cobrou' : 'não exigiu')).join('; ')}${p.nota ? ' (' + n(p.nota).slice(0, 120) + ')' : ''}` : ''; }).filter(Boolean);
+  L.push('', 'EXIGÊNCIAS DOS ÓRGÃOS NESTES PREGÕES:', ...(ex.length ? ex : ['- ainda sem exigências registradas']));
+  const rg = entidades().filter((e) => e.rigor != null && e.pz.some((p) => pz.includes(p))).map((e) => `- ${e.nome}: ${rotRigor(e.rigor)[1]} (${pct(e.rigor)})`);
+  if (rg.length) L.push('', 'RIGOR DO ÓRGÃO:', ...rg);
+  const lic = lista('licoes').filter((l) => !UI.q || norm(l.texto || l.titulo || '').includes(norm(UI.q))).slice(0, 5).map((l) => '- ' + n(l.texto || l.titulo).slice(0, 200));
+  if (lic.length) L.push('', 'LIÇÕES RELACIONADAS:', ...lic);
+  return L.join('\n');
+}
+async function copiarClaude() {
+  const its = itensVitrine(); if (!its.length) return;
+  const txt = briefing(its);
+  try { await navigator.clipboard.writeText(txt); abrir(`<h3>Copiado</h3><p class="lb">${its.length} itens, ${txt.length} caracteres. Cole na conversa com o Claude.</p><div class="acts"><button class="btn pri" data-act="fechar">Ok</button></div>`); }
+  catch (e) { abrir(`<h3>Copie o texto</h3><textarea class="input" id="bf" rows="12" style="width:100%">${esc(txt)}</textarea><div class="acts"><button class="btn pri" data-act="fechar">Fechar</button></div>`); setTimeout(() => { const t = $('#bf'); if (t) { t.focus(); t.select(); } }, 50); }
+}
+
 function telaVitrine() {
   const todos = lista('itens'); if (!todos.length) return semDados();
   const q = norm(UI.q), cats = [...new Set(todos.map((i) => i.categoria))].sort();
@@ -393,6 +418,7 @@ function telaVitrine() {
   const reais = its.filter((i) => desc(i) != null), dm = reais.length ? reais.reduce((s, i) => s + desc(i), 0) / reais.length : null;
   const precos = its.map(precoMostra).filter((v) => v != null), comMeu = its.filter((i) => meuDo(i)).length;
   return `${UI.pz ? `<div class="filtro">${ic('flag')} ${esc(pzNome(UI.pz))}<button class="btn sm" data-act="limpar-pz">Limpar</button></div>` : ''}<div class="search">${ic('search')}<input class="input" id="q" placeholder="O que você vai cotar? Ex.: cadeira, pilha, bumbo, Michael…" value="${esc(UI.q)}"></div>
+    <button class="btn" data-act="copiar-claude" style="width:100%;margin-bottom:10px">Copiar para o Claude</button>
     <select class="input m-only" data-catsel style="margin-bottom:10px"><option value="">Todas as categorias (${todos.length})</option>${cats.map((c) => `<option value="${esc(c)}"${UI.cat === c ? ' selected' : ''}>${esc(c)} (${todos.filter((i) => i.categoria === c).length})</option>`).join('')}</select>
     <div class="chips"><button class="chip ${!UI.cat ? 'on' : ''}" data-cat="">Todos <b>${todos.length}</b></button>${cats.map((c) => `<button class="chip ${UI.cat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)} <b>${todos.filter((i) => i.categoria === c).length}</b></button>`).join('')}</div>
     <div class="kpis"><div class="kpi"><div class="l">Itens</div><div class="v">${its.length}</div><div class="s">${new Set(its.map((i) => norm(i.marca))).size} marcas</div></div>
@@ -552,6 +578,7 @@ document.addEventListener('click', (ev) => {
   const a = t.dataset.act;
   if (a === 'fechar') return fechar();
   if (a === 'salvar-exig') { const f = $('#fExig'), d = ler(f), ex = {}; EXIG.forEach(([k]) => { if (d[k]) ex[k] = d[k]; }); gravar('pregoes', f.dataset.id, { exig: ex, nota: d.nota }); return fechar(); }
+  if (a === 'copiar-claude') return copiarClaude();
   if (a === 'limpar-pz') { UI.pz = ''; return render(); }
   if (a === 'login') return Nuvem.entrar(ler($('#fLogin')));
   if (a === 'nova-licao') return formLic(null);
