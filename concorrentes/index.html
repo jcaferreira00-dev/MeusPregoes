@@ -134,7 +134,7 @@ html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
   .top.min { padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: 4px; }
   .top.min h1 { font-size: 14px; } .top.min .sync { font-size: 10px; padding: 1px 7px; } .top.min #btnConta { display: none; }
   .tabs { display: none; }
-  .bnav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .bnav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
   .bnav button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; padding: 6px 2px; border-radius: 10px; color: var(--muted); font-weight: 700; font-size: 10.5px; cursor: pointer; min-width: 0; }
   .bnav button svg { width: 22px; height: 22px; } .bnav button.on { color: var(--blue); background: var(--blue-soft); }
   main { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
@@ -151,6 +151,14 @@ html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
   .emp .cd .foot .row { flex-wrap: wrap; }
   .kpi .v { font-size: 18px; }
 }
+
+.ex { display: flex; flex-wrap: wrap; gap: 5px; }
+.ex span { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
+.ex .c { background: var(--red-soft); color: var(--red); } .ex .f { background: var(--amber-soft); color: var(--amber); } .ex .n { background: var(--green-soft); color: var(--green); }
+.bar2 { height: 8px; border-radius: 5px; background: var(--line); overflow: hidden; } .bar2 i { display: block; height: 100%; background: var(--red); }
+.mais { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.mais button { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); font-weight: 800; font-size: 16px; text-align: left; cursor: pointer; box-shadow: var(--shadow); }
+.mais button svg { width: 22px; height: 22px; color: var(--blue); } .mais button small { display: block; font-weight: 600; font-size: 12.5px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -183,7 +191,7 @@ const SVG = { search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
   loja: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11.2L21 8H6.2"/>', vit: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   cmp: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>', doc: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>', bulb: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
   db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-  alert: '<path d="M12 3 2 21h20z"/><path d="M12 10v4M12 17.5v.5"/>', cat: '<path d="M6 3h9l5 5v13H6z"/><path d="M9 12h6M9 16h6"/>', home: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', flag: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>', trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M10 17h4M9 21h6M12 13v4"/>' };
+  alert: '<path d="M12 3 2 21h20z"/><path d="M12 10v4M12 17.5v.5"/>', cat: '<path d="M6 3h9l5 5v13H6z"/><path d="M9 12h6M9 16h6"/>', mais: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>', ent: '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>', home: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', flag: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>', trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M10 17h4M9 21h6M12 13v4"/>' };
 const ic = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${SVG[k] || ''}</svg>`;
 const COLS = ['itens', 'empresas', 'pregoes', 'licoes', 'arquivos'];
 const vazio = () => ({ itens: {}, empresas: {}, pregoes: {}, licoes: {}, arquivos: {}, at: 0 });
@@ -238,12 +246,14 @@ const resultado = (m) => m.ganhou === true ? 'venci' : m.ganhou === false ? 'per
 const resTxt = (m) => resultado(m) === 'venci' ? 'Venci' : m.colocacao ? m.colocacao + 'º' : resultado(m) === 'perdi' ? 'Perdi' : 'Aguardando';
 
 /* ---------- telas ---------- */
-const TABS = [['inicio', 'Início', 'home', 'Início'], ['vitrine', 'Vitrine', 'vit', 'Vitrine'], ['comparativo', 'Meu comparativo', 'cmp', 'Comparar'], ['como', 'Proposta e catálogo', 'doc', 'Empresas'], ['licoes', 'Lições', 'bulb', 'Lições'], ['dados', 'Dados', 'db', 'Dados']];
+const TABS = [['inicio', 'Início', 'home', 'Início'], ['vitrine', 'Vitrine', 'vit', 'Vitrine'], ['marcas', 'Marcas e fornecedores', 'tag', 'Marcas'], ['entidades', 'Entidades', 'ent', 'Entidades'], ['comparativo', 'Meu comparativo', 'cmp', 'Comparar'], ['como', 'Proposta e catálogo', 'doc', 'Empresas'], ['licoes', 'Lições', 'bulb', 'Lições'], ['dados', 'Dados', 'db', 'Dados']];
+const MOB = [['inicio', 'home', 'Início'], ['vitrine', 'vit', 'Vitrine'], ['marcas', 'tag', 'Marcas'], ['entidades', 'ent', 'Entidades'], ['mais', 'mais', 'Mais']];
+const SECUND = ['mais', 'comparativo', 'como', 'licoes', 'dados'];
 function render() {
   if (!Nuvem.liberado()) { $('#tabs').innerHTML = ''; $('#bnav').innerHTML = ''; $('#app').innerHTML = telaLogin(); return; }
   $('#tabs').innerHTML = TABS.map(([k, l, i]) => `<button data-tab="${k}" class="${UI.tab === k ? 'on' : ''}">${ic(i)}<span>${l}</span></button>`).join('');
-  $('#bnav').innerHTML = TABS.map(([k, l, i, c]) => `<button data-tab="${k}" class="${UI.tab === k ? 'on' : ''}">${ic(i)}<span>${c}</span></button>`).join('');
-  const f = { inicio: telaInicio, vitrine: telaVitrine, comparativo: telaComparativo, como: telaComo, licoes: telaLicoes, dados: telaDados }[UI.tab] || telaInicio;
+  $('#bnav').innerHTML = MOB.map(([k, i, c]) => `<button data-tab="${k}" class="${(k === 'mais' ? SECUND.includes(UI.tab) : UI.tab === k) ? 'on' : ''}">${ic(i)}<span>${c}</span></button>`).join('');
+  const f = { inicio: telaInicio, marcas: telaMarcas, entidades: telaEntidades, mais: telaMais, vitrine: telaVitrine, comparativo: telaComparativo, como: telaComo, licoes: telaLicoes, dados: telaDados }[UI.tab] || telaInicio;
   const y = window.scrollY; $('#app').innerHTML = (UI.tab === 'inicio' ? '' : faixaUltimo()) + f(); window.scrollTo(0, y);
 }
 const semDados = () => `<div class="card empty">Ainda não há dados. Abra <b>Dados</b> e use <b>Importar JSON</b> com o arquivo da análise.<div class="acts" style="justify-content:center"><button class="btn pri" data-tab="dados">Ir para Dados</button></div></div>`;
@@ -285,6 +295,72 @@ function telaInicio() {
       ${pend == null ? '<p class="lb">Lendo os seus pregões…</p>' : pend.length ? `<div class="plist">${pend.map((p) => `<div class="pl pend"><div class="nb">${ic('doc')}</div><div style="min-width:0"><div class="t">${esc(nPz(p))}</div><div class="s">${esc(String(p.orgao || '').replace(/^(Prefeitura Municipal de|Município de|MUNICIPIO DE)\s*/i, ''))}</div></div><div style="text-align:right"><span class="tg">${esc(p.status || '')}</span><div class="s">${esc(dmy(p.sessao))}</div></div></div>`).join('')}</div>` : '<p class="lb">Nada pendente: todos os pregões em que você participou já estão aqui.</p>'}</div>
     <div class="card"><h2>${ic('cat')} Pregões analisados <span class="tg">${P.length}</span></h2><div class="plist">
       ${P.map((p, i) => { const st = statsPz(p.id); return `<div class="pl ${i === 0 ? 'novo' : ''}" data-pz="${p.id}"><div class="nb">${P.length - i}</div><div style="min-width:0"><div class="t">${esc(pzNome(p.id))}${i === 0 ? ' <span class="tg blue">último</span>' : ''}</div><div class="s">${esc(p.objeto || '')}</div></div><div class="s" style="text-align:right">${st.itens} itens<br>${st.emp} empresas</div></div>`; }).join('')}</div></div>`;
+}
+
+/* ---------- exigências do edital e cobrança por entidade ---------- */
+const EXIG = [['inmetro', 'Inmetro/certificação'], ['catalogo', 'Catálogo'], ['amostra', 'Amostra'], ['atestado', 'Atestado técnico'], ['balanco', 'Balanço'], ['anvisa', 'ANVISA/registro'], ['marcaModelo', 'Marca e modelo']];
+const EXV = [['', 'Não sei'], ['n', 'Não exigiu'], ['f', 'Exigiu, mas não cobrou'], ['c', 'Exigiu e cobrou']];
+const exigDe = (p) => { const e = p.exig || {}; return EXIG.map(([k, l]) => [k, l, e[k] || '']).filter((x) => x[2]); };
+function rigorPz(p) { const e = exigDe(p); if (!e.length) return null; const pts = e.reduce((s, x) => s + (x[2] === 'c' ? 2 : x[2] === 'f' ? 1 : 0), 0); return { pts, max: e.length * 2, ped: e.filter((x) => x[2] !== 'n').length, cob: e.filter((x) => x[2] === 'c').length, reg: e.length }; }
+const exChips = (p) => { const e = exigDe(p); return e.length ? `<div class="ex">${e.map(([, l, v]) => `<span class="${v}">${v === 'c' ? '● ' : v === 'f' ? '◑ ' : '○ '}${esc(l)}</span>`).join('')}</div>` : '<div class="lb">Sem exigências registradas</div>'; };
+function entidades() {
+  const m = new Map();
+  lista('pregoes').forEach((p) => { const k = norm(String(p.cidade || p.orgao).split('/')[0]); if (!m.has(k)) m.set(k, { nome: String(p.cidade || p.orgao).split('/')[0], pz: [] }); m.get(k).pz.push(p); });
+  return [...m.values()].map((e) => { const r = e.pz.map(rigorPz).filter(Boolean), pts = r.reduce((s, x) => s + x.pts, 0), max = r.reduce((s, x) => s + x.max, 0), ped = r.reduce((s, x) => s + x.ped, 0), cob = r.reduce((s, x) => s + x.cob, 0), reg = r.reduce((s, x) => s + x.reg, 0);
+    return Object.assign(e, { nReg: r.length, rigor: max ? pts / max : null, ped, cob, reg }); })
+    .sort((a, b) => (b.rigor == null ? -1 : b.rigor) - (a.rigor == null ? -1 : a.rigor) || b.pz.length - a.pz.length);
+}
+const rotRigor = (v) => v == null ? ['', 'Sem dados'] : v >= 0.6 ? ['bad', 'Rigorosa'] : v >= 0.3 ? ['warn', 'Moderada'] : ['ok', 'Branda'];
+function telaEntidades() {
+  if (!lista('pregoes').length) return semDados();
+  const E = entidades(), com = E.filter((e) => e.rigor != null), pzReg = lista('pregoes').filter((p) => rigorPz(p)).length, bra = com.filter((e) => e.rigor < 0.3).slice(-3).reverse();
+  return `<div class="kpis"><div class="kpi"><div class="l">Entidades</div><div class="v">${E.length}</div></div><div class="kpi"><div class="l">Pregões com exigências</div><div class="v">${pzReg}<span class="lb"> de ${lista('pregoes').length}</span></div></div>
+      <div class="kpi"><div class="l">Mais rigorosa</div><div class="v" style="font-size:16px">${com.length ? esc(com[0].nome) : '—'}</div><div class="s">${com.length ? pct(com[0].rigor) + ' de rigor' : ''}</div></div>
+      <div class="kpi"><div class="l">Mais brandas</div><div class="v" style="font-size:16px">${bra.length ? esc(bra.map((e) => e.nome).join(', ')) : '—'}</div><div class="s">onde dá para arriscar</div></div></div>
+    <div class="card"><p class="lb" style="margin:0">Rigor = quanto o órgão exige no edital e quanto realmente cobra do vencedor. <b>●</b> exigiu e cobrou · <b>◑</b> exigiu, mas não cobrou · <b>○</b> não exigiu. As exigências entram quando você envia o edital de cada pregão; também dá para marcar à mão em cada pregão.</p></div>
+    ${E.map((e) => { const [c, t] = rotRigor(e.rigor); return `<div class="cd" style="margin-bottom:10px" data-ent="${esc(norm(e.nome))}"><div class="row"><div class="nm">${esc(e.nome)}</div><span class="tg ${c}">${t}</span></div>
+      <div class="lb">${e.pz.length} pregão(ões) analisado(s) · ${e.nReg} com exigências</div>
+      ${e.rigor != null ? `<div class="bar2"><i style="width:${Math.round(e.rigor * 100)}%"></i></div><div class="row lb"><span>Exige ${e.ped} de ${e.reg} · cobra ${e.cob} de ${e.ped || 0}</span><span><b>${pct(e.rigor)}</b> de rigor</span></div>` : ''}</div>`; }).join('')}`;
+}
+function verEntidade(k) {
+  const e = entidades().find((x) => norm(x.nome) === k); if (!e) return;
+  abrir(`<h3>${esc(e.nome)}</h3><div class="lb" style="margin-bottom:10px">${e.pz.length} pregão(ões)</div>${e.pz.sort((a, b) => pzNome(a.id).localeCompare(pzNome(b.id))).map((p) => `<div class="card" style="margin-bottom:10px"><div class="row"><b>${esc(pzNome(p.id))}</b><button class="btn sm" data-exig-edit="${p.id}">Exigências</button></div><div class="lb" style="margin:2px 0 6px">${esc(p.objeto || '')}</div>${exChips(p)}${p.nota ? `<div class="note" style="margin-top:6px">${esc(p.nota)}</div>` : ''}</div>`).join('')}
+    <div class="acts"><button class="btn" data-act="fechar">Fechar</button></div>`);
+}
+function formExig(id) {
+  const p = get('pregoes', id); if (!p) return; const e = p.exig || {};
+  abrir(`<h3>Exigências · ${esc(pzNome(id))}</h3><p class="lb">O que o edital pediu e se o órgão cobrou do vencedor.</p><form id="fExig" class="fg" data-id="${esc(id)}">${EXIG.map(([k, l]) => fs(k, l, e[k] || '', EXV, 'w4')).join('')}${fi('nota', 'Anotação do pregão', p.nota, 'w4', 'area')}</form>
+    <div class="acts"><button class="btn" data-act="fechar">Cancelar</button><button class="btn pri" data-act="salvar-exig">Salvar</button></div>`);
+}
+
+/* ---------- marcas, modelos e onde compram ---------- */
+const mkKey = (m) => norm(String(m || '').replace(/\s+/g, ' ')), mkOk = (m) => { const k = mkKey(m); return k && k !== '—' && k !== '-'; };
+function marcas() {
+  const m = new Map();
+  lista('itens').filter((i) => mkOk(i.marca)).forEach((i) => { const k = mkKey(i.marca); if (!m.has(k)) m.set(k, { nome: i.marca, its: [] }); m.get(k).its.push(i); });
+  return [...m.values()].sort((a, b) => b.its.length - a.its.length || a.nome.localeCompare(b.nome));
+}
+function telaMarcas() {
+  const todos = lista('itens'); if (!todos.length) return semDados();
+  const aba = UI.mk || 'marcas', q = norm(UI.qm || '');
+  const seg = `<div class="seg" style="margin-bottom:10px;display:flex">${[['marcas', 'Marcas e modelos'], ['onde', 'Onde compram']].map(([k, l]) => `<button style="flex:1" data-mk="${k}" class="${aba === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const busca = `<div class="search">${ic('search')}<input class="input" id="qm" placeholder="Marca, modelo, fornecedor…" value="${esc(UI.qm || '')}"></div>`;
+  const faixa = (its) => { const v = its.map(precoMostra).filter((x) => x != null); return v.length ? (Math.min(...v) === Math.max(...v) ? brl(v[0]) : brl(Math.min(...v)) + ' – ' + brl(Math.max(...v))) : '—'; };
+  if (aba === 'onde') {
+    const g = new Map(); todos.forEach((i) => { const o = ondeCompra(i) || 'Não informado'; const k = norm(o); if (!g.has(k)) g.set(k, { nome: o, its: [] }); g.get(k).its.push(i); });
+    const L = [...g.values()].filter((x) => !q || norm(x.nome + ' ' + x.its.map((i) => i.marca).join(' ')).includes(q)).sort((a, b) => b.its.length - a.its.length);
+    return seg + busca + `<div class="grid">${L.map((x) => `<div class="cd" data-brand="${esc(x.nome)}"><div class="row"><div class="nm">${esc(x.nome)}</div><span class="tg">${x.its.length} itens</span></div>
+      <div class="tags">${[...new Set(x.its.map((i) => i.marca).filter(mkOk))].slice(0, 6).map((b) => `<span class="tg mm">${esc(b)}</span>`).join('')}</div>
+      <div class="foot"><div class="row lb"><span>${[...new Set(x.its.map((i) => empNome(i.empresa)))].slice(0, 3).map(esc).join(', ')}</span><span>${faixa(x.its)}</span></div></div></div>`).join('')}</div>`;
+  }
+  const L = marcas().filter((x) => !q || norm(x.nome + ' ' + x.its.map((i) => i.modelo + ' ' + i.nome + ' ' + empNome(i.empresa) + ' ' + ondeCompra(i)).join(' ')).includes(q));
+  return seg + busca + `<div class="lb" style="margin-bottom:8px">${L.length} marcas · ${new Set(todos.map((i) => mkKey(i.marca) + '|' + norm(i.modelo))).size} modelos</div><div class="grid">${L.map((x) => { const mods = [...new Set(x.its.map((i) => i.modelo).filter((v) => v && v !== '—'))]; return `<div class="cd" data-brand="${esc(x.nome)}"><div class="row"><div class="nm">${esc(x.nome)}</div><span class="tg mm">${x.its.length} ${x.its.length > 1 ? 'itens' : 'item'}</span></div>
+      <div class="lb">${esc([...new Set(x.its.map((i) => i.categoria))].join(' · '))}</div>
+      ${mods.length ? `<div class="tags">${mods.slice(0, 4).map((v) => `<span class="tg">${esc(v)}</span>`).join('')}${mods.length > 4 ? `<span class="tg">+${mods.length - 4}</span>` : ''}</div>` : ''}
+      <div class="foot"><div class="row"><span>${ic(tipoCompra(x.its[0]))} ${esc(ondeCompra(x.its[0]) || '—')}</span></div><div class="row lb"><span>${[...new Set(x.its.map((i) => empNome(i.empresa)))].slice(0, 3).map(esc).join(', ')}</span><span>${faixa(x.its)}</span></div></div></div>`; }).join('')}</div>`;
+}
+function telaMais() {
+  return `<div class="mais">${[['comparativo', 'cmp', 'Meu comparativo', 'Seu custo × lance × vencedor'], ['como', 'doc', 'Proposta e catálogo', 'Como cada empresa monta'], ['licoes', 'bulb', 'Lições', 'O que aprendemos'], ['dados', 'db', 'Dados', 'Importar, exportar, PDFs analisados']].map(([k, i, t, d]) => `<button data-tab="${k}">${ic(i)}<span>${t}<small>${d}</small></span></button>`).join('')}</div>`;
 }
 
 function cardItem(it) {
@@ -456,9 +532,13 @@ const ler = (f) => Object.fromEntries(new FormData(f).entries());
 
 /* ---------- eventos ---------- */
 document.addEventListener('click', (ev) => {
-  const t = ev.target.closest('[data-tab],[data-pz],[data-cat],[data-ord],[data-cmpf],[data-ver],[data-edit],[data-edit-emp],[data-edit-lic],[data-filtro-emp],[data-act],#btnConta');
+  const t = ev.target.closest('[data-tab],[data-pz],[data-ent],[data-exig-edit],[data-mk],[data-brand],[data-cat],[data-ord],[data-cmpf],[data-ver],[data-edit],[data-edit-emp],[data-edit-lic],[data-filtro-emp],[data-act],#btnConta');
   if (!t) { if (ev.target.classList.contains('dlg')) fechar(); return; }
   if (t.id === 'btnConta') return Nuvem.conta();
+  if (t.dataset.ent) return verEntidade(t.dataset.ent);
+  if (t.dataset.exigEdit) return formExig(t.dataset.exigEdit);
+  if (t.dataset.mk) { UI.mk = t.dataset.mk; return render(); }
+  if (t.dataset.brand != null) { UI.tab = 'vitrine'; UI.pz = ''; UI.cat = ''; UI.q = t.dataset.brand; saveUI(); window.scrollTo(0, 0); return render(); }
   if (t.dataset.pz) { UI.tab = 'vitrine'; UI.pz = t.dataset.pz; UI.cat = ''; UI.q = ''; saveUI(); window.scrollTo(0, 0); return render(); }
   if (t.dataset.tab) { UI.tab = t.dataset.tab; saveUI(); fechar(); window.scrollTo(0, 0); return render(); }
   if (t.dataset.cat != null) { UI.cat = t.dataset.cat; saveUI(); return render(); }
@@ -471,6 +551,7 @@ document.addEventListener('click', (ev) => {
   if (t.dataset.filtroEmp) { UI.tab = 'vitrine'; UI.cat = ''; UI.q = empNome(t.dataset.filtroEmp); saveUI(); window.scrollTo(0, 0); return render(); }
   const a = t.dataset.act;
   if (a === 'fechar') return fechar();
+  if (a === 'salvar-exig') { const f = $('#fExig'), d = ler(f), ex = {}; EXIG.forEach(([k]) => { if (d[k]) ex[k] = d[k]; }); gravar('pregoes', f.dataset.id, { exig: ex, nota: d.nota }); return fechar(); }
   if (a === 'limpar-pz') { UI.pz = ''; return render(); }
   if (a === 'login') return Nuvem.entrar(ler($('#fLogin')));
   if (a === 'nova-licao') return formLic(null);
@@ -484,7 +565,7 @@ document.addEventListener('click', (ev) => {
   if (a === 'exportar') { const out = { versao: 2, exportadoEm: new Date().toISOString() }; COLS.forEach((c) => { out[c] = lista(c); }); const b = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }); const l = document.createElement('a'); l.href = URL.createObjectURL(b); l.download = 'concorrentes-' + new Date().toISOString().slice(0, 10) + '.json'; l.click(); }
 });
 let qT = null;
-document.addEventListener('input', (ev) => { if (ev.target.id === 'q') { UI.q = ev.target.value; clearTimeout(qT); qT = setTimeout(() => { const pos = ev.target.selectionStart; render(); const q = $('#q'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }, 150); } });
+document.addEventListener('input', (ev) => { if (ev.target.id === 'qm') { UI.qm = ev.target.value; clearTimeout(qT); qT = setTimeout(() => { const pos = ev.target.selectionStart; render(); const q = $('#qm'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }, 150); return; } if (ev.target.id === 'q') { UI.q = ev.target.value; clearTimeout(qT); qT = setTimeout(() => { const pos = ev.target.selectionStart; render(); const q = $('#q'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }, 150); } });
 document.addEventListener('change', (ev) => { if (ev.target.dataset && ev.target.dataset.catsel != null) { UI.cat = ev.target.value; saveUI(); return render(); } if (ev.target.dataset && ev.target.dataset.ordsel != null) { UI.ord = ev.target.value; saveUI(); return render(); } if (ev.target.id === 'imp') importar(ev.target.files[0]); if (ev.target.id === 'impMeus') abrirMeus(ev.target.files[0]); });
 async function abrirMeus(file) { if (!file) return; try { const d = JSON.parse(await file.text()); MEUS = { pregoes: d.pregoes || [], itens: d.itens || [], fonte: 'backup ' + file.name }; MEU_IDX = null; VENC_IDX = null; render(); } catch (e) { alert('Arquivo inválido.'); } }
 
