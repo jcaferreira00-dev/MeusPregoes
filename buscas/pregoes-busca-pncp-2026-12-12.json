@@ -1,0 +1,49 @@
+{
+ "pregoes": [
+  {
+   "id": "pz_telemaco_75_2026",
+   "numero": "75/2026",
+   "orgao": "Prefeitura Municipal de Telêmaco Borba",
+   "plataforma": "Compras.gov.br",
+   "uasg": "",
+   "cidadeUf": "Telêmaco Borba/PR",
+   "prazoPropostas": "2027-01-14T09:00",
+   "sessao": "2027-01-14T09:00",
+   "status": "Falta dados",
+   "tipoCompra": "SRP",
+   "km": 10,
+   "tempoMin": 20,
+   "viagens": 1,
+   "link": "https://pncp.gov.br/app/editais/76170240000104/2026/331",
+   "linkLicitacao": "https://pncp.gov.br/app/editais/76170240000104/2026/331",
+   "linkProposta": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98791505000752026",
+   "obs": "Busca PNCP 12/12/2026: registro de preços de luminária e material elétrico (10 itens, ~R$ 1,44 mi no total). Mesmo objeto do PCE 104/2026 (IPM, mesmo processo 32266/2026): usar o do Compras.gov. Volumes enormes: só os itens 8 (2 rolos cabo 35 mm, teto R$ 3.170,65) e 9 (100 rolos cabo extra flexível, teto R$ 471) cabem no critério; relés (5.000 un.), fita (1.800), plugue (200), cabos de 300 rolos e 500 luminárias ficam fora. Conferir julgamento, balanço e atestado no edital. Padrão elétrico: conferir selo Inmetro dos cabos.",
+   "createdAt": 1797115443199,
+   "updatedAt": 1797115443199,
+   "deleted": false
+  },
+  {
+   "id": "pz_arapoti_disp38_2026",
+   "numero": "Disp. 038/2026",
+   "orgao": "Prefeitura Municipal de Arapoti",
+   "plataforma": "BLL",
+   "cidadeUf": "Arapoti/PR",
+   "prazoPropostas": "2026-12-16T09:30",
+   "sessao": "2026-12-16T09:30",
+   "status": "Falta dados",
+   "tipoCompra": "Aquisição",
+   "modalidade": "Dispensa",
+   "km": 270,
+   "tempoMin": 239,
+   "viagens": 1,
+   "link": "https://pncp.gov.br/app/editais/75658377000131/2026/164",
+   "linkLicitacao": "https://pncp.gov.br/app/editais/75658377000131/2026/164",
+   "linkProposta": "",
+   "obs": "Busca PNCP 12/12/2026: 16 lixeiras duplas redondas vazadas para coleta seletiva em áreas externas (Secretaria de Meio Ambiente), teto R$ 534,44 cada, ~R$ 8,55 mil, processo 132/2026. PRAZO CURTO: propostas até 16/12 09:30. Conferir medidas/peso, se exige instalação e prazo de entrega no edital.",
+   "createdAt": 1797115443199,
+   "updatedAt": 1797115443199,
+   "deleted": false
+  }
+ ],
+ "itens": []
+}
