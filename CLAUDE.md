@@ -376,6 +376,7 @@ O João chama as etapas assim: 1 = busca, 2 = cotação, 3 = revisão. A etapa 3
   headset C3Tech PH-380BK, skate Lyons, raquete Vollo, caixas organizadoras, dispensers, EPIs com CA,
   calhas/rufos e ferragens de portão, Arduino/ESP32 (Eletrogate), percussão, testes psicológicos.
 - Comparar sempre pelo nº do pregão no edital e pelo processo (não pelo sequencial do PNCP).
+- NUNCA descartar só pelo título/objeto (decisão do João, 13/12/2026; caso Ponta Grossa PE 101/2026, "material para ovinos", descartado em 29/10 sem abrir os itens e que tinha cabrestos, coletes, giz de marcação, bebedouros e ferramentas leves). Só pode sair sem abrir os itens o que é CLARAMENTE serviço, obra, alimento, saúde/medicamento, combustível ou veículo; todo o resto (inclusive objeto vago, agro, "contratação de empresa para fornecimento de…") tem os itens abertos antes de decidir, e o motivo do descarte é dado pelos itens.
 
 ### REGRA: a busca segue SÓ este arquivo
 Toda busca de editais (agendada ou pedida na conversa) usa somente as definições deste CLAUDE.md
