@@ -70,6 +70,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>localStorage.setItem('mp.ui',JSON.stringify({tab:'painel'}))"); pg.reload(); pg.wait_for_timeout(800)
     pt = pg.inner_text('#main')
     ok(all(k.upper() in pt.upper() for k in ['LIMITE DO MEI', 'Saldo disponível', 'Comprometido', 'LUCRO GARANTIDO', 'Garantido depois do DAS', 'Ata sem empenho', 'DAS no ano', 'RESULTADO DAS PROPOSTAS', 'Margem dos ganhos', 'Em aberto', 'Encerrados', 'Livre']), 'Painel: limite do MEI, DAS, resultado e status continuam visíveis (Rodada 2)')
+    ok(all(k.upper() in pt.upper() for k in ['LUCRO DAS VENDAS', 'Consolidado', 'Entregue · falta o Pix', 'Falta entregar']), 'Painel: Lucro das vendas (previsto x consolidado, v1.186.0)')
     # limite do MEI (10/11/2026, v1.151.0): ata de registro de preços ganha SEM empenho não compromete o limite; com empenho compromete; compra direta compromete
     lm = pg.evaluate("""()=>{const C=window.Core;const t=1;
       const P=(id,tp,extra)=>Object.assign({id,numero:id,orgao:'O',cidadeUf:'A/PR',status:'Aguardando empenho',tipoCompra:tp,km:10,viagens:1,createdAt:t,updatedAt:t,deleted:false},extra||{});

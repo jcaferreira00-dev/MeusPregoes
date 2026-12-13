@@ -868,6 +868,14 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
 .p-top { align-items: stretch; }
 .p-top .kpi { display: flex; flex-direction: column; }
 .p-top .kpi-mei { grid-column: span 2; }
+/* v1.186.0: cartão "Lucro das vendas" (previsto x consolidado); a linha do topo passa a ter 5 colunas no PC largo */
+@media (min-width: 1200px) { .p-top { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 700px) and (max-width: 1199px) { .p-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .p-top .kpi-mei { grid-column: span 3; } }
+@media (max-width: 699px) { .p-top .kpi-lv { grid-column: span 2; } }
+.lv-cons { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; padding: 7px 10px; border-radius: 12px; background: color-mix(in srgb, #1e8449 11%, var(--card)); border: 1px solid color-mix(in srgb, #1e8449 35%, transparent); }
+.lv-cons span { font-size: 12px; font-weight: 700; color: var(--muted); } .lv-cons em { font-style: normal; font-weight: 500; font-size: 11px; }
+.lv-cons b { margin-left: auto; font-size: 18px; font-weight: 800; color: #1e8449; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lv-bar { height: 10px; margin-top: 8px; }
 .mei-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
 .mei-nums > div { min-width: 0; } .mei-nums span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
 .mei-nums b { display: block; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -1849,7 +1857,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.185.0';
+  const APP_VERSION = '1.186.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -5698,6 +5706,31 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   // linha do topo do Painel (v1.122.0, Rodada 2 do Depurador: F16, F44, F58, F87 e F88 fundidos)
   // nada foi tirado: limite, comprometido, saldo, barra de uso e alerta (antes em 4 números + cartão "Uso do limite"),
   // lucro previsto + DAS (antes cartão "Tributos") e conversão/margem dos ganhos/em aberto (antes cartão "Resultado das propostas")
+  // Lucro das vendas (pedido do João, 13/12/2026, v1.186.0): tudo o que ele VENCEU (item Venci), entregue ou não, mesmo já concluído.
+  // Previsto = lucro de todos os ganhos; Consolidado = só o que o órgão já pagou (Pix caiu: pagoEm ou status Concluído).
+  // Não muda o "Lucro garantido" (que segue só os ganhos firmes em aberto).
+  function lucroVendasHtml(R) {
+    const FORA = ['Desisti', 'Inabilitado', 'Anulado', 'Cancelado', 'Revogado', 'Deserto', 'Fracassado'];
+    const vs = [...R.pMap.values()].filter((x) => x.ganho && !FORA.includes(x.p.status));
+    const pago = (x) => !!x.p.pagoEm || LEG(x.p.status) === 'Concluído';
+    const s = (arr) => arr.reduce((a, x) => a + (x.lucro || 0), 0);
+    const cons = vs.filter(pago), ent = vs.filter((x) => !pago(x) && x.p.entregueEm), falta = vs.filter((x) => !pago(x) && !x.p.entregueEm);
+    const prev = s(vs), vCons = s(cons), vEnt = s(ent), vFalta = s(falta);
+    const ata = vs.filter((x) => !pago(x)).reduce((a, x) => a + (x.lucro || 0) * (1 - (x.fracFirme == null ? 1 : x.fracFirme)), 0);
+    const pctC = prev > 0 ? Math.max(0, Math.min(1, vCons / prev)) : 0;
+    const nota = 'Lucro previsto = lucro de tudo o que você venceu (itens marcados Venci), entregue ou não, inclusive pregões já concluídos. Consolidado = só o que o órgão já pagou (data em "Pago em" ou status Concluído). Ata de registro de preços entra pelo valor inteiro da ata; a parte sem empenho aparece separada porque o órgão pode não pedir.';
+    const tier = (cor, nome, v, n) => `<div style="display:contents"><i style="background:${cor}"></i><span>${nome} · ${n}</span><b>${C.brl0(v)}</b></div>`;
+    return `<div class="kpi kpi-lv" style="--c:#1e8449" title="${esc(nota)}"><div class="l">Lucro das vendas</div><div class="v">${C.brl0(prev)}</div><div class="s">previsto · tudo o que venci · ${vs.length} ${vs.length === 1 ? 'pregão' : 'pregões'}</div>
+        <div class="lv-cons"><span>Consolidado <em>Pix na conta</em></span><b>${C.brl0(vCons)}</b></div>
+        <div class="stack lv-bar" role="img" aria-label="Consolidado sobre o previsto"><div class="seg" style="width:${(pctC * 100).toFixed(1)}%;background:#1e8449"></div><div class="seg" style="width:${((1 - pctC) * 100).toFixed(1)}%;background:#cfe8d6"></div></div>
+        <div class="lc-tier">
+          ${tier('#1e8449', 'Pago', vCons, cons.length)}
+          ${tier('#7fc79a', 'Entregue · falta o Pix', vEnt, ent.length)}
+          ${tier('#cfe8d6', 'Falta entregar', vFalta, falta.length)}
+        </div>
+        ${ata > 0.5 ? `<div class="kv-mini m-hide"><span>dos quais ata sem empenho</span><b>${C.brl0(ata)}</b></div>` : ''}
+      </div>`;
+  }
   function painelTopoHtml(R, st) {
     const m = R.mei, T = R.tributos, LN = m.lucroN;
     const f = m.faturado, a = m.aFaturar, at = m.ataSemEmp, d = m.emDisputa, livre = Math.max(0, m.limite - (f + a + at + d));
@@ -5746,6 +5779,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
           <span>Imposto sobre vendas</span><b>${C.brl(T.impostoVenda)}${st.config.impostoPct > 0 ? ' (' + C.pct(st.config.impostoPct, 1) + ')' : ''}</b>
           ${CWB.modo ? '' : `<span>Garantido depois do DAS</span><b style="color:${T.lucroGarantidoLiquido < 0 ? 'var(--red)' : 'var(--green)'}">${C.brl(T.lucroGarantidoLiquido)}</b>`}
         </div></div>
+      ${lucroVendasHtml(R)}
       <div class="kpi" style="--c:#2f7d3a"${dec < 5 ? ' title="Ainda são poucos pregões decididos. Com 10 ou mais, a taxa de conversão fica mais confiável."' : ''}><div class="l">Resultado das propostas</div><div class="v">${taxa == null ? '—' : C.pct(taxa, 0)}</div><div class="s">conversão · ${g.length} de ${dec} decididos</div>
         <div class="kv-mini m-hide">
           <span>Margem dos ganhos</span><b>${margemG == null ? '—' : C.pct(margemG, 1)} <i>lucro ${C.brl0(lucroG)}</i></b>
