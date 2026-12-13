@@ -518,6 +518,7 @@ ou na lista "Já no app ou já descartados" — comparar por órgão + nº do pr
 | 09/12/2026 | PNCP via Chrome do João (pedida na quarta, fora do ciclo; itens grandes de compra direta liberados), 35 municípios, pregões + dispensas até 07/02/2027 (116 compras abertas, sem falhas; 3 consultas em paralelo funcionaram sem HTTP 429), itens de 15 candidatos | 7: Reserva Disp. 055, 084 e 091; Ibaiti Disp. 50; Arapoti PCE 64; Ponta Grossa 192; Ipiranga 82 | buscas/2026-12-09.md + pregoes-busca-pncp-2026-12-09.json |
 | 12/12/2026 | PNCP via Chrome do João (sábado, depois do reinício do limite), 35 municípios, pregões + dispensas até 10/02/2027 (112 compras, sem falhas), itens de 5 candidatos | 2: Telêmaco 75 (= PCE 104; só itens 8 e 9 viáveis); Arapoti Disp. 038 | buscas/2026-12-12.md + pregoes-busca-pncp-2026-12-12.json |
 | 12/12/2026 | PNCP via Chrome do João, praça Curitiba (pedida pelo João): dispensas e compra direta em 19 municípios da região metropolitana, até 10/02/2027 (349 compras; Bocaiúva do Sul, Agudos do Sul, Quitandinha, Cerro Azul e Tijucas do Sul falharam com HTTP 429) | 4: IFPR Disp. 520 e 525; SRRF09 Disp. 22/2027; Quatro Barras Disp. 28 | buscas/pregoes-fase2-2026-12-12.json |
+| 13/12/2026 | PNCP via Chrome do João (refeita a pedido, só a região de Telêmaco), 35 municípios, pregões + dispensas até 12/02/2027 (112 compras, sem falhas) | nenhum: as mesmas 112 compras de 12/12, todas já trazidas ou descartadas | — |
 
 
 ---
