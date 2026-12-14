@@ -1834,8 +1834,10 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 .qf-c { padding: 9px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; } .qf-c + .qf-c { border-left: 1px solid var(--line); }
 .qf-c small { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .qf-c b { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.qf-c.neg b, .qf .neg { color: var(--red); }
-.qf-c > b:not(:has(.neg)):not(:has(.muted)) { color: var(--green); }
+.qf .neg { color: var(--red); }
+.qf-c.t-ok > b { color: var(--green); } .qf-c.t-warn > b { color: var(--amber); } .qf-c.t-roxo > b { color: #7c3aed; } .qf-c.t-bad > b { color: var(--red); }
+.qf-c.t-roxo { background: color-mix(in srgb, #7c3aed 8%, transparent); } .qf-c.t-bad { background: var(--red-soft); } .qf-c.t-warn { background: var(--amber-soft); } .qf-c.t-ok { background: var(--green-soft); }
+.qf-nc { font-weight: 800; font-size: 11.5px; } .qf-c.t-roxo .qf-nc { color: #7c3aed; } .qf-c.t-bad .qf-nc { color: var(--red); }
 .qf-c em b.sm { font-size: 12px; font-weight: 800; color: var(--ink); display: inline; }
 .dec.ok .qf-min { background: var(--green-soft); } .dec.ok .qf-min small, .dec.ok .qf-min > b { color: var(--green); }
 .dec.warn .qf-min { background: var(--amber-soft); } .dec.warn .qf-min small, .dec.warn .qf-min > b { color: var(--amber); }
@@ -1877,7 +1879,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.192.0';
+  const APP_VERSION = '1.193.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -6519,6 +6521,10 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
     const det = soloOk ? 'sem prejuízo ganhando só este: <b class="sm">' + C.brl(s.empate * q) + '</b> no total (' + C.brl(s.empate) + '/un.) · viagem ' + C.brl(s.entrega) : '';
     const cor = (v) => v == null ? '' : v <= 0 ? ' neg' : '';
     // o que importa é o lucro no MEU LANCE (o que está em "Lance final": digitado ou o automático teto − R$ 0,02); sem nenhum, cai no teto
+    // cores dos dois lucros: verde = alcança o lucro ideal; âmbar = entre R$ 100 e o ideal; roxo = de R$ 0 a R$ 100; vermelho = prejuízo (roxo e vermelho: "Não compensa")
+    const idealL = c.solo && c.solo.lucroIdeal ? c.solo.lucroIdeal : 300;
+    const tier = (l) => l == null ? '' : l <= 0 ? ' t-bad' : l < PISO_LUCRO ? ' t-roxo' : l < idealL ? ' t-warn' : ' t-ok';
+    const nc = (l) => (l != null && l < PISO_LUCRO) ? '<span class="qf-nc">Não compensa</span>' : '';
     const refV = c.lance != null ? c.lance : c.padrao != null ? c.padrao : c.teto;
     const venda = refV != null ? q * refV : null;
     const luJunto = venda != null ? venda * (1 - imp) - c.custoTotal : null;
@@ -6528,8 +6534,8 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
       ${d.txt ? `<div class="dec-hd">${icon(d.tipo === 'ok' ? 'check' : 'alert', 'sm')}<span>${d.txt}</span></div>` : ''}
       <div class="qf-min"><div><small>Valor mínimo p/ proposta (unit.)</small><em>${minSub}${c.custoUnit != null ? ' · custo final ' + C.brl(c.custoUnit) : ''}</em></div><b class="${d.min == null ? 'neg' : ''}">${minB}</b></div>
       <div class="qf-row">
-        <div class="qf-c${cor(luSolo)}"><small>Meu lucro no lance · ganhando só este</small><b>${val(luSolo)}</b><em>${refV != null ? 'lance ' + C.brl(refV) : ''}</em></div>
-        <div class="qf-c${cor(luJunto)}"><small>Meu lucro no lance · com os outros</small><b>${val(luJunto)}</b><em>${pctDe(luJunto)}</em></div>
+        <div class="qf-c${tier(luSolo)}"><small>Meu lucro no lance · ganhando só este</small><b>${val(luSolo)}</b><em>${nc(luSolo) || (refV != null ? 'lance ' + C.brl(refV) : '')}</em></div>
+        <div class="qf-c${tier(luJunto)}"><small>Meu lucro no lance · com os outros</small><b>${val(luJunto)}</b><em>${nc(luJunto) || pctDe(luJunto)}</em></div>
       </div>
       ${det ? `<div class="qf-det">${det}</div>` : ''}
     </div>`;
