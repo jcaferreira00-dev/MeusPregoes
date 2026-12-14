@@ -767,7 +767,9 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
   .sheet-wide .formgrid { grid-auto-flow: row dense; }
   .sheet-wide .formgrid .field.full:has([name=teto]), .sheet-wide .formgrid .field.full:has([name=pregaoId]), .sheet-wide .formgrid .field.full:has([name=descricao]) { grid-column: span 2; }
   .sheet-wide .formgrid .field.full:has([name=localEntrega]), .sheet-wide .formgrid #boxEntrega { grid-column: span 1; }
-  .sheet-wide .sheet-body > .side-col { max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .sheet-wide .sheet-body > .side-col { max-height: calc(100vh - 110px); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+  .sheet-wide .sheet-body > .side-col::-webkit-scrollbar { display: none; }
+  .sheet-wide #lanceSlot [data-mv="lance"] { grid-column: 1 / -1; }
   .sheet-wide .formgrid #boxEntrega:empty { display: none; }
   .sheet-wide .formgrid:has(#boxEntrega:empty) .field.full:has([name=localEntrega]) { grid-column: span 2; }
   .sheet-wide .field:has([name=localEntrega]) > .hint { display: none; }
@@ -1875,7 +1877,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.189.0';
+  const APP_VERSION = '1.190.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -5279,9 +5281,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         </div>
         <input type="hidden" name="margem" value="${esc(v.margem)}">
         <input type="hidden" name="colocacao" value="${esc(v.colocacao)}">
-        <span hidden data-mv-home="venc"></span><div data-mv="venc">
-        ${field({ label: 'Valor do vencedor (R$ unit., se perdi)', labelHtml: 'Lance vencedor<span class="lf-x"> (R$ unit., se perdi)</span>', name: 'vencedor', value: v.vencedor, inputmode: 'decimal' })}
-        </div>
+        <input type="hidden" name="vencedor" value="${esc(v.vencedor)}">
       </div>`;
         openForm({ wide: true,
       key: 'item:' + (id || 'novo'), title: id ? 'Editar item' : 'Novo item', body, values: v,
@@ -5289,7 +5289,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         // PC: lance final e valor do vencedor ocupam a coluna da esquerda (abaixo do resumo); celular: ficam no lugar de sempre
         { const slot = $('#lanceSlot', form), uq = $('#uqSlot', form), pgS = $('#pgSlot', form), tt = $('#tetoSlot', form), mq = window.matchMedia('(min-width: 900px)');
           const mqL = window.matchMedia('(min-width: 1200px)');   // tela dividida (900–1199 px): marca e modelo ficam no formulário
-          const coloca = () => { if (!form.isConnected) return; ['lance', 'venc', 'marca', 'modelo', 'un', 'qt', 'custo', 'frete', 'teto', 'obs', 'posso'].forEach((k) => { const w = $('[data-mv="' + k + '"]', form), h = $('[data-mv-home="' + k + '"]', form); if (!w || !h) return; const vai = mq.matches && (k === 'marca' || k === 'modelo' ? mqL.matches : true); if (vai) (k === 'teto' ? tt : k === 'un' || k === 'qt' || k === 'custo' || k === 'frete' ? uq : k === 'obs' || k === 'posso' ? pgS : slot).appendChild(w); else h.after(w); }); };
+          const coloca = () => { if (!form.isConnected) return; ['lance', 'marca', 'modelo', 'un', 'qt', 'custo', 'frete', 'teto', 'obs', 'posso'].forEach((k) => { const w = $('[data-mv="' + k + '"]', form), h = $('[data-mv-home="' + k + '"]', form); if (!w || !h) return; const vai = mq.matches && (k === 'marca' || k === 'modelo' ? mqL.matches : true); if (vai) (k === 'teto' ? tt : k === 'un' || k === 'qt' || k === 'custo' || k === 'frete' ? uq : k === 'obs' || k === 'posso' ? pgS : slot).appendChild(w); else h.after(w); }); };
           // PC: "Opções de compra" sobe para a linha do "Incluir imagem"
           { const lb = $('#linkBox', form), oh = document.createElement('span'), os = $('#opcSlot', form); oh.hidden = true; lb.before(oh);
             const mvO = () => { if (!form.isConnected) return; if (mq.matches) os.appendChild(lb); else oh.after(lb); }; mvO(); if (mq.addEventListener) mq.addEventListener('change', mvO); else mq.addListener(mvO); }
