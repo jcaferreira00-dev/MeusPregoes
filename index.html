@@ -1370,7 +1370,7 @@ html .pq-grid > .pcard.al-bad, html .pq-grid > .pcard.al-warn, html .pq-grid > .
   .opc-slot .altc-t { display: none; }
   .sheet-wide .opc-slot .btn.ibtn.altc[data-alt-go] { width: 40px !important; max-width: 40px !important; min-width: 40px !important; padding: 0 !important; gap: 0; justify-content: center; }
   .sheet-wide .cat-img-row { flex-wrap: wrap; }
-  .sheet-wide .desc-left > .field > textarea.input { height: 200px; min-height: 200px; }
+  .sheet-wide .desc-left > .field > textarea.input { height: 260px; min-height: 260px; }
 }
 .opc-slot { margin-left: auto; flex: none; display: none; }
 .sheet-wide .opc-slot { display: block; }
@@ -1820,6 +1820,47 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 .gp-livre b { color: #1f7a3a; } .gp-bad .gp-livre b, .gp-warn .gp-livre b { color: var(--red); }
 .gp-card .gp-bar { margin-top: 12px; height: 6px; }
 @media (max-width: 899px) { .gp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* quadro fixo da janela do item (14/12/2026) */
+.qf-min, .qf-lance { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.qf-min > div, .qf-lance > div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.qf-min small, .qf-lance small { font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.qf-min em, .qf-lance em, .qf-c em { font-style: normal; font-size: 11.5px; color: var(--muted); }
+.qf-min > b, .qf-lance > b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
+.qf-det { padding: 7px 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); } .qf-det b.sm { color: var(--ink); }
+.qf-row { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.qf-c { padding: 9px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; } .qf-c + .qf-c { border-left: 1px solid var(--line); }
+.qf-c small { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.qf-c b { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qf-c.neg b, .qf .neg { color: var(--red); }
+.qf-c > b:not(:has(.neg)):not(:has(.muted)) { color: var(--green); }
+.qf-c em b.sm { font-size: 12px; font-weight: 800; color: var(--ink); display: inline; }
+.dec.ok .qf-min { background: var(--green-soft); } .dec.ok .qf-min small, .dec.ok .qf-min > b { color: var(--green); }
+.dec.warn .qf-min { background: var(--amber-soft); } .dec.warn .qf-min small, .dec.warn .qf-min > b { color: var(--amber); }
+.dec.bad .qf-min { background: var(--red-soft); } .dec.bad .qf-min small, .dec.bad .qf-min > b { color: var(--red); }
+.qf-lance > b { color: var(--green); } .qf-lance > b.neg { color: var(--red); }
+.sheet-wide .side-col .qf-min > b, .sheet-wide .side-col .qf-lance > b { font-size: 19px; } .sheet-wide .side-col .qf-lance em { display: none; } .sheet-wide .side-col .qf-min em { font-size: 10.5px; }
+.sheet-wide .side-col .qf-row { grid-template-columns: 1fr; } .sheet-wide .side-col .qf-c + .qf-c { border-left: 0; border-top: 1px solid var(--line); } .sheet-wide .side-col .qf-c b { font-size: 15px; } .sheet-wide .side-col .qf-c em { font-size: 10.5px; }
+@media (max-width: 600px) { .qf-min > b, .qf-lance > b { font-size: 19px; } .qf-min em, .qf-lance em { display: none; } .qf-c b { font-size: 15px; } }
+
+/* janela do item (14/12/2026): Excluir pequeno no rodapé; lápis de anotações vira retângulo amarelo; Anotações · Posso ganhar · Colocação numa linha abaixo de Unidade/Quantidade */
+.sheet-foot .btn.sh-del { flex: 0 0 auto; margin-right: auto; padding: 0 12px; min-height: 36px; }
+.obs-pen > summary { width: auto; min-width: 118px; height: 38px; padding: 0 12px; gap: 7px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: #fde68a; border: 1.5px solid #e0a800; color: #6b4a00; font-weight: 800; font-size: 12.5px; }
+.obs-pen > summary::after { content: "Anotações"; }
+.obs-pen.tem > summary { background: #fcd34d; border-color: #d48806; color: #4d3500; }
+.obs-pen[open] > summary { background: #fde68a; color: #6b4a00; border-color: #e0a800; }
+.obs-pen.volat > summary { background: #ede9fe; }
+@media (min-width: 900px) {
+  .sheet-wide #pgSlot { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; margin-top: 12px; }
+  .sheet-wide #pgSlot > [data-mv] { flex: 0 0 auto; min-width: 0; }
+  .sheet-wide #pgSlot { flex-wrap: nowrap; }
+  .sheet-wide #pgSlot [data-mv=coloc] { width: 92px; } .sheet-wide #pgSlot [data-mv=coloc] label { white-space: normal; line-height: 1.15; font-size: 11px; } .sheet-wide #pgSlot [data-mv=coloc] .input { width: 100%; }
+  .sheet-wide #pgSlot .obs-pen > summary { min-width: 0; }
+  .sheet-wide #pgSlot [data-mv=obs]:has(.obs-pen[open]) { position: relative; }
+  .sheet-wide .desc-left textarea.input { height: 260px; min-height: 260px; }
+  .sheet-wide #pgSlot [data-mv=posso] .switch { margin: 0; gap: 10px; }
+  .sheet-wide #pgSlot [data-mv=obs]:has(.obs-pen[open]) { flex: 1 0 100%; order: 9; }
+}
 </style>
 </head>
 <body>
@@ -1832,7 +1873,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.187.0';
+  const APP_VERSION = '1.188.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -4551,8 +4592,8 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
       <section class="sheet" role="dialog" aria-modal="true" aria-label="${esc(o.title)}">
         <header class="sheet-head"><button type="button" class="icon-btn" data-sh="close" aria-label="Fechar">${icon('x')}</button><h2>${esc(o.title)}</h2></header>
         <form class="sheet-form" novalidate>
-          <div class="sheet-body">${o.top || ''}<div data-slot="draft"></div>${o.body}${o.onDelete ? `<div style="margin-top:8px"><button type="button" class="btn danger block" data-sh="delete">${icon('trash')} ${esc(o.deleteLabel || 'Excluir')}</button></div>` : ''}</div>
-          <div class="sheet-foot"><button type="button" class="btn ghost" data-sh="close">Cancelar</button><button type="submit" class="btn primary">${esc(o.saveLabel || 'Salvar')}</button></div>
+          <div class="sheet-body">${o.top || ''}<div data-slot="draft"></div>${o.body}</div>
+          <div class="sheet-foot">${o.onDelete ? `<button type="button" class="btn danger sm sh-del" data-sh="delete" title="${esc(o.deleteLabel || 'Excluir')}">${icon('trash', 'sm')} ${esc(o.deleteLabel || 'Excluir')}</button>` : ''}<button type="button" class="btn ghost" data-sh="close">Cancelar</button><button type="submit" class="btn primary">${esc(o.saveLabel || 'Salvar')}</button></div>
         </form>
       </section>`;
     document.body.appendChild(wrap);
@@ -4829,13 +4870,13 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
     const maisAberto = !!(window.matchMedia && window.matchMedia('(min-width: 700px)').matches);   // no PC já vem aberto; no celular fica recolhido
     const body = `
       <div class="formgrid">
-        ${field({ label: 'Nº do pregão *', name: 'numero', value: v.numero, ph: 'ex.: 90001/2026', inputmode: 'text' })}
-        ${field({ label: 'Nº do edital (se for outro)', name: 'numeroEdital', value: v.numeroEdital, ph: 'ex.: 061/2026', inputmode: 'text' })}
-        ${field({ label: 'Nº do processo administrativo', name: 'processo', value: v.processo, ph: 'ex.: 181/2026', inputmode: 'text' })}
+        ${field({ label: 'Nº do pregão *', name: 'numero', value: v.numero, inputmode: 'text' })}
+        ${field({ label: 'Nº do edital (se for outro)', name: 'numeroEdital', value: v.numeroEdital, inputmode: 'text' })}
+        ${field({ label: 'Nº do processo administrativo', name: 'processo', value: v.processo, inputmode: 'text' })}
         ${field({ label: 'Status', name: 'status', type: 'select', value: v.status, options: (C.STATUS_SEL.includes(v.status) || !v.status ? C.STATUS_SEL : [v.status].concat(C.STATUS_SEL)).map((s) => ({ v: s, l: s })) })}
-        ${field({ label: 'Órgão / entidade *', name: 'orgao', value: v.orgao, full: true, ph: 'ex.: Universidade de Londrina' })}
-        ${field({ label: 'Plataforma do pregão', name: 'plataforma', value: v.plataforma, ph: 'ex.: BLL, Compras.gov.br', list: PLATAFORMAS })}
-        ${field({ label: 'UASG (Compras.gov.br)', name: 'uasg', value: v.uasg, ph: 'ex.: 987763', inputmode: 'numeric' })}
+        ${field({ label: 'Órgão / entidade *', name: 'orgao', value: v.orgao, full: true })}
+        ${field({ label: 'Plataforma do pregão', name: 'plataforma', value: v.plataforma, list: PLATAFORMAS })}
+        ${field({ label: 'UASG (Compras.gov.br)', name: 'uasg', value: v.uasg, inputmode: 'numeric' })}
         ${field({ label: 'Tipo de compra', name: 'tipoCompra', type: 'select', value: v.tipoCompra, options: TIPO_COMPRA })}
         ${field({ label: 'Local do pregão (cidade/UF)', name: 'cidadeUf', value: v.cidadeUf, full: true, ph: 'Londrina/PR' })}
         ${field({ label: 'Link do edital', name: 'link', type: 'url', value: v.link, full: true, ph: 'https://…' })}
@@ -5176,29 +5217,29 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
           <div class="field"><div class="hint" id="rotaItem" role="status" aria-live="polite"></div><button type="button" class="btn sm" data-rota-item="calc" style="margin-top:6px">Recalcular trajeto</button></div>
         </div></div>
         <button type="button" class="btn primary block" data-loc="fechar">OK</button></div></div>
-      ${field({ label: 'Item que vou comprar *', name: 'descricao', full: true, value: v.descricao, ph: 'ex.: Caixa organizadora plástica 30 L' })}
-        ${field({ label: 'Nº do lote', name: 'loteEdital', value: v.loteEdital, ph: 'ex.: 1' })}
-        ${field({ label: 'Nº do item', name: 'itemEdital', value: v.itemEdital, ph: 'ex.: 04' })}
+      ${field({ label: 'Item que vou comprar *', name: 'descricao', full: true, value: v.descricao })}
+        ${field({ label: 'Nº do lote', name: 'loteEdital', value: v.loteEdital })}
+        ${field({ label: 'Nº do item', name: 'itemEdital', value: v.itemEdital })}
         <span hidden data-mv-home="marca"></span><div data-mv="marca">
-        ${field({ label: 'Marca *', name: 'marca', value: v.marca, ph: 'ex.: Elgin' })}
+        ${field({ label: 'Marca *', name: 'marca', value: v.marca, })}
         </div>
         <span hidden data-mv-home="modelo"></span><div data-mv="modelo">
-        ${field({ label: 'Modelo *', name: 'modelo', value: v.modelo, ph: 'ex.: AA-100' })}
+        ${field({ label: 'Modelo *', name: 'modelo', value: v.modelo, })}
         </div>
         <div class="full desc-pair">
           <div class="desc-left">
-          ${field({ label: 'Exigido no edital (sai no PDF como “Exigido no edital”)', name: 'descEdital', type: 'textarea', rows: 8, value: v.descEdital, ph: 'Cole aqui a descrição do item como está no edital' })}
-          <div id="uqSlot"></div></div>
+          ${field({ label: 'Exigido no edital (sai no PDF como “Exigido no edital”)', name: 'descEdital', type: 'textarea', rows: 8, value: v.descEdital, })}
+          <div id="uqSlot"></div><div id="pgSlot"></div></div>
         <div class="cat-form">
           <label class="lbl">Descritivo do item ofertado * <span class="tiny muted" style="font-weight:600">· é o mesmo do catálogo (também dá para editar lá)</span></label>
-          <textarea class="input" name="catalogoDesc" rows="5" spellcheck="true" lang="pt-BR" autocorrect="on" placeholder="Descrição pormenorizada do produto (características técnicas, medidas, material, composição, normas, garantia…)">${esc(v.catalogoDesc)}</textarea>
+          <textarea class="input" name="catalogoDesc" rows="5" spellcheck="true" lang="pt-BR" autocorrect="on">${esc(v.catalogoDesc)}</textarea>
           <div class="cat-tits"><div class="cat-tit-add"><input class="input" data-ftit-in placeholder="Título" autocapitalize="characters" enterkeyhint="done"><button type="button" class="btn sm primary" data-ftit-add title="Incluir título na descrição" aria-label="Incluir título">${icon('plus', 'sm')}</button><div id="tetoSlot" class="teto-slot"></div></div>
-            <div class="cat-tit-sug" data-ftit-sug></div></div>
+            </div>
           <div class="cat-img-row"><span class="opc-home" hidden></span>${id ? `<label class="btn sm" style="cursor:pointer" title="Incluir imagem" aria-label="Incluir imagem">${icon('image', 'sm')}<span class="img-t"> Imagem</span><input type="file" accept="image/png,image/jpeg,image/webp" multiple data-foto-form="${esc(id)}" class="sr-only" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label>` : '<span class="tiny muted">Salve o item uma vez para poder incluir imagens.</span>'}<div id="opcSlot" class="opc-slot"></div>${id ? `<div class="cat-thumbs" data-cat-thumbs="${esc(id)}"></div>` : ''}</div>
                   </div>
         </div>
         <span hidden data-mv-home="un"></span><div data-mv="un">
-        ${field({ label: 'Unidade', name: 'unidade', value: v.unidade, ph: 'Un, Cx, Resma…' })}
+        ${field({ label: 'Unidade', name: 'unidade', value: v.unidade, })}
         </div>
         <span hidden data-mv-home="qt"></span><div data-mv="qt">
         ${field({ label: 'Quantidade *', name: 'qtd', value: v.qtd, inputmode: 'decimal' })}
@@ -5227,11 +5268,17 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
           <div class="formgrid">${ALTS.map(altFields).join('')}</div>
           
           <button type="button" class="btn primary block" data-alt="fechar">OK</button></div></div>
+        <span hidden data-mv-home="obs"></span><div data-mv="obs" class="full">
         <details class="full obs-pen${String(v.obs || '').trim() ? ' tem' : ''}${/^\s*\W*\s*RISCO DE VOLATILIDADE/i.test(String(v.obs || '')) ? ' volat' : ''}"${/^\s*\W*\s*RISCO DE VOLATILIDADE/i.test(String(v.obs || '')) ? ' open' : ''}><summary title="Anotações do item" aria-label="Anotações do item">${icon('edit', 'sm')}</summary>
           ${field({ label: 'Anotações (só para mim)', name: 'obs', type: 'textarea', rows: 3, value: v.obs, full: true, ph: 'O que conferir neste item…' })}</details>
+        </div>
+        <span hidden data-mv-home="posso"></span><div data-mv="posso" class="full">
         <div class="full"><label class="switch"><span>Posso ganhar</span><input type="checkbox" name="possivelGanhar"${v.possivelGanhar ? ' checked' : ''}></label></div>
+        </div>
         <input type="hidden" name="margem" value="${esc(v.margem)}">
-        ${field({ label: 'Minha colocação na disputa', name: 'colocacao', value: v.colocacao, inputmode: 'numeric', ph: 'ex.: 3' })}
+        <span hidden data-mv-home="coloc"></span><div data-mv="coloc">
+        ${field({ label: 'Minha colocação na disputa', name: 'colocacao', value: v.colocacao, inputmode: 'numeric' })}
+        </div>
         <span hidden data-mv-home="venc"></span><div data-mv="venc">
         ${field({ label: 'Valor do vencedor (R$ unit., se perdi)', labelHtml: 'Lance vencedor<span class="lf-x"> (R$ unit., se perdi)</span>', name: 'vencedor', value: v.vencedor, inputmode: 'decimal' })}
         </div>
@@ -5240,9 +5287,9 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
       key: 'item:' + (id || 'novo'), title: id ? 'Editar item' : 'Novo item', body, values: v,
       onMount: (form) => {
         // PC: lance final e valor do vencedor ocupam a coluna da esquerda (abaixo do resumo); celular: ficam no lugar de sempre
-        { const slot = $('#lanceSlot', form), uq = $('#uqSlot', form), tt = $('#tetoSlot', form), mq = window.matchMedia('(min-width: 900px)');
+        { const slot = $('#lanceSlot', form), uq = $('#uqSlot', form), pgS = $('#pgSlot', form), tt = $('#tetoSlot', form), mq = window.matchMedia('(min-width: 900px)');
           const mqL = window.matchMedia('(min-width: 1200px)');   // tela dividida (900–1199 px): marca e modelo ficam no formulário
-          const coloca = () => { if (!form.isConnected) return; ['lance', 'venc', 'marca', 'modelo', 'un', 'qt', 'custo', 'frete', 'teto'].forEach((k) => { const w = $('[data-mv="' + k + '"]', form), h = $('[data-mv-home="' + k + '"]', form); if (!w || !h) return; const vai = mq.matches && (k === 'marca' || k === 'modelo' ? mqL.matches : true); if (vai) (k === 'teto' ? tt : k === 'un' || k === 'qt' || k === 'custo' || k === 'frete' ? uq : slot).appendChild(w); else h.after(w); }); };
+          const coloca = () => { if (!form.isConnected) return; ['lance', 'venc', 'marca', 'modelo', 'un', 'qt', 'custo', 'frete', 'teto', 'obs', 'posso', 'coloc'].forEach((k) => { const w = $('[data-mv="' + k + '"]', form), h = $('[data-mv-home="' + k + '"]', form); if (!w || !h) return; const vai = mq.matches && (k === 'marca' || k === 'modelo' ? mqL.matches : true); if (vai) (k === 'teto' ? tt : k === 'un' || k === 'qt' || k === 'custo' || k === 'frete' ? uq : k === 'obs' || k === 'posso' || k === 'coloc' ? pgS : slot).appendChild(w); else h.after(w); }); };
           // PC: "Opções de compra" sobe para a linha do "Incluir imagem"
           { const lb = $('#linkBox', form), oh = document.createElement('span'), os = $('#opcSlot', form); oh.hidden = true; lb.before(oh);
             const mvO = () => { if (!form.isConnected) return; if (mq.matches) os.appendChild(lb); else oh.after(lb); }; mvO(); if (mq.addEventListener) mq.addEventListener('change', mvO); else mq.addListener(mvO); }
@@ -5276,6 +5323,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         // sugestões de título: só 3 de início (Marca, Modelo, Dimensões); ao digitar, aparecem as que combinam
         const inT = $('[data-ftit-in]', form), boxS = $('[data-ftit-sug]', form);
         const pintaSug = () => {
+          if (!boxS) return;   // sem sugestões de título (14/12/2026)
           const ja = new Set(String(taC.value || '').split('\n').map((l) => (/^\s*([^:\n]{1,40}):/.exec(l) || [])[1]).filter(Boolean).map(titNorm)), q = titNorm(inT.value);
           const todos = catTitulosOrdem().filter((t) => !ja.has(t));
           const lista = q ? todos.filter((t) => t.startsWith(q)).concat(todos.filter((t) => !t.startsWith(q) && t.includes(q))).filter((t) => t !== q).slice(0, 4) : ['MARCA', 'MODELO', 'DIMENSÕES'].filter((t) => !ja.has(t));
@@ -5285,7 +5333,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         taC.addEventListener('change', () => { const nv = C.capitalizarTitulos(taC.value); if (nv !== taC.value) { taC.value = nv; disp(); } });
         form.addEventListener('click', (e) => {
           const ch = e.target.closest('[data-ftit]'); if (ch) { addTit(ch.dataset.ftit); return; }
-          if (e.target.closest('[data-ftit-add]')) { const inp = $('[data-ftit-in]', form); if (!inp.value.trim()) { inp.focus(); toast('Digite o título (ex.: Marca)'); return; } addTit(inp.value); inp.value = ''; return; }
+          if (e.target.closest('[data-ftit-add]')) { const inp = $('[data-ftit-in]', form); if (!inp.value.trim()) { inp.focus(); toast('Digite o título'); return; } addTit(inp.value); inp.value = ''; return; }
           const del = e.target.closest('[data-act="cat-del"]');
           if (del) { e.stopPropagation(); const fid = del.dataset.id; (async () => { const arr = (await fotosDoItem(fid)).slice(); arr.splice(Number(del.dataset.v), 1); await gravarFotos(fid, arr); preencherFotosCatalogo(); })(); }
         });
@@ -5398,11 +5446,11 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         const ops = ALTS.map((n) => ({ n, preco: C.parseBR(x['alt' + n + 'Custo']), emb: Math.max(1, Math.round(C.parseBR(x['alt' + n + 'Emb']) || 1)), frete: C.parseBR(x['alt' + n + 'Frete']) || 0, loja: String(x['alt' + n + 'Loja'] || '').trim() || (() => { const h = urlSeg(x['alt' + n + 'Link']); try { return h ? new URL(h).hostname.replace(/^www\./, '') : ''; } catch (_) { return ''; } })(), usar: false, href: urlSeg(x['alt' + n + 'Link']) })).filter((o) => o.preco != null).map((o) => Object.assign(o, { custo: C.custoUnitOpc({ custo: o.preco, emb: o.emb }, qx) }));
         const tot = (o) => (qx > 0 ? o.custo * qx + o.frete : o.custo);   // custo já é por unidade (considera pacote inteiro)
         const menor = ops.length > 1 ? Math.min(...ops.map(tot)) : null;
-        let dica = ops.length ? `<div class="altcomp"><div class="tiny muted">Opções de compra${qx > 0 ? ' (' + C.qtdBR(qx) + ' un., com frete)' : ''}: links para conferir (o custo do item é o que você digita)</div>${ops.map((o) => `<div class="altrow${o.usar ? ' on' : ''}"><span class="grow">${esc(o.loja || 'Opção ' + (o.n + 1))}<small>${o.emb > 1 ? C.brl(o.preco) + ' o anúncio de ' + o.emb + ' un.' + (qx > 0 ? ' × ' + Math.ceil(qx / o.emb - 1e-9) + ' anúncio' + (Math.ceil(qx / o.emb - 1e-9) > 1 ? 's' : '') + ' (' + C.brl(o.custo) + '/un.)' : ' (' + C.brl(o.custo) + '/un.)') : C.brl(o.custo) + (qx > 0 ? ' × ' + C.qtdBR(qx) : '')}${o.frete ? ' + frete ' + C.brl(o.frete) : ''} = <b>${C.brl(tot(o))}</b></small>${o.emb === 1 && C.parseBR(x.teto) > 0 && o.custo > C.parseBR(x.teto) ? `<small class="alt-pac">${icon('alert', 'sm')} Preço acima do teto: o anúncio é de um pacote? Informe "Unidades no anúncio" (lápis da opção).</small>` : ''}</span>${menor != null && Math.abs(tot(o) - menor) < 0.005 ? '<span class="prazo good">Mais barata</span>' : ''}${o.href ? `<a class="btn sm" href="${esc(o.href)}" target="_blank" rel="noopener noreferrer" title="Abrir o anúncio">${icon('cart', 'sm')} Abrir</a>` : ''}</div>`).join('')}</div>` : '';
+        let dica = ops.length ? `<div class="altcomp">${ops.map((o) => `<div class="altrow${o.usar ? ' on' : ''}"><span class="grow">${esc(o.loja || 'Opção ' + (o.n + 1))}<small>${o.emb > 1 ? C.brl(o.preco) + ' o anúncio de ' + o.emb + ' un.' + (qx > 0 ? ' × ' + Math.ceil(qx / o.emb - 1e-9) + ' anúncio' + (Math.ceil(qx / o.emb - 1e-9) > 1 ? 's' : '') + ' (' + C.brl(o.custo) + '/un.)' : ' (' + C.brl(o.custo) + '/un.)') : C.brl(o.custo) + (qx > 0 ? ' × ' + C.qtdBR(qx) : '')}${o.frete ? ' + frete ' + C.brl(o.frete) : ''} = <b>${C.brl(tot(o))}</b></small>${o.emb === 1 && C.parseBR(x.teto) > 0 && o.custo > C.parseBR(x.teto) ? `<small class="alt-pac">${icon('alert', 'sm')} Preço acima do teto: o anúncio é de um pacote? Informe "Unidades no anúncio" (lápis da opção).</small>` : ''}</span>${menor != null && Math.abs(tot(o) - menor) < 0.005 ? '<span class="prazo good">Mais barata</span>' : ''}${o.href ? `<a class="btn sm" href="${esc(o.href)}" target="_blank" rel="noopener noreferrer" title="Abrir o anúncio">${icon('cart', 'sm')} Abrir</a>` : ''}</div>`).join('')}</div>` : '';
         const elOps = $('#prevOps', form); if (elOps) elOps.innerHTML = dica;   // opções de compra ficam abaixo do lance final/vencedor
         if (!c || c.minimo == null) { el.innerHTML = `<div class="small muted">Informe quantidade e custo para ver o valor mínimo da proposta.</div>${elOps ? '' : dica}`; return; }
         const bad = c.sitTipo === 'bad';
-        el.innerHTML = `${avisoKm}${decisaoHtml(c)}
+        el.innerHTML = `${avisoKm}${quadroFixoHtml(c)}
           <details class="calc-det"${window.matchMedia && window.matchMedia('(max-width: 899px)').matches ? ' open' : ''}><summary>Ver cálculos</summary><div class="kv"><span>Custo unit. final <b>${C.brl(c.custoUnit)}</b></span><span>Entrega rateada <b>${C.brl(c.entrega)}</b></span>
           ${(() => { const d = decisao(c); return (d.min != null && c.teto ? `<span class="kv-keep">Posso baixar do teto até o mínimo <b>${C.brl(c.teto - d.min)} (${C.pct(1 - d.min / c.teto, 0)})</b></span>` : '') + `<span class="kv-keep kv-lucro">Lucro ${c.lance !== null ? 'no lance' : 'pelo teto'} <b style="color:${c.lucro != null && c.lucro < 0 ? 'var(--red)' : 'var(--ink)'}">${C.brl(c.lucro)}</b></span>` + tesouroTxt(c.tesouro); })()}
           ${c.impostoTotal > 0 ? `<span>Impostos <b>${C.brl(c.impostoTotal)}</b></span>` : ''}</div></details>
@@ -5616,7 +5664,9 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
   }
   // o que precisa de ação agora: dados faltando, propostas por enviar, certidões vencendo
   function painelPendenciasHtml(R) {
-    const ps = [...R.pMap.values()].filter((x) => !painelOculto(x.p) && !inat(x.p));
+    // pedido do João, 14/12/2026: pregão cuja sessão já passou (e sem item ganho) não gera mais pendência
+    const passou = (x) => !x.ganho && x.p.sessao && new Date(x.p.sessao) < new Date();
+    const ps = [...R.pMap.values()].filter((x) => !painelOculto(x.p) && !inat(x.p) && !passou(x));
     const L = [];   // [nivel, título, detalhe, ação]
     ps.filter((x) => LEG(x.p.status) === 'Falta dados').forEach((x) => L.push(['bad', 'Completar dados', numTxt(x.p) + ' · ' + orgPn(x.p), `data-act="abrir-pregao" data-id="${x.p.id}"`]));
     ps.filter((x) => ['Falta dados', 'Analisando'].includes(LEG(x.p.status))).forEach((x) => {
@@ -5624,8 +5674,8 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
       if (pz && (pz.nivel === 'bad' || pz.nivel === 'warn')) L.push([pz.nivel, 'Enviar proposta · ' + pz.curto, numTxt(x.p) + ' · ' + orgPn(x.p), `data-act="abrir-pregao" data-id="${x.p.id}"`]);
       else if (LEG(x.p.status) === 'Analisando' && (!pz || pz.nivel !== 'off')) L.push(['info', (x.p.status === 'Pronto' ? 'Pronto · falta enviar' : 'Proposta por enviar') + (pz ? ' · até ' + pz.curto : ''), numTxt(x.p) + ' · ' + orgPn(x.p), `data-act="abrir-pregao" data-id="${x.p.id}"`]);
     });
-    [...R.pMap.values()].filter((x) => pregaoSemKm(x.p)).forEach((x) => L.push(['bad', 'Informar km da entrega', numTxt(x.p) + ' · ' + orgPn(x.p) + ' · sem km a viagem não entra no custo', `data-act="editar-pregao" data-id="${x.p.id}"`]));
-    [...R.pMap.values()].filter((x) => !inat(x.p)).forEach((x) => { const rv = x.todosItens.filter(temRevisar); if (rv.length) L.push(['warn', 'Revisar ' + rv.length + (rv.length === 1 ? ' item' : ' itens'), numTxt(x.p) + ' · ' + orgPn(x.p), `data-act="abrir-pregao" data-id="${x.p.id}"`]); });
+    [...R.pMap.values()].filter((x) => pregaoSemKm(x.p) && !passou(x)).forEach((x) => L.push(['bad', 'Informar km da entrega', numTxt(x.p) + ' · ' + orgPn(x.p) + ' · sem km a viagem não entra no custo', `data-act="editar-pregao" data-id="${x.p.id}"`]));
+    [...R.pMap.values()].filter((x) => !inat(x.p) && !passou(x)).forEach((x) => { const rv = x.todosItens.filter(temRevisar); if (rv.length) L.push(['warn', 'Revisar ' + rv.length + (rv.length === 1 ? ' item' : ' itens'), numTxt(x.p) + ' · ' + orgPn(x.p), `data-act="abrir-pregao" data-id="${x.p.id}"`]); });
     ps.filter((x) => x.nItens === 0).forEach((x) => L.push(['warn', 'Cadastrar os itens', numTxt(x.p) + ' · ' + orgPn(x.p), `data-act="abrir-pregao" data-id="${x.p.id}"`]));
     // sessão passou há 2+ dias e nenhum item tem resultado: lembrar de registrar (senão a previsão conta o pregão inteiro)
     ps.filter((x) => ['Proposta enviada', 'Julgamento'].includes(LEG(x.p.status)) && x.p.sessao && (diasDesde(x.p.sessao) || 0) >= 2).forEach((x) => {
@@ -6397,7 +6447,11 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 
   // bloco em destaque do item: com lance = o lucro no lance; sem lance = o mínimo pela meta, já contando que ganhe só este item
   // bloco único de decisão do item: conclusão (seguro / abaixo da meta / risco), lance mínimo e o lucro ganhando só este x junto com os outros
+  // piso de lucro do mínimo viável (pedido do João, 14/12/2026): o valor mínimo nunca pode deixar o lucro em zero nem abaixo de R$ 100; se nem o teto chega lá, "Não compensa"
+  const PISO_LUCRO = 100;
   function decisao(c) {
+    const impR = c.totalVenda > 0 ? (c.imposto || 0) / c.totalVenda : 0, q0 = c.qtd || 0;
+    const piso = (custoTotal) => (q0 > 0 && custoTotal != null && impR < 1) ? Math.ceil(((custoTotal + PISO_LUCRO) / (q0 * (1 - impR))) * 100 - 1e-6) / 100 : null;
     const cabe = (v) => v != null && (c.teto == null || v <= c.teto + 0.004);
     const s = soloMin(c) != null ? c.solo : null;
     const s0 = c.solo && c.solo.idealUnit != null && !c.ganhou && !c.desclass && c.resultado !== 'perdi' ? c.solo : null;   // lucro ideal vale mesmo quando a viagem não pesa mais num item só
@@ -6405,15 +6459,15 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
     let tipo, txt, min, minSub;
     if (!s && s0) {
       if (cabe(s0.idealUnit)) { tipo = 'ok'; min = s0.idealUnit; minSub = 'lucro ideal ' + C.brl(s0.lucroIdeal); txt = 'Seguro: cobre o lucro ideal'; }
-      else if (cabe(s0.empate)) { tipo = 'warn'; min = s0.empate; minSub = 'só evita prejuízo'; txt = 'Atenção: o teto não alcança o lucro ideal de ' + C.brl(s0.lucroIdeal) + '; este valor só evita o prejuízo'; }
+      else if (cabe(piso(s0.custoTotal))) { tipo = 'warn'; min = piso(s0.custoTotal); minSub = 'lucro de só ' + C.brl(PISO_LUCRO); txt = 'Atenção: o teto não alcança o lucro ideal de ' + C.brl(s0.lucroIdeal) + '; este valor garante só ' + C.brl(PISO_LUCRO) + ' de lucro'; }
       else { tipo = 'bad'; min = null; minSub = 'nem o teto cobre'; txt = 'Risco: dá prejuízo mesmo vendendo pelo teto'; }
     }
     else if (!s) {
       min = c.minimo; minSub = 'meta ' + C.pct(c.margem, 0); tipo = min == null || c.teto == null ? '' : min > c.teto ? 'warn' : 'ok'; txt = tipo === 'warn' ? 'Atenção: a meta de ' + C.pct(c.margem, 0) + ' não cabe no teto' : tipo === 'ok' ? 'Seguro: cobre a meta' : '';
-      if (tipo === 'warn') { const emp = c.custoUnit != null ? Math.ceil(c.custoUnit * 100 - 1e-6) / 100 : null; if (cabe(emp)) { min = emp; minSub = 'sem prejuízo (a meta não cabe no teto)'; } else { min = null; tipo = 'bad'; txt = 'Risco: dá prejuízo mesmo vendendo pelo teto'; } }
+      if (tipo === 'warn') { const emp = piso(c.custoTotal); if (cabe(emp)) { min = emp; minSub = 'lucro de só ' + C.brl(PISO_LUCRO) + ' (a meta não cabe no teto)'; } else { min = null; tipo = 'bad'; txt = 'Risco: dá prejuízo mesmo vendendo pelo teto'; } }
     }
     else if (cabe(s.idealUnit)) { tipo = 'ok'; min = s.idealUnit; minSub = 'lucro ideal ' + C.brl(s.lucroIdeal) + ', mesmo ganhando só este'; txt = 'Seguro: mesmo ganhando só este item, cobre a viagem e o lucro ideal'; }
-    else if (cabe(s.empate)) { tipo = 'warn'; min = s.empate; minSub = 'só evita prejuízo ganhando só este'; txt = 'Atenção: o teto não alcança o lucro ideal de ' + C.brl(s.lucroIdeal) + ' ganhando só este; este valor só evita o prejuízo'; }
+    else if (cabe(piso(s.custoTotal))) { tipo = 'warn'; min = piso(s.custoTotal); minSub = 'lucro de só ' + C.brl(PISO_LUCRO) + ' ganhando só este'; txt = 'Atenção: o teto não alcança o lucro ideal de ' + C.brl(s.lucroIdeal) + ' ganhando só este; este valor garante só ' + C.brl(PISO_LUCRO) + ' de lucro'; }
     else { tipo = 'bad'; min = null; minSub = 'nem o teto cobre se ganhar só este'; txt = 'Risco: se ganhar só este item, dá prejuízo mesmo vendendo pelo teto'; }
     const q = c.qtd || 0;
     const solo = s ? (comLance ? s.lucro : s.lucroTeto) : null;
@@ -6450,6 +6504,29 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
       </div></div>`;
   }
 
+  // Janela do item (pedido do João, 14/12/2026): bloco SEMPRE na mesma ordem, qualquer que seja a margem.
+  // 1) faixa de situação · 2) Valor mínimo p/ proposta · 3) Lucro pelo teto (junto com os outros / ganhando só este) · 4) lucro no lance (se houver lance)
+  // O cálculo é o de sempre (viagem rateada entre os itens que contam); só a arrumação mudou.
+  function quadroFixoHtml(c) {
+    const d = decisao(c), s = d.s, q = c.qtd || 0;
+    const imp = c.totalVenda ? (c.imposto || 0) / c.totalVenda : 0;
+    const lucroTetoJunto = c.teto != null && q > 0 ? q * c.teto * (1 - imp) - c.custoTotal : null;
+    const lucroTetoSolo = c.solo && c.teto != null ? c.solo.lucroTeto : null;
+    const val = (v) => v == null ? '—' : v <= 0 ? '<span class="neg">prejuízo ' + C.brl(-v) + '</span>' : C.brl(v);
+    const pctTeto = (lucro) => (lucro != null && c.teto > 0 && q > 0) ? C.pct(lucro / (q * c.teto), 0) + ' sobre a venda' : '';
+    const soloOk = !!(s && c.solo.relevante);
+    const emp = (s && s.empate != null) ? s.empate : (c.custoUnit != null ? Math.ceil(c.custoUnit * 100 - 1e-6) / 100 : null);
+    const minB = d.min != null ? C.brl(d.min) : 'Não compensa';
+    const minSub = d.min != null ? esc(d.minSub) : (emp != null && c.teto != null ? 'precisaria de ' + C.brl(emp) + ' · teto ' + C.brl(c.teto) : esc(d.minSub));
+    const det = [lucroTetoJunto != null ? 'lucro pelo teto ' + (lucroTetoJunto <= 0 ? 'prejuízo ' + C.brl(-lucroTetoJunto) : C.brl(lucroTetoJunto)) + (pctTeto(lucroTetoJunto) ? ' (' + pctTeto(lucroTetoJunto) + ')' : '') : '', soloOk ? 'ganhando só este: ' + (lucroTetoSolo <= 0 ? 'prejuízo ' + C.brl(-lucroTetoSolo) : C.brl(lucroTetoSolo)) + ' · sem prejuízo: <b class="sm">' + C.brl(s.empate * q) + '</b> no total (' + C.brl(s.empate) + '/un.) · viagem ' + C.brl(s.entrega) : ''].filter(Boolean).join(' · ');
+    const cor = (v) => v == null ? '' : v <= 0 ? ' neg' : '';
+        return `<div class="dec qf ${d.tipo}${d.comLance ? ' com-lance' : ''}" title="${esc(s ? `Ganhando só este, a entrega de carro fica toda nele: ${C.brl(s.entrega)} (no rateio: ${C.brl(s.entrega - s.extra)}).` : '')}">
+      ${d.txt ? `<div class="dec-hd">${icon(d.tipo === 'ok' ? 'check' : 'alert', 'sm')}<span>${d.txt}</span></div>` : ''}
+      <div class="qf-min"><div><small>Valor mínimo p/ proposta (unit.)</small><em>${minSub}${c.custoUnit != null ? ' · custo final ' + C.brl(c.custoUnit) : ''}</em></div><b class="${d.min == null ? 'neg' : ''}">${minB}</b></div>
+      ${det ? `<div class="qf-det">${det}</div>` : ''}
+      ${d.comLance ? `<div class="qf-lance"><div><small>Meu lucro no lance</small><em>lance ${C.brl(c.lance)} · ${C.pct(c.margemReal, 1)} sobre a venda${c.viab ? ' · ' + esc(c.viab) : ''}</em></div><b class="${c.lucro != null && c.lucro <= 0 ? 'neg' : ''}">${c.lucro == null ? '—' : val(c.lucro)}</b></div>` : ''}
+    </div>`;
+  }
   // lance abaixo do mínimo "se ganhar só este" (sem prejuízo): pede confirmação e fica vermelho
   const soloMin = (c) => (c && c.solo && c.solo.relevante && c.solo.empate != null && !c.ganhou && !c.desclass && c.resultado !== 'perdi') ? c.solo.empate : null;
   const abaixoSolo = (c, v) => { const m = soloMin(c); return m != null && v != null && v > 0 && v < m - 0.004; };
@@ -7396,7 +7473,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
     return `<details class="card pd-blk pd-b8 pdf-avanc cfg-dados" data-k="meusDados"${UI.meusDados ? ' open' : ''}><summary><h3>Meus dados · empresa, titular e banco</h3></summary>
         <div class="small muted" style="margin-bottom:8px">Empresa, titular (CPF, RG, estado civil) e banco. Vão na proposta e nas declarações. ${dadosResumo(e)}</div>
         <h4 class="cfg-sub">Empresa e titular</h4><div class="formgrid">
-        ${fld('Nome / razão social', 'empresa.nome', 'text', e.nome, { full: true, ph: 'ex.: JOÃO DA SILVA 00000000000' })}
+        ${fld('Nome / razão social', 'empresa.nome', 'text', e.nome, { full: true })}
         ${fld('CNPJ', 'empresa.cnpj', 'text', e.cnpj, { im: 'numeric', ph: '00.000.000/0001-00' })}
         ${fld('CPF do titular (assinatura)', 'empresa.cpf', 'text', e.cpf, { im: 'numeric', ph: '000.000.000-00' })}
         ${fld('Inscrição Estadual', 'empresa.ie', 'text', e.ie, { full: true, ph: 'deixe vazio se não tiver' })}
@@ -8600,7 +8677,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
       case 'editar-item': openItemForm(id); break;
       case 'cat-ir': { e.stopPropagation(); const it = store.get().itens.find((i) => i.id === id && !i.deleted); if (!it) break; UI.irCatalogo = { pregaoId: it.pregaoId, itemId: id }; irParaCatalogo(); break; }
       case 'cat-foco': irCatalogoItem(id); break;
-      case 'cat-tit-add': { const v = t.dataset.v || ((document.querySelector('[data-cat-tit-in="' + id + '"]') || {}).value || ''); if (!String(v).trim()) { const inp = document.querySelector('[data-cat-tit-in="' + id + '"]'); if (inp) inp.focus(); toast('Digite o título (ex.: Marca)'); break; } incluirTituloCatalogo(id, v); break; }
+      case 'cat-tit-add': { const v = t.dataset.v || ((document.querySelector('[data-cat-tit-in="' + id + '"]') || {}).value || ''); if (!String(v).trim()) { const inp = document.querySelector('[data-cat-tit-in="' + id + '"]'); if (inp) inp.focus(); toast('Digite o título'); break; } incluirTituloCatalogo(id, v); break; }
       case 'cat-editar': {   // do catálogo: volta ao item dentro do pregão e já abre a edição
         const it = store.get().itens.find((i) => i.id === id && !i.deleted); if (!it) break;
         UI.tab = 'pregoes'; UI.detailId = it.pregaoId; history.pushState({ detail: it.pregaoId }, ''); saveUI(); render();
