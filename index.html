@@ -1877,7 +1877,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.191.0';
+  const APP_VERSION = '1.192.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -6518,18 +6518,20 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
     const minSub = d.min != null ? esc(d.minSub) : (emp != null && c.teto != null ? 'precisaria de ' + C.brl(emp) + ' · teto ' + C.brl(c.teto) : esc(d.minSub));
     const det = soloOk ? 'sem prejuízo ganhando só este: <b class="sm">' + C.brl(s.empate * q) + '</b> no total (' + C.brl(s.empate) + '/un.) · viagem ' + C.brl(s.entrega) : '';
     const cor = (v) => v == null ? '' : v <= 0 ? ' neg' : '';
-    const refTxt = d.comLance ? 'no lance' : 'pelo teto';
-    const luSolo = c.solo ? (d.comLance ? c.solo.lucro : c.solo.lucroTeto) : null, luJunto = d.comLance ? c.lucro : lucroTetoJunto;
-    const pctDe = (lucro) => (lucro != null && q > 0 && c.totalVenda > 0) ? C.pct(lucro / c.totalVenda, 0) + ' sobre a venda' : '';
+    // o que importa é o lucro no MEU LANCE (o que está em "Lance final": digitado ou o automático teto − R$ 0,02); sem nenhum, cai no teto
+    const refV = c.lance != null ? c.lance : c.padrao != null ? c.padrao : c.teto;
+    const venda = refV != null ? q * refV : null;
+    const luJunto = venda != null ? venda * (1 - imp) - c.custoTotal : null;
+    const luSolo = venda != null && c.solo ? venda * (1 - imp) - c.solo.custoTotal : null;
+    const pctDe = (lucro) => (lucro != null && venda > 0) ? C.pct(lucro / venda, 0) + ' sobre a venda' : '';
         return `<div class="dec qf ${d.tipo}${d.comLance ? ' com-lance' : ''}" title="${esc(s ? `Ganhando só este, a entrega de carro fica toda nele: ${C.brl(s.entrega)} (no rateio: ${C.brl(s.entrega - s.extra)}).` : '')}">
       ${d.txt ? `<div class="dec-hd">${icon(d.tipo === 'ok' ? 'check' : 'alert', 'sm')}<span>${d.txt}</span></div>` : ''}
       <div class="qf-min"><div><small>Valor mínimo p/ proposta (unit.)</small><em>${minSub}${c.custoUnit != null ? ' · custo final ' + C.brl(c.custoUnit) : ''}</em></div><b class="${d.min == null ? 'neg' : ''}">${minB}</b></div>
       <div class="qf-row">
-        <div class="qf-c${cor(luSolo)}"><small>Lucro ${refTxt} · ganhando só este</small><b>${val(luSolo)}</b></div>
-        <div class="qf-c${cor(luJunto)}"><small>Lucro ${refTxt} · com os outros</small><b>${val(luJunto)}</b><em>${pctDe(luJunto)}</em></div>
+        <div class="qf-c${cor(luSolo)}"><small>Meu lucro no lance · ganhando só este</small><b>${val(luSolo)}</b><em>${refV != null ? 'lance ' + C.brl(refV) : ''}</em></div>
+        <div class="qf-c${cor(luJunto)}"><small>Meu lucro no lance · com os outros</small><b>${val(luJunto)}</b><em>${pctDe(luJunto)}</em></div>
       </div>
       ${det ? `<div class="qf-det">${det}</div>` : ''}
-      ${d.comLance ? `<div class="qf-lance"><div><small>Meu lucro no lance</small><em>lance ${C.brl(c.lance)} · ${C.pct(c.margemReal, 1)} sobre a venda${c.viab ? ' · ' + esc(c.viab) : ''}</em></div><b class="${c.lucro != null && c.lucro <= 0 ? 'neg' : ''}">${c.lucro == null ? '—' : val(c.lucro)}</b></div>` : ''}
     </div>`;
   }
   // lance abaixo do mínimo "se ganhar só este" (sem prejuízo): pede confirmação e fica vermelho
