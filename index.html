@@ -1851,7 +1851,9 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 .obs-pen[open] > summary { background: #fde68a; color: #6b4a00; border-color: #e0a800; }
 .obs-pen.volat > summary { background: #ede9fe; }
 @media (min-width: 900px) {
-  .sheet-wide #pgSlot { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; margin-top: 12px; }
+  .sheet-wide #pgSlot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 12px; }
+  .sheet-wide #pgSlot [data-mv=posso] .full, .sheet-wide #pgSlot [data-mv=posso] { display: flex; align-items: center; }
+  .sheet-wide #pgSlot [data-mv=posso] .switch { margin: 0; display: inline-flex; align-items: center; gap: 10px; height: 38px; }
   .sheet-wide #pgSlot > [data-mv] { flex: 0 0 auto; min-width: 0; }
   .sheet-wide #pgSlot { flex-wrap: nowrap; }
   .sheet-wide #pgSlot [data-mv=coloc] { width: 92px; } .sheet-wide #pgSlot [data-mv=coloc] label { white-space: normal; line-height: 1.15; font-size: 11px; } .sheet-wide #pgSlot [data-mv=coloc] .input { width: 100%; }
@@ -1873,7 +1875,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.188.0';
+  const APP_VERSION = '1.189.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -5276,9 +5278,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         <div class="full"><label class="switch"><span>Posso ganhar</span><input type="checkbox" name="possivelGanhar"${v.possivelGanhar ? ' checked' : ''}></label></div>
         </div>
         <input type="hidden" name="margem" value="${esc(v.margem)}">
-        <span hidden data-mv-home="coloc"></span><div data-mv="coloc">
-        ${field({ label: 'Minha colocação na disputa', name: 'colocacao', value: v.colocacao, inputmode: 'numeric' })}
-        </div>
+        <input type="hidden" name="colocacao" value="${esc(v.colocacao)}">
         <span hidden data-mv-home="venc"></span><div data-mv="venc">
         ${field({ label: 'Valor do vencedor (R$ unit., se perdi)', labelHtml: 'Lance vencedor<span class="lf-x"> (R$ unit., se perdi)</span>', name: 'vencedor', value: v.vencedor, inputmode: 'decimal' })}
         </div>
@@ -5289,7 +5289,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         // PC: lance final e valor do vencedor ocupam a coluna da esquerda (abaixo do resumo); celular: ficam no lugar de sempre
         { const slot = $('#lanceSlot', form), uq = $('#uqSlot', form), pgS = $('#pgSlot', form), tt = $('#tetoSlot', form), mq = window.matchMedia('(min-width: 900px)');
           const mqL = window.matchMedia('(min-width: 1200px)');   // tela dividida (900–1199 px): marca e modelo ficam no formulário
-          const coloca = () => { if (!form.isConnected) return; ['lance', 'venc', 'marca', 'modelo', 'un', 'qt', 'custo', 'frete', 'teto', 'obs', 'posso', 'coloc'].forEach((k) => { const w = $('[data-mv="' + k + '"]', form), h = $('[data-mv-home="' + k + '"]', form); if (!w || !h) return; const vai = mq.matches && (k === 'marca' || k === 'modelo' ? mqL.matches : true); if (vai) (k === 'teto' ? tt : k === 'un' || k === 'qt' || k === 'custo' || k === 'frete' ? uq : k === 'obs' || k === 'posso' || k === 'coloc' ? pgS : slot).appendChild(w); else h.after(w); }); };
+          const coloca = () => { if (!form.isConnected) return; ['lance', 'venc', 'marca', 'modelo', 'un', 'qt', 'custo', 'frete', 'teto', 'obs', 'posso'].forEach((k) => { const w = $('[data-mv="' + k + '"]', form), h = $('[data-mv-home="' + k + '"]', form); if (!w || !h) return; const vai = mq.matches && (k === 'marca' || k === 'modelo' ? mqL.matches : true); if (vai) (k === 'teto' ? tt : k === 'un' || k === 'qt' || k === 'custo' || k === 'frete' ? uq : k === 'obs' || k === 'posso' ? pgS : slot).appendChild(w); else h.after(w); }); };
           // PC: "Opções de compra" sobe para a linha do "Incluir imagem"
           { const lb = $('#linkBox', form), oh = document.createElement('span'), os = $('#opcSlot', form); oh.hidden = true; lb.before(oh);
             const mvO = () => { if (!form.isConnected) return; if (mq.matches) os.appendChild(lb); else oh.after(lb); }; mvO(); if (mq.addEventListener) mq.addEventListener('change', mvO); else mq.addListener(mvO); }
