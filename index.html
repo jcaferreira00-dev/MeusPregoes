@@ -173,11 +173,6 @@ html[data-theme="dark"] .st-Falta-dados { color: #ff8a7a; } html[data-theme="dar
 .cfg-dados.aberto { grid-column: 1 / -1; } .cfg-sub { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 8px; }
 .alert.ok { background: var(--green-soft); color: var(--green); } .alert.warn { background: var(--amber-soft); color: var(--amber); } .alert.bad { background: var(--red-soft); color: var(--red); }
 .alert.info { background: var(--blue-soft); color: var(--blue); }
-.strow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); }
-.strow > div { min-width: 0; overflow-wrap: anywhere; } .strow > b { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.strow:last-child { border-bottom: 0; }
-.strow .bar { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
-.strow .bar > div { height: 100%; background: var(--blue); border-radius: 99px; }
 .donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .donut-wrap svg { width: 150px; height: 150px; flex: none; }
 .donut-leg { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
@@ -193,15 +188,7 @@ html[data-theme="dark"] .st-Falta-dados { color: #ff8a7a; } html[data-theme="dar
 .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .nums div { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; font-weight: 700; }
 .nums b { display: block; overflow-wrap: anywhere; font-size: 14px; color: var(--ink); text-transform: none; letter-spacing: 0; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.minbox { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--green-soft); border-radius: 12px; padding: 10px 12px; }
-.minbox.bad { background: var(--red-soft); }
-.minbox > div:first-child { min-width: 0; } .minbox .t { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; color: var(--green); }
-.minbox.bad .t { color: var(--red); }
-.minbox .v { font-size: 19px; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
-.minbox.bad .v { color: var(--red); }
 /* caixa do valor mínimo na cor da avaliação (v1.67): verde = Bom ou melhor, amarelo = Viável/Apertado, vermelho = prejuízo */
-.minbox.warn { background: var(--amber-soft); } .minbox.warn .t, .minbox.warn .v { color: var(--amber); }
-.minbox .mb-viab { font-weight: 700; }
 .i-mvals .v-min.warn { background: var(--amber-soft); }
 .empty { text-align: center; padding: 34px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .empty > svg { width: 46px; height: 46px; color: var(--blue); stroke-width: 1.5; }
@@ -292,8 +279,7 @@ input[type=range] { width: 100%; accent-color: var(--blue); }
 .pm-st { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; } .pm-st.ok { background: var(--green-soft); color: var(--green); } .pm-st.warn { background: var(--amber-soft); color: var(--amber); } .pm-st.bad { background: var(--red-soft); color: var(--red); }
 .pm-sum { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 12px; border-top: 2px solid var(--line); font-weight: 800; } .pm-sum b { font-size: 18px; }
 .side-col { display: contents; }
-.pv-lks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.pv-lks:empty, #boxLinksPreg:empty { display: none; }
+#boxLinksPreg:empty { display: none; }
 #boxLinksPreg { display: contents; }
 .loc-btn.lk-ic { color: var(--blue, #1d5fbf); }
 /* seletor de pregão: setinha própria (botão azul no fim da caixa), no lugar da seta pequena do navegador */
@@ -304,7 +290,6 @@ input[type=range] { width: 100%; accent-color: var(--blue); }
 .pg-row select.input:hover { background-color: var(--blue-soft, #e3edfb); }
 @media (max-width: 899px) { .pg-row select.input { padding-right: 40px !important; background-position: right 9px center, right 34px center; } }
 @media (max-width: 899px) { .pg-row { gap: 6px; } .pg-row .loc-btn { width: 36px; height: 36px; min-height: 36px; } }
-.sheet-wide .pv-lks { margin: 0 0 10px; }
 .preview { position: sticky; top: -14px; z-index: 2; margin: -14px -16px 14px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
 .preview .kv { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; } .preview .kv b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .draftbar { display: flex; gap: 10px; align-items: center; background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12.5px; font-weight: 700; }
@@ -439,8 +424,6 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
 .pcard .p-itens { display: none; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .comprar-btn.barato { border-color: var(--green); color: var(--green); }
 .chip.venc { background: var(--red-soft); color: var(--red); border-color: transparent; font-weight: 700; }
-.altdica { display: flex; gap: 8px; align-items: center; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: var(--blue-soft); color: var(--blue); font-size: 12.5px; font-weight: 700; }
-.altdica span { flex: 1; min-width: 0; }
 .prazo.good { background: var(--green-soft); color: var(--green); }
 /* entrega e pagamento */
 .psteps { display: flex; flex-direction: column; gap: 12px; }
@@ -505,7 +488,7 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
 .stars { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; letter-spacing: 1px; line-height: 1; color: #e0a800; white-space: nowrap; }
 .stars small { font-size: 11px; font-weight: 700; letter-spacing: 0; color: var(--muted); }
 .stars.s0 { color: var(--red); } .stars.s1, .stars.s2 { color: var(--amber); }
-.i-mvals, .comprar-btn .cifrao { display: none; }
+.i-mvals { display: none; }
 .i-vals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .i-vals .v-lance-pc { background: var(--blue-soft); } .i-vals .v-lance-pc b { color: var(--blue); }
 .i-vals .v-lance-pc.warn b { color: var(--amber); } .i-vals .v-lance-pc.bad b { color: var(--red); }
@@ -518,16 +501,12 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
 .icard-actions { display: flex; justify-content: flex-end; }
 .icard-actions .btn { min-height: 32px; padding: 4px 12px; font-size: 12.5px; }
 .icard.fora { filter: grayscale(1); opacity: .8; gap: 6px; }
-.btn.venci-on { background: var(--green); color: #fff; border-color: var(--green); }
 .icard.venci { border: 2px solid var(--green); }
 .icard.nao-ganho { filter: grayscale(.85); opacity: .65; }
 .icard.fora h4 { font-size: 14px; color: var(--muted); }
 .icard.fora h4.i-desc { min-height: 0; }
 .icard.fora .motivo-fora { font-size: 12.5px; margin-top: -2px; }
 .badge.off { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }
-.linkchip { display: flex; gap: 8px; }
-.linkchip .btn { min-height: 46px; text-decoration: none; color: var(--blue); justify-content: flex-start; min-width: 0; }
-.linkchip .btn:last-child { flex: none; width: 46px; padding: 0; justify-content: center; }
 /* dashboard do Painel */
 .dash { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .dash > * { min-width: 0; }
@@ -575,9 +554,9 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
 @media (max-width: 600px) {
   .hide-m { display: none !important; }
   .cchip { padding: 5px 9px; }
-  .pcard .nums, .pcard .chips, .icard .i-min, .icard .i-fin, .icard .i-teto, .gmeta .g-fin { display: none; }
+  .pcard .nums, .pcard .chips, .icard .i-fin, .icard .i-teto, .gmeta .g-fin { display: none; }
   .i-vals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .i-vals .v-mintot, .i-vals .v-lance-pc { display: none !important; }   /* no celular o lance já aparece em destaque em cima */
+  .i-vals .v-lance-pc { display: none !important; }   /* no celular o lance já aparece em destaque em cima */
   /* celular: lance e mínimo em destaque; custo total e edital total pequenos */
   .i-mvals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .i-mvals > div { border-radius: 10px; padding: 6px 9px; min-width: 0; background: var(--blue-soft); }
@@ -586,7 +565,6 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
   .i-mvals span { display: block; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
   .i-mvals b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .icard .i-vals { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 0 2px; }
-  .icard .i-vals .v-mintot { display: none; }
   .icard .i-vals > div { padding: 0; background: none; border-radius: 0; display: flex; align-items: baseline; gap: 4px; }
   .icard .i-vals span { display: inline; font-size: 9px; letter-spacing: .02em; }
   .icard .i-vals b { display: inline; font-size: 11px; font-weight: 700; color: var(--muted); }
@@ -597,24 +575,12 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
   .pcard, .icard { padding: 12px; gap: 6px; }
   .pcard h4, .icard h4 { font-size: 15px; line-height: 1.25; }
   .pcard .lkrow .btn { flex: 1 1 100%; }
-  .pcard .lkrow .btn:not(.btn-edital) { display: none; }
   .pcard .lkrow:not(.has-ed) { display: none; }
   .m-hide { display: none !important; }
   /* Painel no celular: 4 quadros do topo menores e cards dos pregões mais baixos */
   html .p-kpis { gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html .p-kpis .kpi { padding: 7px 10px; border-top-width: 3px; }
   html .p-kpis .kpi .l { font-size: 9.5px; letter-spacing: .3px; } html .p-kpis .kpi .v { font-size: 16px; margin-top: 1px; } html .p-kpis .kpi .s { display: none; }
-  html .pgrid { gap: 8px; }
-  html .pgc { min-height: 0; padding: 9px 10px; gap: 3px; border-radius: 14px; }
-  html .pgc .pgc-num { font-size: 10.5px; padding-right: 26px; }
-  html .pgc .pgc-plat { font-size: 11.5px; padding: 4px 8px; gap: 5px; border-radius: 8px; } html .pgc .pgc-plat svg { width: 12px; height: 12px; }
-  html .pgc h4 { font-size: 13px; -webkit-line-clamp: 2; min-height: 2.5em; }
-  html .pgc .pgc-meta { font-size: 10.5px; gap: 1px; }
-  html .pgc .pgc-meta svg { width: 11px; height: 11px; }
-  html .pgc-al { font-size: 10px; padding: 2px 6px; gap: 4px; } html .pgc-al .dot { width: 6px; height: 6px; }
-  html .pgc-alertas { gap: 3px; }
-  html .pgc-foot { gap: 3px; padding-top: 6px; } html .pgc-foot b { font-size: 12.5px; } html .pgc-st { font-size: 10px !important; padding: 2px 6px !important; }
-  html .pgc .pgc-x { width: 24px; height: 24px; top: 6px; right: 6px; } html .pgc .pgc-x svg { width: 12px; height: 12px; }
   /* Pregões no celular: só o básico */
   html .pcard { padding: 10px 12px; gap: 4px; }
   html .pcard .p-hd { gap: 6px; }
@@ -902,8 +868,6 @@ input.input[type=datetime-local]::-webkit-date-and-time-value, input.input[type=
 @media (max-width: 699px) { html .p-top .mei-nums b { font-size: 14px; } html .p-top .mei-nums i { display: none; } html .p-top .mei-al b { display: none; } }
 .st-chip.zero { opacity: .55; } .st-chip:hover { background: color-mix(in srgb, var(--sc) 8%, var(--card)); }
 .pend-lista { max-height: 340px; overflow-y: auto; overscroll-behavior: contain; }
-@media (max-width: 760px) {
-}
 .falta-lista { display: grid; gap: 6px; margin-top: 8px; }
 .falta-it { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--card) 70%, transparent); font-weight: 600; }
 .falta-it .btn { font-weight: 700; }
@@ -972,43 +936,7 @@ input[type=color].input { padding: 4px; height: 46px; }
 
 
 /* ---------- Painel: cards quadrados dos pregões ---------- */
-.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 700px) { .pgrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; } .pgc { min-height: 230px; } }
 /* todos os cards do painel com a mesma altura: a do maior */
-.pgrid { grid-auto-rows: 1fr; }
-.pgrid > .pgc { height: 100%; }
-.pgc { --sc: var(--blue); --pc: var(--sc); position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 150px; padding: 12px; border-radius: 18px; border: 2px solid var(--sc); background: linear-gradient(160deg, color-mix(in srgb, var(--sc) 24%, var(--card)) 0%, color-mix(in srgb, var(--sc) 7%, var(--card)) 62%); box-shadow: var(--shadow); cursor: pointer; text-align: left; }
-.pgc:active { transform: scale(.985); }
-.pgc > * { flex-shrink: 0; }
-
-.pgc:focus-visible { outline: 3px solid var(--sc); outline-offset: 2px; }
-.pgc .pgc-num { font-size: 12px; font-weight: 800; color: var(--sc); padding-right: 30px; }
-.pgc .pgc-plat { align-self: stretch; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; padding: 5px 10px; border-radius: 9px; color: #fff; background: color-mix(in srgb, var(--sc) 82%, #10151f); border: 1px solid transparent; box-shadow: 0 2px 6px color-mix(in srgb, var(--sc) 30%, transparent); white-space: nowrap; }
-.pgc .pgc-plat svg { width: 14px; height: 14px; flex: none; }
-.pgc .pgc-plat.vazio { color: var(--muted); background: transparent; border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent); box-shadow: none; font-weight: 600; }
-.pgc .pgc-plat > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.pgc h4 { font-size: 14.5px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
-.pgc .pgc-meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pgc .pgc-meta svg { flex: none; }
-.pgc .pgc-meta { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; color: var(--muted); }
-.pgc .pgc-meta span { display: flex; align-items: center; gap: 4px; min-width: 0; }
-.pgc-cd { display: flex; flex-direction: column; gap: 1px; padding: 5px 8px; border-radius: 10px; background: color-mix(in srgb, var(--sc) 10%, var(--card)); align-self: stretch; }
-.pgc-cd small { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
-.pgc-cd b { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
-.pgc-cd b.hoje { color: var(--red); } .pgc-cd b.perto { color: var(--amber); } .pgc-cd b.passou { color: var(--muted); }
-.pgc-cd span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-.pgc-alertas { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
-.pgc-al { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px; max-width: 100%; }
-.pgc-al .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
-.pgc-al.bad { background: var(--red-soft); color: var(--red); }
-.pgc-al.warn { background: var(--amber-soft); color: var(--amber); }
-.pgc-al.off { background: var(--line); color: var(--muted); }
-.pgc-al.good { background: var(--green-soft); color: var(--green); }
-.pgc-al.bad .dot, .pgc-al.warn .dot { animation: dotPulse 1.1s ease-in-out infinite; }
-.pgc-foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--sc) 35%, var(--line)); min-width: 0; }
-.pgc-foot > * { max-width: 100%; }
-.pgc-foot b, .pgc-foot .tiny { line-height: 1.2; min-height: 1.2em; }
-.pgc-foot b { font-variant-numeric: tabular-nums; font-size: 14px; }
 .tipo-chip { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; padding: 2px 7px; border-radius: 6px; white-space: nowrap; line-height: 1.4; border: 1px solid transparent; }
 .tipo-chip.srp { background: color-mix(in srgb, #6b46c1 16%, var(--card)); color: color-mix(in srgb, #6b46c1 80%, var(--ink)); border-color: color-mix(in srgb, #6b46c1 35%, transparent); }
 .tipo-chip.aq { background: color-mix(in srgb, #0f766e 16%, var(--card)); color: color-mix(in srgb, #0f766e 80%, var(--ink)); border-color: color-mix(in srgb, #0f766e 35%, transparent); }
@@ -1039,25 +967,13 @@ input[type=color].input { padding: 4px; height: 46px; }
 .tipo-chip.hero.nd { color: inherit; opacity: .8; border-color: currentColor; }
 .tipo-chip.mini { font-size: 9.5px; padding: 1px 5px; margin-left: 4px; flex: none; }
 .p-hd-r { display: inline-flex; align-items: center; gap: 5px; flex: none; }
-.pgc-fl { display: inline-flex; align-items: center; gap: 5px; min-width: 0; flex-wrap: wrap; justify-content: center; }
 .card.st-tipo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 520px) { .card.st-tipo { grid-template-columns: 1fr; } }
-.pgc-st { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--sc) 22%, var(--card)); color: color-mix(in srgb, var(--sc) 70%, var(--ink)); white-space: nowrap; }
-.pgc-x { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--card) 70%, transparent); color: var(--muted); display: grid; place-items: center; cursor: pointer; opacity: .8; }
-.pgc-x:hover, .pgc-x:focus-visible { opacity: 1; color: var(--red); }
-.pgoc { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); }
 @keyframes pgcPulse {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pc) 55%, transparent), var(--shadow); }
   50%      { box-shadow: 0 0 0 7px transparent, 0 0 18px 2px color-mix(in srgb, var(--pc) 45%, transparent); }
 }
 @keyframes dotPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: .45; } }
-.pgc.p-bad { --pc: #d62d20; border-color: #d62d20; animation: pgcPulse 1.2s ease-in-out infinite; }
-.pgc.p-warn { --pc: #e0a010; border-color: #e0a010; animation: pgcPulse 1.6s ease-in-out infinite; }
-.pgc.p-falta { --pc: var(--red); animation: pgcPulse 1.6s ease-in-out infinite; }
-.pgc.p-disputa { animation: pgcPulse 2.4s ease-in-out infinite; }
-.pgc.enviada { border: 2px solid var(--green); }
-.pgc.falta { --pc: var(--red); border: 3px solid var(--red); }
-@media (prefers-reduced-motion: reduce) { .pgc.p-bad, .pgc.p-warn, .pgc.p-falta, .pgc.p-disputa { box-shadow: 0 0 0 2px var(--pc), var(--shadow); } }
 
 /* "+" das outras opções de compra: janela por cima do formulário */
 .linkrow { display: flex; gap: 8px; align-items: center; }
@@ -1095,27 +1011,10 @@ input[type=color].input { padding: 4px; height: 46px; }
 .p-kpis .kpi .v { font-size: 22px; letter-spacing: -.01em; margin-top: 6px; }
 .p-kpis .kpi .s { margin-top: 3px; }
 /* cards dos pregões: fundo liso, borda inteira na cor do status, rodapé com status e valor */
-html body .pgc { background: linear-gradient(180deg, color-mix(in srgb, var(--sc) 9%, var(--card)) 0%, var(--card) 55%); border-width: 1.5px; border-radius: 14px; gap: 7px; }
-html body .pgc.enviada { border-width: 1.5px; }
-html body .pgc.falta { border-width: 2.5px; }
-.pgc .pgc-num { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-html body .pgc .pgc-plat { align-self: flex-start; max-width: 100%; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; color: color-mix(in srgb, var(--sc) 75%, var(--ink)); background: color-mix(in srgb, var(--sc) 14%, transparent); box-shadow: none; letter-spacing: .02em; }
-html body .pgc .pgc-plat svg { width: 12px; height: 12px; }
-html body .pgc .pgc-plat.vazio { border: 0; background: none; padding: 0; font-size: 11px; font-weight: 600; opacity: .75; }
-.pgc h4 { font-weight: 750; letter-spacing: -.005em; }
-.pgc-cd { background: color-mix(in srgb, var(--ink) 4%, transparent); border: 1px solid var(--line); border-radius: 8px; }
-.pgc-al { border-radius: 6px; font-weight: 700; }
-html body .pgc-fl { justify-content: flex-start; }
-html body .pgc-foot { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; gap: 8px; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--sc) 25%, var(--line)); }
-html body .pgc-foot b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
-html body .pgc-st { border-radius: 6px; font-size: 10.5px; letter-spacing: .02em; flex: 0 1 auto; min-width: 0; }
 /* títulos das seções e cartões do painel alinhados */
 .page > .card, .page > .two-col > .card, .dash .card { border-radius: 14px; }
 .card h3 { letter-spacing: .07em; font-size: 12px; }
 /* pregões por status: status sem pregão ficam discretos */
-.strow.zero { opacity: .45; padding: 5px 0; }
-.strow.zero .bar { display: none; }
-.strow.zero > b { font-weight: 600; }
 /* tributos do MEI: valores alinhados à direita, como num extrato */
 .kv-list.trib > div { justify-content: space-between; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
 .kv-list.trib > div:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -1123,11 +1022,7 @@ html body .pgc-st { border-radius: 6px; font-size: 10.5px; letter-spacing: .02em
 .kv-list.trib > div > b { flex: none; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .kv-list.trib > div > b .tiny { display: block; font-weight: 500; }
 @media (max-width: 600px) {
-  html body .pgc { border-radius: 12px; }
   html .p-kpis .kpi .v { font-size: 17px; }
-  html body .pgc-foot { flex-wrap: wrap; gap: 4px; }
-  html body .pgc-foot b { font-size: 13px; }
-  html body .pgc .pgc-plat { font-size: 10.5px; padding: 2px 7px; }
 }
 
 /* ---------- Painel: Ganho provável (v1.160.0) ---------- */
@@ -1155,8 +1050,6 @@ html body .pgc-st { border-radius: 6px; font-size: 10.5px; letter-spacing: .02em
 
 /* ---------- Painel: agenda dos pregões (v1.53) ---------- */
 .pend-go { color: var(--muted); font-size: 20px; line-height: 1; }
-@media (max-width: 600px) {
-}
 
 /* ---------- guia Pregões: blocos quadrados e simétricos (v1.55) ---------- */
 /* grade com colunas iguais; cada linha tem a altura do maior bloco; nada encolhe nem é cortado */
@@ -1202,7 +1095,7 @@ html .pq-grid > .pcard.falta-dados { padding: 15px; }
 
 /* Painel: status com a mesma largura em todas as linhas (mesmo esquema dos blocos) */
 /* título do pregão (órgão) sempre em CAIXA ALTA na tela, do jeito que for digitado (v1.57) */
-.pcard h4, .pgc h4, .hero h2, .ghead h3, .mini-p .mp-org, .dtbl td.ell-td, .posrow .grow > b.org, .org-up { text-transform: uppercase; }
+.pcard h4, .hero h2, .ghead h3, .mini-p .mp-org, .dtbl td.ell-td, .posrow .grow > b.org, .org-up { text-transform: uppercase; }
 
 /* cartão do item: linha 1 = nº do item | estrelas, % e situação; linha 2 = descrição sozinha (v1.58) */
 .icard .i-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
@@ -1511,7 +1404,7 @@ html .pq-grid > .pcard.al-bad, html .pq-grid > .pcard.al-warn, html .pq-grid > .
 .icard.res-venci .v-lance b, .icard.res-venci .v-lance-pc b { color: var(--green) !important; }
 .icard.res-perdi .v-lance b, .icard.res-perdi .v-lance-pc b { color: var(--muted) !important; text-decoration: line-through; }
 .icard.res-desc { border-color: color-mix(in srgb, var(--red) 55%, var(--line)); background: color-mix(in srgb, var(--red) 4%, var(--card)); }
-.icard.res-desc .minbox, .icard.res-desc .i-vals, .icard.res-desc .i-mvals { opacity: .6; }
+.icard.res-desc .i-vals, .icard.res-desc .i-mvals { opacity: .6; }
 .icard.res-desc .v-lance b, .icard.res-desc .v-lance-pc b { color: var(--red) !important; text-decoration: line-through; }
 .icard.res-aguard .v-lance b, .icard.res-aguard .v-lance-pc b { color: var(--amber) !important; }
 .obsline.desc-line { display: flex; gap: 6px; align-items: center; color: var(--red); background: var(--red-soft); }
@@ -1537,15 +1430,7 @@ html .pq-grid > .pcard.al-bad, html .pq-grid > .pcard.al-warn, html .pq-grid > .
 .altslot { display: contents; }
 .altslot[hidden] { display: none; }
 
-.princpar { display: inline-flex; gap: 8px; }
-.princpar:not(:has(:not([style*="display: none"]))) { display: none; }
-
 /* opções de compra: tique + cesta + lápis */
-.altusar { position: relative; cursor: pointer; color: var(--muted); }
-.altusar input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
-.altusar svg { opacity: .3; }
-.altusar:has(input:checked) { background: var(--green); border-color: var(--green); color: #fff; }
-.altusar:has(input:checked) svg { opacity: 1; }
 .altpar { gap: 6px; }
 .input.calc, .input[readonly].calc { background: var(--blue-soft); }
 .altcomp { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
@@ -1845,6 +1730,96 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 .fv-ant{left:14px}.fv-prox{right:14px}
 .fv-cont{position:absolute;top:22px;left:0;right:0;text-align:center;color:#fff;font-weight:600;font-size:14px;pointer-events:none}
 @media (max-width:699px){.fv-img{max-width:96vw;max-height:78vh}.fv-seta{width:42px;height:42px;font-size:28px}.fv-ant{left:6px}.fv-prox{right:6px}}
+
+/* ===== v1.187.0: visual enxuto (cores por fase, cartões neutros, Painel em níveis, Resultado dos ganhos, Caixa compacto) ===== */
+/* ===== LIMPEZA VISUAL (preview) ===== */
+/* topo: sem Depurar, sem subtítulo, status vira só um ponto */
+html body .topbar a.depurar, html body #subt { display: none !important; }
+html body #pill { font-size: 0 !important; gap: 0 !important; padding: 12px !important; min-width: 0 !important; }
+html body #pill .dot { margin: 0 !important; }
+
+/* cards de pregão: neutros; cor forte só para urgência e dinheiro */
+html body .pcard, html body .pcard.enviada, html body .pcard.falta-dados, html body .pcard.prz-warn, html body .pcard.prz-bad,
+html body .pcard.p-venci, html body .pcard.p-venci.enviada, html body .pcard.al-gold, html body .pcard.al-warn, html body .pcard.al-bad {
+  border: 1px solid var(--line) !important; background: var(--card) !important; box-shadow: none !important; animation: none !important; }
+html body .pcard.pz-cwb { box-shadow: none !important; border-bottom: 3px solid #f5a524 !important; }
+html body .pcard.p-venci { border-color: color-mix(in srgb, var(--green) 55%, var(--line)) !important; }
+html body .pcard.al-gold { border-color: #d99a1c !important; }
+html body .pcard.al-warn { border: 1.5px solid var(--amber) !important; }
+html body .pcard.al-bad { border: 2px solid var(--red) !important; animation: faltaPulse 2.4s ease-in-out infinite !important; }
+@media (prefers-reduced-motion: reduce) { html body .pcard.al-bad { animation: none !important; } }
+/* faixa de alerta vira texto colorido, sem bloco chapado */
+html body .pcard .p-alert { background: transparent !important; color: var(--red); padding: 0 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 12.5px !important; font-weight: 700 !important; display: flex !important; align-items: center; gap: 6px; }
+html body .pcard .p-alert::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+html body .pcard .p-alert svg { display: none !important; }
+html body .pcard .p-alert.warn { color: #a8700b; } html body .pcard .p-alert.gold { color: #a8700b; }
+/* carimbo vira etiqueta lisa */
+html body .selo-st { transform: none !important; background: transparent !important; color: var(--sc-selo) !important; border: 1px solid var(--sc-selo) !important; outline: none !important; box-shadow: none !important; padding: 2px 10px !important; border-radius: 99px !important; }
+html body .selo-st b { font-size: 11px !important; letter-spacing: .04em !important; }
+/* uma etiqueta só no corpo do card; contagem de dias só quando não há alerta */
+html body .pcard .p-tags { flex-wrap: nowrap; overflow: hidden; }
+html body .pcard .p-tags .prazo { white-space: nowrap; }
+html body .pcard .p-tags .p-mais { flex: none; }
+html body .pcard[class*=" al-"] .m-count { display: none !important; }
+/* números: lucro e margem (a venda fica dentro do pregão) */
+@media (min-width: 900px) { html body .pq-grid .pcard .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } html body .pq-grid .pcard .nums > div:first-child { display: none; } }
+
+/* selos de status: 4 fases */
+html body .st-Falta-dados { background: color-mix(in srgb, #c0392b 14%, var(--card)); color: #b03024; }
+html body .st-Analisando, html body .st-Pronto { background: color-mix(in srgb, #6b7a90 15%, transparent); color: #4b5868; }
+html body .st-Proposta-enviada, html body .st-Julgamento { background: color-mix(in srgb, #2e75b6 14%, transparent); color: #1f5f99; }
+html body .st-Aguardando-empenho, html body .st-Ganhou, html body .st-Faturado { background: color-mix(in srgb, #2f8f3a 15%, transparent); color: #26742f; }
+html body .st-Concluído, html body .st-Perdeu, html body .st-Inabilitado, html body .st-Desclassificado, html body .st-Desisti { background: var(--line); color: var(--muted); }
+
+/* Painel */
+.pn-page p.tiny.muted { display: none; }
+.pn-page .st-chip.zero { display: none; }
+.pn-page .kpi .l, .pn-page .card > h3, .pn-page .gp-card h3 { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; }
+.pn-page .kpi .v, .pn-page .mei-nums b, .pn-page .gp-card b { white-space: nowrap; }
+.pn-analises { border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.pn-analises > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 14px 16px; font-size: 14px; font-weight: 600; }
+.pn-analises > summary::-webkit-details-marker { display: none; }
+.pn-analises > summary::after { content: "▾"; margin-left: auto; color: var(--muted); transition: transform .15s; }
+.pn-analises[open] > summary::after { transform: rotate(180deg); }
+.pn-analises > summary small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.pn-analises[open] { padding: 0 14px 14px; } .pn-analises[open] > summary { padding-left: 2px; padding-right: 2px; }
+.pn-analises > * + * { margin-top: 14px; }
+.tiny { font-size: 12px; }
+/* ajustes finos */
+html body .pcard .p-hd .num { color: var(--muted) !important; }
+html body .pcard .badge, html body .pcard.falta-dados .badge.st-Falta-dados { animation: none !important; box-shadow: none !important; }
+html body .pq-grid .pcard .m-count:not(.urg) { border: 1px solid var(--line) !important; color: var(--muted) !important; background: transparent !important; }
+html body .pq-grid .pcard .m-count.urg { background: transparent !important; color: var(--red) !important; border-color: var(--red) !important; }
+.pn-hoje { grid-auto-rows: auto !important; }
+.pn-hoje > .card { height: auto !important; max-height: 420px; }
+@media (min-width: 1200px) { .pn-hoje { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .pn-hoje > .card:last-child:nth-child(odd) { grid-column: auto !important; } }
+.pn-hoje > .card { grid-column: auto !important; }
+
+/* faixa de resultado */
+.resumo { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px 18px; }
+.rs-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.rs-ttl { font-size: 14px; font-weight: 600; color: var(--muted); }
+.rs-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rs-nums > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rs-nums span { font-size: 12px; font-weight: 600; color: var(--muted); }
+.rs-nums b { font-size: 30px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); line-height: 1.15; }
+.rs-nums i { font-style: normal; font-size: 12px; color: var(--muted); }
+.rs-lucro b { color: #1f7a3a; } .rs-lucro i { color: #1f7a3a; font-weight: 600; }
+.rs-bar { display: flex; height: 6px; border-radius: 99px; overflow: hidden; margin-top: 14px; background: var(--line); }
+.rs-bar i { display: block; background: #b9c2cf; } .rs-bar i.l { background: #2f9e55; }
+@media (max-width: 899px) { .rs-nums b { font-size: 22px; } .rs-nums i { display: none; } }
+/* caixa compacto */
+.gp-card { padding: 14px 20px 16px !important; }
+.gp-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.gp-ttl { font-size: 14px; font-weight: 600; } .gp-sub { font-size: 12px; color: var(--muted); }
+.gp-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gp-row > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.gp-row span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.gp-row b { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gp-row i { font-style: normal; font-size: 12px; color: var(--muted); }
+.gp-livre b { color: #1f7a3a; } .gp-bad .gp-livre b, .gp-warn .gp-livre b { color: var(--red); }
+.gp-card .gp-bar { margin-top: 12px; height: 6px; }
+@media (max-width: 899px) { .gp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -1857,7 +1832,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.186.0';
+  const APP_VERSION = '1.187.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -4314,7 +4289,6 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       const run = (t, r) => `<w:r><w:rPr>${r && r.b ? '<w:b/>' : ''}${r && r.cor ? `<w:color w:val="${r.cor}"/>` : ''}${r && r.sz ? `<w:sz w:val="${r.sz}"/><w:szCs w:val="${r.sz}"/>` : ''}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
       const p = (inner, pp) => `<w:p><w:pPr>${pp || ''}</w:pPr>${inner}</w:p>`;
       const jc = (v) => `<w:jc w:val="${v}"/>`, esp = (a, d) => `<w:spacing w:before="${a || 0}" w:after="${d || 0}"/>`;
-      const paras = (txt, r) => String(txt || '').split(/\n+/).filter((s) => s.trim()).map((s) => p(run(s.trim(), r), jc('both') + esp(0, 80) + '<w:keepNext/>')).join('');
       const rot = (t) => p(run(t, { b: true, cor: COR, sz: 17 }), esp(120, 30) + '<w:keepNext/>');
       const sub = (t) => String(t || '').replace(/\{numero\}/g, preg.numero || '').replace(/\{orgao\}/g, preg.orgao || '');
       let body = '';
@@ -4565,7 +4539,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     if (o.type === 'textarea') ctl = `<textarea class="input" id="${id}" name="${o.name}" placeholder="${esc(o.ph || '')}" rows="${o.rows || 2}">${esc(o.value)}</textarea>`;
     else if (o.type === 'select') ctl = `<select class="input" id="${id}" name="${o.name}">${o.options.map((x) => `<option value="${esc(x.v)}"${String(x.v) === String(o.value) ? ' selected' : ''}>${esc(x.l)}</option>`).join('')}</select>`;
     else ctl = `<input class="input" id="${id}" name="${o.name}" type="${o.type || 'text'}" value="${esc(o.value)}" placeholder="${esc(o.ph || '')}"${o.inputmode ? ` inputmode="${o.inputmode}"` : ''} autocomplete="off"${o.list ? ` list="${id}_dl"` : ''}${o.type === 'datetime-local' || o.type === 'date' ? '' : ' autocapitalize="sentences"'}>${o.list ? `<datalist id="${id}_dl">${o.list.map((x) => `<option value="${esc(x)}"></option>`).join('')}</datalist>` : ''}`;
-    return `<div class="${cls}"><label for="${id}">${o.labelHtml || esc(o.label)}</label>${ctl}${o.hint ? `<div class="hint">${esc(o.hint)}</div>` : ''}</div>`;
+    return `<div class="${cls}"><label for="${id}">${o.labelHtml || esc(o.label)}</label>${ctl}</div>`;
   }
 
   function openForm(o) {
@@ -4717,8 +4691,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   }
   function plataformaChip(p, cls) { const i = platInfo(p); return i ? `<span class="plat-chip ${i.k} ${cls || ''}" title="${esc(i.tip)}">${esc(i.t)}</span>` : ''; }
   // no cartão: etiqueta sobre a borda de cima (não ocupa espaço do cabeçalho nem muda a altura dos blocos)
-  function platTab(p) { const i = platInfo(p); if (!i) return ''; const u = i.k === 'cg' ? uasgDe(p) : ''; return `<span class="plat-tab ${i.k}" title="${esc(i.tip)}${u ? ' · unidade compradora (UASG) ' + u : ''}">${esc(i.t)}${u ? '<span class="u"> · UASG ' + u + '</span>' : ''}</span>`; }
-  function uasgChip(p, cls) { const u = uasgDe(p); return u ? `<span class="uasg-chip ${cls || ''}" title="Unidade compradora (UASG) no Compras.gov.br">UASG ${u}</span>` : ''; }
+    function uasgChip(p, cls) { const u = uasgDe(p); return u ? `<span class="uasg-chip ${cls || ''}" title="Unidade compradora (UASG) no Compras.gov.br">UASG ${u}</span>` : ''; }
   function pregaoValues(p) {
     return {
       numero: p.numero || '', numeroEdital: p.numeroEdital || '', processo: p.processo || '', orgao: p.orgao || '', plataforma: p.plataforma || '', uasg: p.uasg || '', tipoCompra: tipoVisual(p), cidadeUf: p.cidadeUf || '', sessao: p.sessao || '', prazoPropostas: p.prazoPropostas || '',
@@ -4856,54 +4829,54 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const maisAberto = !!(window.matchMedia && window.matchMedia('(min-width: 700px)').matches);   // no PC já vem aberto; no celular fica recolhido
     const body = `
       <div class="formgrid">
-        ${field({ label: 'Nº do pregão *', name: 'numero', value: v.numero, ph: 'ex.: 90001/2026', inputmode: 'text', hint: 'Só números e . - / (a proposta já escreve “Pregão nº” antes).' })}
-        ${field({ label: 'Nº do edital (se for outro)', name: 'numeroEdital', value: v.numeroEdital, ph: 'ex.: 061/2026', inputmode: 'text', hint: 'Só quando o edital tem número diferente do pregão. A faixa da proposta sai “Edital de licitação nº … - Pregão eletrônico nº …”.' })}
-        ${field({ label: 'Nº do processo administrativo', name: 'processo', value: v.processo, ph: 'ex.: 181/2026', inputmode: 'text', hint: 'Sai no quadro de dados da proposta. Vem sozinho na análise do edital.' })}
-        ${field({ label: 'Status', name: 'status', type: 'select', value: v.status, options: (C.STATUS_SEL.includes(v.status) || !v.status ? C.STATUS_SEL : [v.status].concat(C.STATUS_SEL)).map((s) => ({ v: s, l: s })), hint: 'Padrão da BLL. Itens ganhos: marque “Venci” no item (com Venci o pregão ganha selo e borda verde em qualquer status). Concluído = terminou (sai do painel).' })}
+        ${field({ label: 'Nº do pregão *', name: 'numero', value: v.numero, ph: 'ex.: 90001/2026', inputmode: 'text' })}
+        ${field({ label: 'Nº do edital (se for outro)', name: 'numeroEdital', value: v.numeroEdital, ph: 'ex.: 061/2026', inputmode: 'text' })}
+        ${field({ label: 'Nº do processo administrativo', name: 'processo', value: v.processo, ph: 'ex.: 181/2026', inputmode: 'text' })}
+        ${field({ label: 'Status', name: 'status', type: 'select', value: v.status, options: (C.STATUS_SEL.includes(v.status) || !v.status ? C.STATUS_SEL : [v.status].concat(C.STATUS_SEL)).map((s) => ({ v: s, l: s })) })}
         ${field({ label: 'Órgão / entidade *', name: 'orgao', value: v.orgao, full: true, ph: 'ex.: Universidade de Londrina' })}
-        ${field({ label: 'Plataforma do pregão', name: 'plataforma', value: v.plataforma, ph: 'ex.: BLL, Compras.gov.br', list: PLATAFORMAS, hint: 'Onde a disputa acontece. Se ficar vazio, o app tenta reconhecer pelo site da proposta.' })}
-        ${field({ label: 'UASG (Compras.gov.br)', name: 'uasg', value: v.uasg, ph: 'ex.: 987763', inputmode: 'numeric', hint: 'Código da unidade compradora, só números. Vem sozinho na cotação do edital do Compras.gov.' })}
-        ${field({ label: 'Tipo de compra', name: 'tipoCompra', type: 'select', value: v.tipoCompra, options: TIPO_COMPRA, hint: 'Registro de preços = ata, pedidos conforme a demanda. Aquisição = compra direta (pregão). Dispensa = dispensa eletrônica. Aparece como selo no cartão.' })}
-        ${field({ label: 'Local do pregão (cidade/UF)', name: 'cidadeUf', value: v.cidadeUf, full: true, ph: 'Londrina/PR', hint: 'Ao preencher, o trajeto de ida e volta a partir do endereço da sua empresa é calculado sozinho.' })}
+        ${field({ label: 'Plataforma do pregão', name: 'plataforma', value: v.plataforma, ph: 'ex.: BLL, Compras.gov.br', list: PLATAFORMAS })}
+        ${field({ label: 'UASG (Compras.gov.br)', name: 'uasg', value: v.uasg, ph: 'ex.: 987763', inputmode: 'numeric' })}
+        ${field({ label: 'Tipo de compra', name: 'tipoCompra', type: 'select', value: v.tipoCompra, options: TIPO_COMPRA })}
+        ${field({ label: 'Local do pregão (cidade/UF)', name: 'cidadeUf', value: v.cidadeUf, full: true, ph: 'Londrina/PR' })}
         ${field({ label: 'Link do edital', name: 'link', type: 'url', value: v.link, full: true, ph: 'https://…' })}
-        ${field({ label: 'Site para enviar a proposta (ex.: BLL)', name: 'linkProposta', type: 'url', value: v.linkProposta, full: true, ph: 'https://…', hint: 'Aparece como botão no cartão da guia Pregões.' })}
-        ${field({ label: 'Site que lista a licitação (ex.: PNCP)', name: 'linkLicitacao', type: 'url', value: v.linkLicitacao, full: true, ph: 'https://…', hint: 'Aparece como botão no cartão da guia Pregões.' })}
-        ${field({ label: 'Data e hora final para envio das propostas', name: 'prazoPropostas', type: 'datetime-local', value: v.prazoPropostas, full: true, hint: 'Na lista, o cartão fica amarelo faltando 2 dias e vermelho faltando 1 dia.' })}
+        ${field({ label: 'Site para enviar a proposta (ex.: BLL)', name: 'linkProposta', type: 'url', value: v.linkProposta, full: true, ph: 'https://…' })}
+        ${field({ label: 'Site que lista a licitação (ex.: PNCP)', name: 'linkLicitacao', type: 'url', value: v.linkLicitacao, full: true, ph: 'https://…' })}
+        ${field({ label: 'Data e hora final para envio das propostas', name: 'prazoPropostas', type: 'datetime-local', value: v.prazoPropostas, full: true })}
         ${field({ label: 'Data e hora da sessão', name: 'sessao', type: 'datetime-local', value: v.sessao, full: true })}
         ${field({ label: 'Anotações (só para mim)', name: 'obs', type: 'textarea', rows: 1, value: v.obs, full: true, ph: 'Amostra, exigências, o que conferir…' })}
       </div>
       <details class="acc"${posAberto ? ' open' : ''}><summary>Entrega e pagamento</summary><div class="acc-body"><div class="formgrid">
         ${field({ label: 'Nº do empenho / contrato', name: 'empenhoNum', value: v.empenhoNum, full: true })}
         ${field({ label: 'Data do empenho', name: 'empenhoData', type: 'date', value: v.empenhoData })}
-        ${field({ label: 'Valor empenhado (R$)', name: 'empenhoValor', value: v.empenhoValor, inputmode: 'decimal', hint: 'Só para registro de preços (ata): quanto o órgão realmente pediu. Vazio = o valor inteiro do pregão. Só esse valor entra no limite do MEI e no lucro garantido.' })}
-        ${field({ label: 'Prazo de entrega (dias)', name: 'prazoEntregaDias', value: v.prazoEntregaDias, inputmode: 'numeric', hint: 'Conta a partir do empenho.' })}
-        ${field({ label: 'Prazo final de entrega', name: 'entregaPrazo', type: 'date', value: v.entregaPrazo, full: true, hint: 'Opcional. Vazio = empenho + prazo em dias corridos. Se o edital usa dias úteis, informe a data aqui.' })}
+        ${field({ label: 'Valor empenhado (R$)', name: 'empenhoValor', value: v.empenhoValor, inputmode: 'decimal' })}
+        ${field({ label: 'Prazo de entrega (dias)', name: 'prazoEntregaDias', value: v.prazoEntregaDias, inputmode: 'numeric' })}
+        ${field({ label: 'Prazo final de entrega', name: 'entregaPrazo', type: 'date', value: v.entregaPrazo, full: true })}
         ${field({ label: 'Entregue em', name: 'entregueEm', type: 'date', value: v.entregueEm })}
         ${field({ label: 'Pago em', name: 'pagoEm', type: 'date', value: v.pagoEm })}
-        ${field({ label: 'Prazo de pagamento (dias)', name: 'pagamentoDias', value: v.pagamentoDias, inputmode: 'numeric', full: true, hint: 'Opcional. Conta a partir da entrega e avisa se o pagamento atrasar.' })}
+        ${field({ label: 'Prazo de pagamento (dias)', name: 'pagamentoDias', value: v.pagamentoDias, inputmode: 'numeric', full: true })}
       </div></div></details>
       <details class="acc"${maisAberto ? ' open' : ''}><summary>Mais detalhes</summary><div class="acc-body"><div class="formgrid">
         <div class="full"><div class="sect" style="margin-top:0">${icon('alert', 'sm')} Modelo de proposta</div></div>
-        <div class="full"><label class="switch"><span>Este edital tem modelo próprio de proposta<small class="hint" style="display:block;font-weight:500">Marque quando o órgão exigir que a proposta siga um formato específico. O aviso fica em destaque no cartão e no início do pregão.</small></span><input type="checkbox" name="modeloProprio"${v.modeloProprio ? ' checked' : ''}></label></div>
-        ${field({ label: 'Link do modelo de proposta ou documento adicional', name: 'linkModelo', type: 'url', value: v.linkModelo, full: true, ph: 'https://…', hint: 'Cole o link do arquivo (Google Drive, site do órgão etc.). Vira o botão “Modelo de proposta”.' })}
+        <div class="full"><label class="switch"><span>Este edital tem modelo próprio de proposta</span><input type="checkbox" name="modeloProprio"${v.modeloProprio ? ' checked' : ''}></label></div>
+        ${field({ label: 'Link do modelo de proposta ou documento adicional', name: 'linkModelo', type: 'url', value: v.linkModelo, full: true, ph: 'https://…' })}
       </div>
       <div class="sect">${icon('alert', 'sm')} Entrega parcelada</div>
       <div class="formgrid">
-        <div class="full"><label class="switch"><span>O edital pede entrega parcelada (aos poucos)<small class="hint" style="display:block;font-weight:500">Ex.: registro de preços com pedidos durante a vigência da ata. O aviso fica no cartão e no início do pregão, com a conta do capital de giro.</small></span><input type="checkbox" name="entregaParcelada"${v.entregaParcelada ? ' checked' : ''}></label></div>
+        <div class="full"><label class="switch"><span>O edital pede entrega parcelada (aos poucos)</span><input type="checkbox" name="entregaParcelada"${v.entregaParcelada ? ' checked' : ''}></label></div>
         ${field({ label: 'Como é a entrega', name: 'entregaParceladaObs', type: 'textarea', value: v.entregaParceladaObs, full: true, ph: 'Pedidos conforme a necessidade por 12 meses; 10 dias para entregar cada pedido…' })}
       </div>
       <div class="sect">${icon('pin', 'sm')} Entrega de carro</div>
       <div class="formgrid">
-        <div class="full"><label class="switch"><span>Vou entregar aos poucos: calcular cada ida separadamente<small class="hint" style="display:block;font-weight:500">Marque quando cada entrega tiver destino ou custo próprio (ex.: 1ª ida para uma cidade, 2ª para outra). Se for tudo no local do pregão, deixe desmarcado.</small></span><input type="checkbox" name="entregaDiferente"${v.entregaDiferente ? ' checked' : ''}></label></div>
+        <div class="full"><label class="switch"><span>Vou entregar aos poucos: calcular cada ida separadamente</span><input type="checkbox" name="entregaDiferente"${v.entregaDiferente ? ' checked' : ''}></label></div>
         <div class="full" id="boxEntregas">
-          ${field({ label: 'Entregas (um local por linha)', name: 'locaisEntrega', type: 'textarea', value: v.locaisEntrega, full: true, ph: 'Cuiabá/MT\nVárzea Grande/MT', hint: 'Cada linha é uma entrega com custo próprio, dividido só entre os itens dela. Se vai levar em partes ao mesmo lugar (ex.: 1.000 fraldas em 2 viagens de 500), escreva o local uma vez e coloque 2 em “Nº de viagens”. Estes locais também vão para a proposta.' })}
+          ${field({ label: 'Entregas (um local por linha)', name: 'locaisEntrega', type: 'textarea', value: v.locaisEntrega, full: true, ph: 'Cuiabá/MT\nVárzea Grande/MT' })}
           <div id="egList"></div>
         </div>
         <div class="full" id="boxUnico"><div class="formgrid">
           ${field({ label: 'Km (ida e volta)', name: 'km', value: v.km, inputmode: 'decimal', ph: '0 = não vou de carro' })}
           ${field({ label: 'Nº de viagens', name: 'viagens', value: v.viagens, inputmode: 'numeric' })}
           ${field({ label: 'Pedágio/outros por viagem (R$)', name: 'pedagio', value: v.pedagio, inputmode: 'decimal' })}
-        </div><div class="hint" style="margin:-4px 0 12px">O custo é dividido entre todos os itens. Vai levar em partes? Ex.: 1.000 fraldas em 2 viagens de 500 = coloque 2 em “Nº de viagens”.</div></div>
+        </div></div>
         <div class="field full"><label>Custo total da entrega</label><div class="input" id="viagemCusto" style="display:flex;align-items:center;font-weight:800">—</div></div>
         <div class="full field" style="margin-top:-4px"><div class="hint" id="rotaInfo" role="status" aria-live="polite"></div><button type="button" class="btn sm" data-rota="calc" style="margin-top:8px;align-self:flex-start">Recalcular trajeto</button></div>
       </div>
@@ -5132,7 +5105,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const p = store.get().pregoes.find((x) => x.id === pid && !x.deleted);
     if (!p || !p.entregaDiferente || !Array.isArray(p.entregas) || !p.entregas.length) return '';
     const ok = p.entregas.some((e) => e.id === sel);
-    return `<div class="field"><label for="f_entregaId">Em qual entrega este item vai?</label><select class="input" id="f_entregaId" name="entregaId">${p.entregas.map((e, i) => `<option value="${esc(e.id)}"${(ok ? e.id === sel : i === 0) ? ' selected' : ''}>Entrega ${i + 1} · ${esc(e.local)}</option>`).join('')}</select><div class="hint">O custo da entrega é dividido só entre os itens dela.</div></div>`;
+    return `<div class="field"><label for="f_entregaId">Em qual entrega este item vai?</label><select class="input" id="f_entregaId" name="entregaId">${p.entregas.map((e, i) => `<option value="${esc(e.id)}"${(ok ? e.id === sel : i === 0) ? ' selected' : ''}>Entrega ${i + 1} · ${esc(e.local)}</option>`).join('')}</select></div>`;
   }
   document.addEventListener('keydown', (e) => {   // catálogo: Enter no campo de título inclui o título
     const t = e.target;
@@ -5195,31 +5168,31 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       <div id="boxEntrega" class="full" data-pid="${esc(v.pregaoId)}">${entregaSelectHtml(v.pregaoId, v.entregaId)}</div>
       <div class="altpop" id="locPop" hidden role="dialog" aria-modal="true" aria-label="Local de entrega deste item"><div class="altpop-box">
         <div class="altpop-hd"><b>Local de entrega deste item</b><button type="button" class="btn ghost sm" data-loc="fechar" aria-label="Fechar">✕</button></div>
-        ${field({ label: 'Endereço ou cidade/UF', name: 'localEntrega', full: true, value: v.localEntrega, ph: 'vazio = local de entrega do edital', hint: 'Normalmente fica vazio e vale o local do edital. Preencha só se este item for para outro local.' })}
+        ${field({ label: 'Endereço ou cidade/UF', name: 'localEntrega', full: true, value: v.localEntrega, ph: 'vazio = local de entrega do edital' })}
         <div id="boxLocalItem" class="hidden full"><div class="formgrid">
           ${field({ label: 'Km (ida e volta)', name: 'kmEntrega', value: v.kmEntrega, inputmode: 'decimal' })}
           ${field({ label: 'Nº de viagens', name: 'viagensEntrega', value: v.viagensEntrega, inputmode: 'numeric', ph: '1' })}
           ${field({ label: 'Pedágio por viagem (R$)', name: 'pedagioEntrega', value: v.pedagioEntrega, inputmode: 'decimal' })}
           <div class="field"><div class="hint" id="rotaItem" role="status" aria-live="polite"></div><button type="button" class="btn sm" data-rota-item="calc" style="margin-top:6px">Recalcular trajeto</button></div>
-        </div><div class="hint" style="margin:-4px 0 12px">Itens com o mesmo local de entrega dividem o custo desta viagem entre si.</div></div>
+        </div></div>
         <button type="button" class="btn primary block" data-loc="fechar">OK</button></div></div>
       ${field({ label: 'Item que vou comprar *', name: 'descricao', full: true, value: v.descricao, ph: 'ex.: Caixa organizadora plástica 30 L' })}
-        ${field({ label: 'Nº do lote', name: 'loteEdital', value: v.loteEdital, ph: 'ex.: 1', hint: 'Vazio = sai só o item' })}
-        ${field({ label: 'Nº do item', name: 'itemEdital', value: v.itemEdital, ph: 'ex.: 04', hint: 'Sai “LOTE 01 - ITEM 04” no PDF (1 vira 01 sozinho)' })}
+        ${field({ label: 'Nº do lote', name: 'loteEdital', value: v.loteEdital, ph: 'ex.: 1' })}
+        ${field({ label: 'Nº do item', name: 'itemEdital', value: v.itemEdital, ph: 'ex.: 04' })}
         <span hidden data-mv-home="marca"></span><div data-mv="marca">
-        ${field({ label: 'Marca *', name: 'marca', value: v.marca, ph: 'ex.: Elgin', hint: 'Obrigatória. Se o descritivo tiver “MARCA:”, ela vem de lá' })}
+        ${field({ label: 'Marca *', name: 'marca', value: v.marca, ph: 'ex.: Elgin' })}
         </div>
         <span hidden data-mv-home="modelo"></span><div data-mv="modelo">
-        ${field({ label: 'Modelo *', name: 'modelo', value: v.modelo, ph: 'ex.: AA-100', hint: 'Obrigatório. Se o descritivo tiver “MODELO:”, ele vem de lá' })}
+        ${field({ label: 'Modelo *', name: 'modelo', value: v.modelo, ph: 'ex.: AA-100' })}
         </div>
         <div class="full desc-pair">
           <div class="desc-left">
-          ${field({ label: 'Exigido no edital (sai no PDF como “Exigido no edital”)', name: 'descEdital', type: 'textarea', rows: 8, value: v.descEdital, ph: 'Cole aqui a descrição do item como está no edital', hint: 'Se ficar vazia, o PDF usa o nome do item.' })}
+          ${field({ label: 'Exigido no edital (sai no PDF como “Exigido no edital”)', name: 'descEdital', type: 'textarea', rows: 8, value: v.descEdital, ph: 'Cole aqui a descrição do item como está no edital' })}
           <div id="uqSlot"></div></div>
         <div class="cat-form">
           <label class="lbl">Descritivo do item ofertado * <span class="tiny muted" style="font-weight:600">· é o mesmo do catálogo (também dá para editar lá)</span></label>
           <textarea class="input" name="catalogoDesc" rows="5" spellcheck="true" lang="pt-BR" autocorrect="on" placeholder="Descrição pormenorizada do produto (características técnicas, medidas, material, composição, normas, garantia…)">${esc(v.catalogoDesc)}</textarea>
-          <div class="cat-tits"><div class="cat-tit-add"><input class="input" data-ftit-in placeholder="Título (ex.: Marca, Modelo, Voltagem)" autocapitalize="characters" enterkeyhint="done"><button type="button" class="btn sm primary" data-ftit-add title="Incluir título na descrição" aria-label="Incluir título">${icon('plus', 'sm')}</button><div id="tetoSlot" class="teto-slot"></div></div>
+          <div class="cat-tits"><div class="cat-tit-add"><input class="input" data-ftit-in placeholder="Título" autocapitalize="characters" enterkeyhint="done"><button type="button" class="btn sm primary" data-ftit-add title="Incluir título na descrição" aria-label="Incluir título">${icon('plus', 'sm')}</button><div id="tetoSlot" class="teto-slot"></div></div>
             <div class="cat-tit-sug" data-ftit-sug></div></div>
           <div class="cat-img-row"><span class="opc-home" hidden></span>${id ? `<label class="btn sm" style="cursor:pointer" title="Incluir imagem" aria-label="Incluir imagem">${icon('image', 'sm')}<span class="img-t"> Imagem</span><input type="file" accept="image/png,image/jpeg,image/webp" multiple data-foto-form="${esc(id)}" class="sr-only" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label>` : '<span class="tiny muted">Salve o item uma vez para poder incluir imagens.</span>'}<div id="opcSlot" class="opc-slot"></div>${id ? `<div class="cat-thumbs" data-cat-thumbs="${esc(id)}"></div>` : ''}</div>
                   </div>
@@ -5240,27 +5213,27 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         ${field({ label: 'Teto', name: 'teto', value: v.teto, inputmode: 'decimal' })}
         </div>
         <span hidden data-mv-home="lance"></span><div class="full" data-mv="lance">
-        ${field({ label: 'Lance final (R$ unit., opcional)', labelHtml: 'Lance final<span class="lf-x"> (R$ unit., opcional)</span>', name: 'lanceFinal', value: v.lanceFinal, inputmode: 'decimal', full: true, cls: 'destaque', hint: 'Vem sozinho com o teto menos R$ 0,02 e acompanha o teto; se digitar outro, vale o seu. É este o valor que sai na proposta.' })}
+        ${field({ label: 'Lance final (R$ unit., opcional)', labelHtml: 'Lance final<span class="lf-x"> (R$ unit., opcional)</span>', name: 'lanceFinal', value: v.lanceFinal, inputmode: 'decimal', full: true, cls: 'destaque' })}
         </div>
         <div class="field full" id="linkBox"><label>Opções de compra</label>
           <div class="linkrow">
           ${ALTS.map((n) => `<span class="altpar" data-altpar="${n}" hidden><input type="checkbox" name="alt${n}Usar" hidden><button type="button" class="btn ghost ibtn altcp" data-alt-copy="${n}" aria-label="Copiar o link da opção ${n + 1}" title="Copiar o link da opção ${n + 1}" hidden>${icon('copy', 'sm')}</button><a class="btn ibtn altc" data-alt-go="${n}" href="#" target="_blank" rel="noopener noreferrer" aria-label="Abrir a loja da opção ${n + 1}" title="Abrir a loja da opção ${n + 1}">${icon('cart')}<span class="altc-t"></span></a><button type="button" class="btn ghost ibtn altc" data-alt="abrir" data-alt-n="${n}" aria-label="Editar opção ${n + 1}" title="Editar opção ${n + 1}">${icon('edit', 'sm')}</button></span>`).join('')}
           <button type="button" class="btn ibtn altplus" data-alt="abrir" aria-label="Incluir opção de compra" title="Incluir opção de compra">${icon('plus')}<span class="altplus-n"${altQtd ? '' : ' hidden'}>${altQtd}</span></button>
           </div>
-          <div class="hint">Toque no + para incluir uma opção (link, loja, preço do anúncio e frete). As opções são links para conferir: o custo e o frete do item são os que você digita.</div>
+          
           </div>
         <div class="altpop" id="altPop" hidden role="dialog" aria-modal="true" aria-label="Opção de compra"><div class="altpop-box">
           <div class="altpop-hd"><b>Opção de compra</b><button type="button" class="btn ghost sm" data-alt="fechar" aria-label="Fechar">✕</button></div>
           <div class="formgrid">${ALTS.map(altFields).join('')}</div>
-          <div class="hint" style="margin-bottom:12px">Compare quantos fornecedores quiser. Marque ✓ as opções que vai usar para comprar.<br>Se marcar mais de uma, preencha “Comprar aqui” em cada uma (a que ficar em branco leva o resto): o app calcula o custo médio e soma o frete de cada fornecedor.</div>
+          
           <button type="button" class="btn primary block" data-alt="fechar">OK</button></div></div>
         <details class="full obs-pen${String(v.obs || '').trim() ? ' tem' : ''}${/^\s*\W*\s*RISCO DE VOLATILIDADE/i.test(String(v.obs || '')) ? ' volat' : ''}"${/^\s*\W*\s*RISCO DE VOLATILIDADE/i.test(String(v.obs || '')) ? ' open' : ''}><summary title="Anotações do item" aria-label="Anotações do item">${icon('edit', 'sm')}</summary>
           ${field({ label: 'Anotações (só para mim)', name: 'obs', type: 'textarea', rows: 3, value: v.obs, full: true, ph: 'O que conferir neste item…' })}</details>
-        <div class="full"><label class="switch"><span>Posso ganhar<small class="hint" style="display:block;font-weight:500">Marque se ficou perto do 1º colocado neste item e ainda é possível ganhar. Dá para filtrar no Dashboard.</small></span><input type="checkbox" name="possivelGanhar"${v.possivelGanhar ? ' checked' : ''}></label></div>
+        <div class="full"><label class="switch"><span>Posso ganhar</span><input type="checkbox" name="possivelGanhar"${v.possivelGanhar ? ' checked' : ''}></label></div>
         <input type="hidden" name="margem" value="${esc(v.margem)}">
-        ${field({ label: 'Minha colocação na disputa', name: 'colocacao', value: v.colocacao, inputmode: 'numeric', ph: 'ex.: 3', hint: 'Em que lugar você ficou neste item (1 = primeiro).' })}
+        ${field({ label: 'Minha colocação na disputa', name: 'colocacao', value: v.colocacao, inputmode: 'numeric', ph: 'ex.: 3' })}
         <span hidden data-mv-home="venc"></span><div data-mv="venc">
-        ${field({ label: 'Valor do vencedor (R$ unit., se perdi)', labelHtml: 'Lance vencedor<span class="lf-x"> (R$ unit., se perdi)</span>', name: 'vencedor', value: v.vencedor, inputmode: 'decimal', hint: 'Quanto quem ganhou ofertou. Alimenta a análise “Preço de quem ganhou” no Painel.' })}
+        ${field({ label: 'Valor do vencedor (R$ unit., se perdi)', labelHtml: 'Lance vencedor<span class="lf-x"> (R$ unit., se perdi)</span>', name: 'vencedor', value: v.vencedor, inputmode: 'decimal' })}
         </div>
       </div>`;
         openForm({ wide: true,
@@ -5528,7 +5501,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   const ORDEM_STATUS = ['Julgamento', 'Aguardando empenho', 'Falta dados', 'Analisando', 'Proposta enviada', 'Ganhou', 'Faturado', 'Concluído', 'Perdeu', 'Desclassificado', 'Desisti'];
   const rankStatus = (s) => { const i = ORDEM_STATUS.indexOf(LEG(s)); return (i < 0 ? ORDEM_STATUS.length : i) + Math.max(0, C.STATUS.indexOf(s)) / 100; };
   // cores dos status (pedido do João, 05/11/2026): enviada = azul, falta dados = vermelho, analisando = roxo; julgamento e venci como estavam
-  const COR_STATUS = { 'Pronto': '#e8590c', 'Concluído': '#607d8b', 'Falta dados': '#c0392b', 'Analisando': '#7b3fbf', 'Proposta enviada': '#2e75b6', 'Julgamento': '#d99a1c', 'Aguardando empenho': '#0e8a8a', 'Ganhou': '#2f8f3a', 'Faturado': '#3f51b5', 'Perdeu': '#8d6e63', 'Desclassificado': '#ad1457', 'Desisti': '#7b8798' };
+  const COR_STATUS = { 'Pronto': '#6b7a90', 'Concluído': '#a3acb8', 'Falta dados': '#c0392b', 'Analisando': '#6b7a90', 'Proposta enviada': '#2e75b6', 'Julgamento': '#2e75b6', 'Aguardando empenho': '#2f8f3a', 'Ganhou': '#2f8f3a', 'Faturado': '#2f8f3a', 'Perdeu': '#a3acb8', 'Desclassificado': '#a3acb8', 'Desisti': '#a3acb8' };   /* fases: Preparando · Aguardando · Ganho · Encerrado */
   /* ---------- datas "AAAA-MM-DD" (entrega, pagamento e validade das certidões) ---------- */
   const isoParts = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
   const isoDe = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -5700,7 +5673,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     return `<div class="card m-hide"><h3>${icon('certidoes', 'sm')}<span class="grow">Certidões</span>${atencao ? `<span class="prazo ${infos.some((o) => o.ci.nivel === 'bad') ? 'bad' : 'warn'}">${atencao} pedindo atenção</span>` : ''}<button class="btn sm" data-act="tab" data-v="certidoes">Abrir</button></h3>
       <div class="cchips">${chips}</div>
       ${antes.length ? `<div class="alert warn" style="margin-top:12px">${icon('alert', 'sm')}<span>Vence antes da próxima sessão (Nº ${esc(prox.p.numero)}, ${esc(fmtDM(sess))}): ${esc(antes.map(curto).join(', '))}.</span></div>` : ''}
-      ${infos.every((o) => !o.ci.venc) ? `<p class="tiny muted" style="margin-top:10px">Na guia Certidões, toque em ✓ ao baixar uma certidão para o app calcular o vencimento.</p>` : ''}</div>`;
+      ${infos.every((o) => !o.ci.venc) ? `` : ''}</div>`;
   }
 
   // linha do topo do Painel (v1.122.0, Rodada 2 do Depurador: F16, F44, F58, F87 e F88 fundidos)
@@ -5807,7 +5780,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     return `<div class="card m-hide"><h3>${icon('itens', 'sm')}<span class="grow">Preço de quem ganhou</span><span class="tiny muted" style="text-transform:none;letter-spacing:0">${rows.length} ${rows.length === 1 ? 'item' : 'itens'}</span></h3>
       <p class="small" style="margin-bottom:12px">Igualando o preço do vencedor, sua margem média seria <b>${C.pct(mvMed, 1)}</b> (você pratica ${C.pct(minhaMed, 1)}).</p>
       <div class="vstats"><div class="bad"><b>${inv}</b><span>abaixo do meu custo</span></div><div class="warn"><b>${aperto}</b><span>igualaria com margem menor</span></div><div class="ok"><b>${folga}</b><span>igualaria com minha margem</span></div></div>
-      ${lista}${rows.length < 10 ? `<p class="tiny muted" style="margin-top:10px">Com 10 ou mais itens registrados a leitura fica mais confiável.</p>` : ''}</div>`;
+      ${lista}${rows.length < 10 ? `` : ''}</div>`;
   }
 
   /* ---------- dashboard interativo do Painel (só no PC) ---------- */
@@ -5869,7 +5842,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       <button type="button" class="dpill${D.coloc ? ' on' : ''}" data-act="dash-filtro" data-k="coloc" data-v="1" data-tip="Itens em que fiquei com colocação (1º, 2º, 3º…) e não ganhei. Clique para listar, do mais perto de ganhar para o mais longe.">${icon('acomp', 'sm')}Colocações <b>${itensColoc.length}</b></button>
       <button type="button" class="btn sm ghost" data-act="tab" data-v="acomp" title="Abrir a guia Acompanhar (posso ganhar e vencidos, por pregão)">${icon('acomp', 'sm')} Acompanhar</button>
       <div class="dseg" role="group" aria-label="Período">${periodos.map(([k, n]) => `<button type="button" class="${D.periodo === k ? 'on' : ''}" data-act="dash-periodo" data-v="${k}">${n}</button>`).join('')}</div></div>
-      ${chips.length ? `<div class="dash-chips">${chips.map(([k, v, n]) => `<button type="button" class="dchip" data-act="dash-filtro" data-k="${k}" data-v="${esc(v)}">${esc(n)} ✕</button>`).join('')}<button type="button" class="btn sm ghost" data-act="dash-limpar">Limpar filtros</button></div>` : `<p class="tiny muted" style="margin-top:8px">Clique em "Posso ganhar", numa etapa do funil, num mês ou num órgão para filtrar.</p>`}</div>`;
+      ${chips.length ? `<div class="dash-chips">${chips.map(([k, v, n]) => `<button type="button" class="dchip" data-act="dash-filtro" data-k="${k}" data-v="${esc(v)}">${esc(n)} ✕</button>`).join('')}<button type="button" class="btn sm ghost" data-act="dash-limpar">Limpar filtros</button></div>` : ``}</div>`;
 
     // rosca: de onde vem o preço de venda (responde ao período, funil, mês e órgão; clicar numa fatia destaca)
     const compD = { produtos: 0, frete: 0, entrega: 0, impostos: 0, lucro: 0 };
@@ -5896,7 +5869,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const donutCard = `<div class="card dn-card"><h3>${icon('painel', 'sm')}<span class="grow">De onde vem o preço de venda</span></h3><div class="donut-wrap">
       <svg viewBox="0 0 160 160" role="img" aria-label="Composição do preço"><circle cx="80" cy="80" r="54" fill="none" stroke="var(--line)" stroke-width="22"/>${arcsD}${centro}</svg>
       <div class="donut-leg">${segsD.map(([k, l, v, col]) => `<button type="button" class="dn-row${D.fatia === k ? ' sel' : ''}" data-act="dash-filtro" data-k="fatia" data-v="${k}" data-tip="${esc(l + ': ' + C.brl0(v) + (totD > 0 ? ' · ' + C.pct(Math.max(0, v) / totD, 1) : ''))}"><i style="background:${col}"></i><span class="grow">${l}</span><b>${C.brl0(v)}</b></button>`).join('')}</div></div>
-      <p class="tiny muted" style="margin-top:10px">Pregões ativos do filtro abaixo (exclui Perdeu, Desclassificado e Desisti). Passe o mouse ou clique numa fatia para destacar.</p></div>
+      </div>
     `;
     // funil
     const etapas = [['enviadas', part, soma(part, 'proposta'), '#2e75b6'], ['ganhas', gan, soma(gan, 'venda'), '#4caf66'], ['entregues', ent, soma(ent, 'venda'), '#e0a800'], ['pagas', pag, soma(pag, 'venda'), '#2f7d3a']];
@@ -5989,7 +5962,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       }).join('');
       tabela = `<div class="card"><h3>${icon('acomp', 'sm')}<span class="grow">Itens com colocação (${ic.length})</span><button type="button" class="dpill${D.colocTop ? ' on' : ''}" data-act="dash-filtro" data-k="colocTop" data-v="3" data-tip="Só quem ficou até o 3º lugar">Até o 3º</button></h3>
         ${ic.length ? `<div class="tbl-scroll"><table class="tbl dtbl"><thead><tr><th>Lugar</th><th>Item</th><th>Pregão</th><th>Status</th><th class="num">Meu valor</th><th class="num">Vencedor</th><th class="num">Diferença</th></tr></thead><tbody>${linhasC}</tbody></table></div>${!D.todos && ic.length > 15 ? `<button type="button" class="btn sm ghost" data-act="dash-mais">Ver todos (${ic.length})</button>` : ''}` : '<p class="muted small">Nenhum item com colocação neste filtro. Digite a colocação no item (em Pregões ou na janela de edição).</p>'}
-        <p class="tiny muted" style="margin-top:8px">A diferença usa o valor do vencedor que você anotou no item (se anotou). Clique na linha para abrir o pregão.</p></div>`;
+        </div>`;
     }
     return `<section class="dash m-hide">${barra}<div class="dash-top">${donutCard}${funilCard}${evoCard}</div><div class="two-col">${mgCard}${orgCard}</div>${tabela}</section>`;
   }
@@ -6033,7 +6006,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         <div style="margin-top:10px" class="row between small"><b>Se pedirem tudo</b><span>${C.pct(pt, 0)}</span></div>${meter(pt)}` : ''}
         <div class="alert ${nivel}" style="margin-top:14px">${icon(nivel === 'ok' ? 'check' : nivel === 'info' ? 'info' : 'alert', 'sm')}<span>${msg}</span></div>
         <div class="kv-list trib" style="margin-top:14px">${rows.map((r) => `<div data-act="abrir-pregao" data-id="${r.p.id}" style="cursor:pointer"><span>${nome(r.p)}<span class="tiny muted" style="display:block;margin-top:2px">${r.tipo === 'comp' ? 'ganho' : 'em análise'}${r.p.entregaParcelada ? ' · parcelada' : ''}${r.dias ? ' · volta em ~' + r.dias + ' dias' : ''}</span></span><b>${C.brl0(r.custo)}</b></div>`).join('')}</div>
-        <p class="tiny muted" style="margin-top:10px">Custo de compra dos itens (com frete e viagem) se pedirem tudo de uma vez. Pregão ganho conta até você marcar o pagamento recebido.</p>
+        
       </div>`;
   }
 
@@ -6109,27 +6082,38 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 
   // bloco do topo (v1.161.0): CAIXA. Quanto pode sair do caixa para comprar o que ganhei (custo, não nota/faturamento) se todos os órgãos pedirem ao mesmo tempo,
   // comparado ao capital de giro da Config. Serve para avaliar as próximas propostas; o cartão "Limite do MEI" continua igual.
+  function resumoVendasHtml(R) {
+    const FORA = ['Desisti', 'Inabilitado', 'Anulado', 'Cancelado', 'Revogado', 'Deserto', 'Fracassado'];
+    const per = UI.dash.periodo;
+    const vs = [...R.pMap.values()].filter((x) => x.ganho && !FORA.includes(x.p.status) && noPeriodo(ymDe(x.p), per));
+    const venda = vs.reduce((a, x) => a + (x.venda || 0), 0), lucro = vs.reduce((a, x) => a + (x.lucro || 0), 0), custo = venda - lucro;
+    const pc = venda > 0 ? Math.max(0, Math.min(1, custo / venda)) : 0;
+    const periodos = [['mes', 'Este mês'], ['tri', '3 meses'], ['ano', 'Este ano'], ['tudo', 'Tudo']];
+    return `<section class="resumo" aria-label="Resultado dos ganhos">
+      <div class="rs-top"><span class="rs-ttl">Resultado dos ganhos</span><div class="dseg" role="group" aria-label="Período">${periodos.map(([k, n]) => `<button type="button" class="${per === k ? 'on' : ''}" data-act="dash-periodo" data-v="${k}">${n}</button>`).join('')}</div></div>
+      <div class="rs-nums">
+        <div><span>Vendido (bruto)</span><b>${C.brl0(venda)}</b><i>${vs.length} ${vs.length === 1 ? 'pregão' : 'pregões'}</i></div>
+        <div><span>Custo</span><b>${C.brl0(custo)}</b><i>compra, frete, viagem e impostos</i></div>
+        <div class="rs-lucro"><span>Lucro</span><b>${C.brl0(lucro)}</b><i>${venda > 0 ? C.pct(lucro / venda, 0) + ' de margem' : '—'}</i></div>
+      </div>
+      <div class="rs-bar" role="img" aria-label="Custo e lucro sobre o vendido"><i style="width:${(pc * 100).toFixed(1)}%"></i><i class="l" style="width:${((venda > 0 ? 1 - pc : 0) * 100).toFixed(1)}%"></i></div>
+    </section>`;
+  }
+
   function ganhoProvavelHtml(R, st) {
     const k = R.mei.caixa, cap = k.cap, tot = k.total;
     const scale = Math.max(cap, tot) || 1, w = (x) => (Math.max(0, x) / scale * 100).toFixed(2) + '%';
     const cls = !(cap > 0) ? 'info' : k.sobra < 0 ? 'bad' : k.sobraFirme < 0 ? 'bad' : tot / cap >= 0.85 ? 'warn' : 'ok';
-    const nota = 'Caixa = custo de compra (com frete e viagem) dos pregões em que você marcou item como Venci, mesmo com o pregão ainda em Julgamento, até marcar o pagamento recebido. Já comprometido = compra direta ou ata com empenho. Ata a empenhar só sai se o órgão pedir, mas entra na conta do pior caso (todos pedindo ao mesmo tempo). NÃO é o valor de venda. Não entram propostas ainda em disputa. Capital de giro: Config.';
-    const foot = !(cap > 0) ? 'Informe o capital de giro em Config para ver quanto sobra'
-      : k.sobra < 0 ? 'Faltam ' + C.brl0(-k.sobra) + ' no caixa se todos pedirem juntos' : 'Sobram ' + C.brl0(k.sobra) + ' no caixa para novas propostas';
-    return `<div class="card gp-card gp-${cls}" title="${esc(nota)}">
-      <h3>${icon('cart', 'sm')}<span class="grow">Caixa · se todos pedirem juntos</span><span class="gp-lim m-hide">capital de giro: ${cap > 0 ? C.brl0(cap) : 'não informado'}</span></h3>
-      <div class="gp-grid">
-        <div class="gp-t gp-a"><span>Já comprometido</span><b>${C.brl0(k.firme)}</b><i>compra direta ou ata empenhada</i></div>
-        <div class="gp-op">+</div>
-        <div class="gp-t gp-b"><span>Ata a empenhar</span><b>${C.brl0(k.ata)}</b><i>${k.nAta ? k.nAta + (k.nAta === 1 ? ' ata' : ' atas') + ' sem empenho' : 'nada a confirmar'}</i></div>
-        <div class="gp-op">=</div>
-        <div class="gp-t gp-c"><span>Pode sair do caixa</span><b>${C.brl0(tot)}</b><i>${cap > 0 ? C.pct(tot / cap, 0) + ' do capital de giro' : 'custo de compra'}</i></div>
+    const sobra = !(cap > 0) ? 'Informe o capital de giro em Config' : k.sobra < 0 ? 'Faltam ' + C.brl0(-k.sobra) : 'Sobram ' + C.brl0(k.sobra);
+    return `<div class="card gp-card gp-${cls}">
+      <div class="gp-head"><span class="gp-ttl">Caixa</span><span class="gp-sub">se todos pedirem juntos${cap > 0 ? ' · capital de giro ' + C.brl0(cap) : ''}</span></div>
+      <div class="gp-row">
+        <div><span>Comprometido</span><b>${C.brl0(k.firme)}</b></div>
+        <div><span>Ata a empenhar</span><b>${C.brl0(k.ata)}</b></div>
+        <div class="gp-sai"><span>Pode sair</span><b>${C.brl0(tot)}</b>${cap > 0 ? `<i>${C.pct(tot / cap, 0)} do capital</i>` : ''}</div>
+        <div class="gp-livre"><span>${k.sobra < 0 || !(cap > 0) ? 'Atenção' : 'Sobra'}</span><b>${sobra.replace(/^(Sobram|Faltam) /, '')}</b></div>
       </div>
-      ${cap > 0 ? `<div class="stack gp-bar m-hide" role="img" aria-label="Uso do capital de giro">
-        <div class="seg" style="width:${w(k.firme)};background:#2e75b6"></div><div class="seg ata" style="width:${w(k.ata)}"></div><div class="seg" style="width:${w(cap - tot)};background:#a9d18e"></div>
-        ${scale > cap ? `<div class="mark" style="left:${(cap / scale * 100).toFixed(2)}%"></div>` : ''}
-      </div>` : ''}
-      <div class="gp-foot"><span class="m-hide gp-leg"><i style="background:#2e75b6"></i>Comprometido <i class="ata-i" style="background:repeating-linear-gradient(135deg,#9ec5e8 0 3px,#dcecf9 3px 6px)"></i>Ata a empenhar <i style="background:#a9d18e"></i>Sobra</span><b class="gp-livre">${foot}</b></div>
+      ${cap > 0 ? `<div class="stack gp-bar m-hide" role="img" aria-label="Uso do capital de giro"><div class="seg" style="width:${w(k.firme)};background:#2e75b6"></div><div class="seg ata" style="width:${w(k.ata)}"></div><div class="seg" style="width:${w(cap - tot)};background:#a9d18e"></div>${scale > cap ? `<div class="mark" style="left:${(cap / scale * 100).toFixed(2)}%"></div>` : ''}</div>` : ''}
     </div>`;
   }
 
@@ -6144,7 +6128,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const linhas = A.rows.slice().sort((a, b) => (['acertar', 'previsto', 'acertado'].indexOf(a.sit) - ['acertar', 'previsto', 'acertado'].indexOf(b.sit)) || (b.p.createdAt || 0) - (a.p.createdAt || 0));
     return `<div class="card ac-card"><h3><span class="grow">Acerto com Curitiba</span><span class="muted small">${pctTxt}% do lucro líquido e do prejuízo</span></h3>
       <div class="ac-ks">${kp('Acertar agora', A.acertar, 'o órgão já pagou', 'now')}${kp('Previsto', A.previsto, 'o órgão ainda não pagou', 'prev')}${kp('Já acertado', A.acertado, 'pago a Curitiba', 'ok')}</div>
-      <p class="tiny muted">Valor positivo: Curitiba recebe. Negativo: Curitiba devolve a parte do prejuízo. Despesas lançadas nos pregões: ${C.brl(A.desp)}.</p>
+      
       ${linhas.length ? `<div class="ac-tb"><div class="ac-row ac-hd"><span>Pregão</span><span>Venda</span><span>Custo</span><span>Imposto</span><span>Despesas</span><span>Líquido</span><span>Parte ${pctTxt}%</span><span>Situação</span></div>
       ${linhas.map((r) => `<div class="ac-row" data-act="abrir-pregao" data-id="${r.p.id}" tabindex="0" role="button">
         <span class="ac-n"><b>${esc(numPz(r.p))}</b><small>${esc(orgCurto(r.p.orgao))}</small></span>
@@ -6178,14 +6162,14 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const R = C.computeAll(st);
     const drafts = Draft.all();
     if (painelCelular()) return renderPainelM(R, st, drafts);
-    return `<div class="page">
-      ${CWB.modo ? acertoPainelHtml() : ganhoProvavelHtml(R, st) + cwbPainelHtml(st)}
+    return `<div class="page pn-page">
+      ${CWB.modo ? acertoPainelHtml() : resumoVendasHtml(R) + ganhoProvavelHtml(R, st)}
       ${agendaMobileHtml(R)}
       ${drafts.length ? `<div class="alert warn">${icon('alert', 'sm')}<div class="grow">Você tem preenchimento não salvo: ${esc(drafts.slice(0, 2).map((x) => draftDesc(x.key)).join(', '))}.</div><button class="btn sm" data-act="rascunho" data-key="${esc(drafts[0].key)}">Continuar</button></div>` : ''}
-      ${painelTopoHtml(R, st)}
       ${painelStatusStrip(R)}
-      ${painelDashboardHtml(R)}
-      <div class="pn-main">${painelPendenciasHtml(R)}${painelEntregasHtml(R) || `<div class="card m-hide"><h3>${icon('calendar', 'sm')}<span class="grow">Entregas e recebimentos</span></h3><p class="muted small">Nenhuma entrega ou recebimento pendente.</p></div>`}${painelCertidoesHtml(R)}${painelVencedorHtml(R, st)}${painelCapitalHtml(R, st)}</div>`;
+      <div class="pn-main pn-hoje">${painelPendenciasHtml(R)}${painelEntregasHtml(R) || `<div class="card m-hide"><h3>${icon('calendar', 'sm')}<span class="grow">Entregas e recebimentos</span></h3><p class="muted small">Nenhuma entrega ou recebimento pendente.</p></div>`}</div>
+      ${painelTopoHtml(R, st)}
+      <details class="pn-analises" data-acc="pn-analises"${UI.acc.has('pn-analises') ? ' open' : ''}><summary><span>Análises e detalhes</span><small>dashboard, certidões, capital de giro</small></summary>${painelDashboardHtml(R)}<div class="pn-main">${painelCertidoesHtml(R)}${painelVencedorHtml(R, st)}${painelCapitalHtml(R, st)}</div></details></div>`;
   }
 
   // alerta do cartão (guia Pregões): o que está mais urgente neste pregão. lane = vai para a raia "Atenção agora"
@@ -6202,7 +6186,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const pre = ['Falta dados', 'Analisando', 'Proposta enviada'].includes(LEG(p.status));
     const hora = (/T(\d{2}:\d{2})/.exec(p.sessao || '') || [])[1];
     const ds = diasDesde(p.sessao), t = new Date(p.sessao || p.prazoPropostas || '').getTime() || 0;
-    if (pre && ds === 0) return { nivel: 'bad', lane: true, rank: 0, t, texto: 'Pregão hoje' + (hora ? ' · ' + hora : '') };
+    if (pre && ds === 0) return { nivel: 'bad', lane: true, rank: 0, t, texto: 'Pregão hoje' + (hora ? ' · ' + hora : '') + (() => { const i = platInfo(p); if (!i) return ''; const u = i.k === 'cg' ? uasgDe(p) : ''; return ' · ' + i.t + (u ? ' · UASG ' + u : ''); })() };
     // a sessão passou de um dia para o outro e o pregão ainda está como Proposta enviada: pergunta se continua ou se precisa de mais dias
     if (LEG(p.status) === 'Proposta enviada' && ds !== null && ds > 0) return { nivel: 'warn', lane: true, rank: 1, t, pergunta: true, texto: 'Sessão passou · continua?' };
     const pz = prazoInfo(p), po = posInfo(p);
@@ -6262,7 +6246,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const diasS = p.sessao ? -diasDesde(p.sessao) : null;
     const mCount = (!emSelo && diasS !== null) ? `<div class="m-count ${diasS < 0 ? 'passou' : diasS <= 1 ? 'urg' : diasS <= 3 ? 'perto' : ''}" title="Sessão: ${esc(C.fmtSessao(p.sessao))}">${diasS < 0 ? '<span>passou</span>' : diasS === 0 ? '<b class="w">HOJE</b>' : diasS === 1 ? '<b class="w">AMANHÃ</b>' : `<b>${diasS}</b><span>dias</span>`}</div>` : '';
     return `<article class="pcard${pzCls}${emSelo ? ' tem-selo' : ''}${!CWB.modo && C.pracaDe(p, store.get().config) === 'CWB' ? ' pz-cwb' : ''}" style="--gc:${corDe(p.id)};--sc:${corSt(p.status) || '#2e75b6'}" data-act="abrir-pregao" data-id="${p.id}" tabindex="0" role="button">
-      ${platTab(p)}${selo}${mCount}
+      ${selo}${mCount}
       ${alr ? `<div class="p-alert ${alr.nivel}">${icon(alr.nivel === 'gold' ? 'check' : 'alert', 'sm')}<span>${esc(alr.texto)}</span></div>` : ''}
       ${alr && alr.pergunta ? `<div class="p-ask"><button type="button" class="btn sm" data-act="sessao-continua" data-id="${p.id}">Continua amanhã</button><button type="button" class="btn sm" data-act="sessao-mais" data-id="${p.id}">Mais dias</button><button type="button" class="btn sm ghost" data-act="sessao-fim" data-id="${p.id}">Encerrou</button></div>` : ''}
       <div class="row between p-hd"><span class="num" style="color:var(--gc)" title="Pregão nº ${esc(p.numero)}">${/^(preg|disp)/i.test(String(p.numero).trim()) ? esc(p.numero) : 'Nº ' + esc(p.numero)}</span><span class="mod-pc">${tipoChip(p, 'curto')}</span><span class="m-acts">${url(p.link) ? `<a class="ic-btn" href="${esc(url(p.link))}" target="_blank" rel="noopener noreferrer" data-act="link-externo" title="Abrir edital" aria-label="Abrir edital">${icon('pdf', 'sm')}</a>` : '<span class="ic-btn ic-vazio" aria-hidden="true"></span>'}${url(p.linkProposta) ? `<a class="ic-btn" href="${esc(url(p.linkProposta))}" target="_blank" rel="noopener noreferrer" data-act="link-externo" title="Enviar proposta" aria-label="Enviar proposta">${icon('link', 'sm')}</a>` : '<span class="ic-btn ic-vazio" aria-hidden="true"></span>'}</span><span class="p-hd-r"><span class="tipo-mob">${tipoChip(p, 'curto')}</span>${badgeStatus(p.status)}</span></div>
@@ -6285,8 +6269,9 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
           pst.nSoloPreju ? `<span class="prazo bad" title="Se você ganhar só ${pst.nSoloPreju === 1 ? 'esse item' : 'um desses itens'}, a viagem de entrega fica toda nele e dá prejuízo no ${pst.nSoloPreju === 1 ? 'lance' : 'lance'} atual. Veja o mínimo em cada item.">${icon('truck', 'sm')}${pst.nSoloPreju} ${pst.nSoloPreju === 1 ? 'item dá' : 'itens dão'} prejuízo se ganhar só ${pst.nSoloPreju === 1 ? 'ele' : 'eles'}</span>` : '',
           nSelo ? `<span class="prazo warn p-selo" title="${nSelo === 1 ? 'Um item cita' : nSelo + ' itens citam'} registro/selo (Inmetro, CA, Anatel...) nas anotações: abra o pregão e confira">${icon('alert', 'sm')}${nSelo} ${nSelo === 1 ? 'selo a conferir' : 'selos a conferir'}</span>` : '',
           nObsIt ? `<span class="prazo info p-obsit" title="${nObsIt} ${nObsIt === 1 ? 'item com observação' : 'itens com observação'}: abra o pregão para ler">${icon('info', 'sm')}${nObsIt}</span>` : '',
-        ].filter(Boolean).map((t) => (/ title="/.test(t.slice(0, 80)) ? t : t.replace('<span class="prazo', '<span title="' + esc(t.replace(/<[^>]+>/g, '').trim()) + '" class="prazo'))).join('');
-        return tags ? `<div class="p-tags">${tags}</div>` : '';
+        ].filter(Boolean).map((t) => (/ title="/.test(t.slice(0, 80)) ? t : t.replace('<span class="prazo', '<span title="' + esc(t.replace(/<[^>]+>/g, '').trim()) + '" class="prazo')));
+        const resto = tags.slice(1).map((t) => t.replace(/<[^>]+>/g, '').trim()).join('\n');
+        return tags.length ? `<div class="p-tags">${tags[0]}${tags.length > 1 ? `<span class="prazo info p-mais" title="${esc(resto)}">+${tags.length - 1}</span>` : ''}</div>` : '';
       })()}
       ${p.obs ? `<div class="obsline" title="${esc(p.obs)}"><span class="obs-ic">${icon('alert', 'sm')}</span><span class="obs-tx">${esc(p.obs)}</span></div>` : ''}
       <div class="p-itens">${pst.ganho ? pst.nGanhos + (pst.nGanhos === 1 ? ' item ganho' : ' itens ganhos') : pst.itens.length ? pst.itens.length + (pst.itens.length === 1 ? ' item' : ' itens') : 'Sem itens ainda'}</div>
@@ -6743,7 +6728,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     function foi(it) {
       var old = document.getElementById('cxpos'); if (old) old.remove();
       var o = document.createElement('div'); o.id = 'cxpos'; o.style.cssText = 'position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
-      o.innerHTML = '<div style="box-sizing:border-box;background:#fff;border-radius:14px;padding:16px;width:min(320px,100%);display:grid;grid-template-columns:minmax(0,1fr);gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)"><b style="font-size:17px">' + esc(it.rotN) + ' · não venci</b><label style="font-size:13px;color:#667489">Minha colocação (1 = primeiro)</label><input id="posv" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="ex.: 3" style="box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:28px;font-weight:700;text-align:center;border:2px solid #d9dfe8;border-radius:12px;padding:8px"><label style="font-size:13px;color:#667489">Preço de quem ganhou (R$ unit., para a estatística)</label><input id="posw" inputmode="decimal" autocomplete="off" placeholder="ex.: 12,50" style="box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:24px;font-weight:700;text-align:center;border:2px solid #d9dfe8;border-radius:12px;padding:8px"><div style="display:flex;gap:8px"><button type=button id="posc" style="flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid #d9dfe8;background:#fff;border-radius:12px;padding:11px">Cancelar</button><button type=button id="poso" style="flex:1;min-width:0;font:inherit;font-size:15px;font-weight:700;border:0;background:#1f3a5f;color:#fff;border-radius:12px;padding:11px">Salvar</button></div></div>';
+      o.innerHTML = '<div style="box-sizing:border-box;background:#fff;border-radius:14px;padding:16px;width:min(320px,100%);display:grid;grid-template-columns:minmax(0,1fr);gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)"><b style="font-size:17px">' + esc(it.rotN) + ' · não venci</b><label style="font-size:13px;color:#667489">Minha colocação (1 = primeiro)</label><input id="posv" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="" style="box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:28px;font-weight:700;text-align:center;border:2px solid #d9dfe8;border-radius:12px;padding:8px"><label style="font-size:13px;color:#667489">Preço de quem ganhou (R$ unit., para a estatística)</label><input id="posw" inputmode="decimal" autocomplete="off" placeholder="" style="box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:24px;font-weight:700;text-align:center;border:2px solid #d9dfe8;border-radius:12px;padding:8px"><div style="display:flex;gap:8px"><button type=button id="posc" style="flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid #d9dfe8;background:#fff;border-radius:12px;padding:11px">Cancelar</button><button type=button id="poso" style="flex:1;min-width:0;font:inherit;font-size:15px;font-weight:700;border:0;background:#1f3a5f;color:#fff;border-radius:12px;padding:11px">Salvar</button></div></div>';
       document.body.appendChild(o);
       var inp = o.querySelector('#posv'), inw = o.querySelector('#posw'); inp.focus();
       function ok() {
@@ -6847,7 +6832,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     if (!pst.itens.length || (!pst.ganho && !['Faturado', 'Concluído'].includes(LEG(p.status)))) return '';
     const n = pst.nGanhos, m = pst.itens.length;
     return `<div class="card"><h3>${icon('check', 'sm')}<span class="grow">Itens ganhos</span><span class="prazo ${n === m ? 'good' : 'warn'}">${n} de ${m}</span></h3>
-      <p class="small muted" style="margin-bottom:12px">Só os itens ganhos entram nas contas e nas estatísticas (venda, lucro, limite do MEI e resultado).${n === m ? '' : ' Proposta dos itens ganhos: <b style="color:var(--ink)">' + C.brl(pst.propostaGanha) + '</b>.'}</p>
+      
       <button class="btn block" data-act="itens-ganhos" data-id="${p.id}">${icon('edit', 'sm')} Escolher os itens que ganhei</button></div>`;
   }
 
@@ -6866,7 +6851,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       key: 'maisdias:' + id,
       title: 'Sessão precisa de mais dias',
       values: { sessao: sessaoNova(p, 1) },
-      body: `<p class="small muted" style="margin-bottom:10px">${esc(p.orgao)} · Nº ${esc(p.numero)}. Escolha quando a sessão volta (o pregão continua em Proposta enviada).</p><div class="formgrid">${field({ label: 'Nova data e hora da sessão', name: 'sessao', type: 'datetime-local', value: sessaoNova(p, 1), full: true })}</div>`,
+      body: `<div class="formgrid">${field({ label: 'Nova data e hora da sessão', name: 'sessao', type: 'datetime-local', value: sessaoNova(p, 1), full: true })}</div>`,
       saveLabel: 'Salvar',
       onSave: (x) => {
         if (!x.sessao) return 'Informe a nova data da sessão';
@@ -6886,9 +6871,9 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       key: 'ganhos:' + id,
       title: 'Quais itens você ganhou?',
       values,
-      body: `<p class="small muted" style="margin-bottom:10px">Marque os itens que você ganhou. Os desmarcados ficam fora das contas e das estatísticas.</p>
+      body: `
         <div class="row" style="gap:8px;margin-bottom:12px"><button type="button" class="btn sm ghost" data-g-todos="1">Marcar todos</button><button type="button" class="btn sm ghost" data-g-todos="0">Desmarcar todos</button></div>
-        <div class="formgrid">${itens.map((i) => `<div class="full"><label class="switch"><span>${String(i.itemEdital || '').trim() ? '<b>Item ' + esc(String(i.itemEdital).trim()) + '</b> · ' : ''}${esc(i.descricao)}<small class="hint" style="display:block;font-weight:500">${C.qtdBR(i.qtd)} ${esc(i.unidade || 'Un')}</small></span><input type="checkbox" name="g_${i.id}"${i.naoGanhou ? '' : ' checked'}></label></div>`).join('')}</div>`,
+        <div class="formgrid">${itens.map((i) => `<div class="full"><label class="switch"><span>${String(i.itemEdital || '').trim() ? '<b>Item ' + esc(String(i.itemEdital).trim()) + '</b> · ' : ''}${esc(i.descricao)}</span><input type="checkbox" name="g_${i.id}"${i.naoGanhou ? '' : ' checked'}></label></div>`).join('')}</div>`,
       saveLabel: 'Salvar',
       onMount: (form) => {
         form.addEventListener('click', (e) => {
@@ -6986,17 +6971,17 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const sel = `<div class="field" style="margin:0"><label for="prsel">Praça</label><select class="input" id="prsel" data-praca-pregao="${p.id}">${op.map(([v, l]) => `<option value="${v}"${(manual ? p.praca : '') === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
     if (pr !== 'CWB') return `<div class="card st-tipo pr-sel">${sel}</div>`;
     const desp = Array.isArray(p.despesas) ? p.despesas : [];
-    const linhas = desp.map((d, i) => `<div class="dp-row"><input class="input" data-desp="${p.id}|${i}|desc" value="${esc(d.desc || '')}" placeholder="Ex.: taxa da BLL, combustível, embalagem"><input class="input" inputmode="decimal" data-desp="${p.id}|${i}|valor" value="${d.valor ? C.numBR(d.valor, 2) : ''}" placeholder="R$ 0,00"><button type="button" class="ic-btn" data-act="desp-del" data-id="${p.id}" data-i="${i}" title="Remover despesa" aria-label="Remover despesa">${icon('x', 'sm')}</button></div>`).join('');
+    const linhas = desp.map((d, i) => `<div class="dp-row"><input class="input" data-desp="${p.id}|${i}|desc" value="${esc(d.desc || '')}" placeholder=""><input class="input" inputmode="decimal" data-desp="${p.id}|${i}|valor" value="${d.valor ? C.numBR(d.valor, 2) : ''}" placeholder="R$ 0,00"><button type="button" class="ic-btn" data-act="desp-del" data-id="${p.id}" data-i="${i}" title="Remover despesa" aria-label="Remover despesa">${icon('x', 'sm')}</button></div>`).join('');
     const row = pst.ganho ? C.acertoCwb(Rc(), cfg).rows.find((r) => r.p.id === p.id) : null;
     const pctTxt = String(Math.round(C.acertoCwb({ pMap: new Map() }, cfg).pct * 1000) / 10).replace('.', ',');
     const li = (t, v, cls) => `<div class="ac-li ${cls || ''}"><span>${t}</span><b>${v}</b></div>`;
     const acerto = row ? `<div class="ac-det">${li('Venda dos itens que venci', C.brl(row.venda))}${li('− Compra, frete e viagem', C.brl(row.custo))}${li('− Imposto', C.brl(row.imposto))}${li('− Despesas lançadas', C.brl(row.desp))}${li('= Lucro líquido', C.brl(row.liquido), 'tot' + (row.liquido < 0 ? ' neg' : ''))}${li('Parte de Curitiba (' + pctTxt + '%)', C.brl(row.parte), 'tot' + (row.parte < 0 ? ' neg' : ''))}
         <div class="ac-det-s ${row.sit}">${row.sit === 'acertado' ? 'Acertado em ' + esc(fmtDia(p.acertoEm)) + ' <button type="button" class="btn sm ghost" data-act="acerto-desfaz" data-id="' + p.id + '">Desfazer</button>' : row.sit === 'acertar' ? 'O órgão já pagou: acertar com Curitiba <button type="button" class="btn sm primary" data-act="acerto-marcar" data-id="' + p.id + '">Acertei</button>' : 'Aguardando o órgão pagar para acertar'}</div></div>`
-      : `<p class="tiny muted">O acerto aparece quando algum item for marcado como Venci.</p>`;
+      : ``;
     const hist = historicoPz(p);
     return `<div class="card st-tipo pr-sel">${sel}</div>
       <div class="card cw-pz"><h3><span class="grow">Curitiba · despesas e acerto</span></h3>
-        <div class="dp-list">${linhas || '<p class="tiny muted" style="margin:0 0 8px">Nenhuma despesa lançada. Lance aqui o que o app não calcula (taxa da BLL, combustível extra, embalagem, tarifas…): entra no lucro líquido deste acerto.</p>'}</div>
+        <div class="dp-list">${linhas || '<p class="tiny muted" style="margin:0 0 8px">Nenhuma despesa lançada.</p>'}</div>
         <div class="grid2" style="margin-top:8px"><button type="button" class="btn sm" data-act="desp-add" data-id="${p.id}">${icon('plus', 'sm')} Despesa</button><button type="button" class="btn sm" data-act="desp-add" data-id="${p.id}" data-bll="1">${icon('plus', 'sm')} Taxa BLL</button></div>
         <div style="margin-top:14px">${acerto}</div>
         ${hist.length ? `<div class="hist"><b>Histórico</b><ol>${hist.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></div>` : ''}</div>`;
@@ -7175,7 +7160,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       key: 'desclass:' + itemId,
       title: 'Pedido de desclassificação',
       values: { desclassEm: it.desclassEm || C.hojeISO(), desclassMotivo: it.desclassMotivo || '' },
-      top: `<p class="small muted" style="margin:0 0 10px">${esc((C.padLE(it.itemEdital) ? 'Item ' + C.padLE(it.itemEdital) + ' · ' : '') + it.descricao)}. O item sai das contas, das estatísticas e da proposta final. Guarde o motivo: pela Lei 14.133 (arts. 155 e 156) a desistência após a adjudicação pode gerar sanção.</p>`,
+      top: ``,
       body: `<div class="formgrid">${field({ label: 'Data do pedido', name: 'desclassEm', type: 'date', value: it.desclassEm || C.hojeISO() })}${field({ label: 'Motivo', name: 'desclassMotivo', type: 'textarea', value: it.desclassMotivo || '', full: true, ph: 'Ex.: fornecedor sem estoque; erro na cotação; produto fora de linha' })}</div>`,
       saveLabel: 'Registrar desclassificação',
       onSave: (x) => {
@@ -7244,7 +7229,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         <div class="kpi" style="--c:#2f8f3a"><div class="l">Venci</div><div class="v">${C.brl0(vV)}</div><div class="s">${nV} ${nV === 1 ? 'item' : 'itens'} ganhos</div></div>
       </div>
       <div class="card acp-filtro" style="padding:10px 12px"><div class="seg-ctl">${seg}</div>
-        <p class="tiny muted m-hide" style="margin:8px 0 0">Aparecem aqui os itens marcados “Posso ganhar” e os itens ganhos. Ajuste o valor final (o lance) de cada item e gere a proposta só com os itens que você venceu. O <b>$</b> abre o link de compra, para conferir se o preço ainda vale.</p></div>`;
+        </div>`;
     if (!grupos.length) return `<div class="page">${topo}<div class="card empty"><p class="muted">${todos.length ? 'Nada neste filtro.' : 'Nenhum item marcado ainda. Na guia Itens, toque em “Posso ganhar” no item em que você ficou perto do 1º colocado.'}</p></div></div>`;
     const html = grupos.map((x) => {
       const p = x.p, ls = x.linhas, ganhos = x.linhas.filter((l) => l.venci);
@@ -7312,14 +7297,14 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   const regraIdent = (p) => { const r = p && p.regrasEdital; return r && typeof r.semIdentificacao === 'boolean' ? r : null; };
   const confereIdent = (p, op) => { const r = regraIdent(p); return r ? { r, ok: !!op.anonima === r.semIdentificacao } : null; };
   const regraIdentTxt = (r) => (r.semIdentificacao ? 'proposta inicial <b>SEM identificação</b> da empresa' : 'proposta inicial <b>COM identificação</b> da empresa') + (r.referencia ? ' (' + esc(r.referencia) + ')' : '');
-  const swp = (o, path, label, hint) => `<label class="switch"><span>${label}${hint ? `<small class="hint" style="display:block;font-weight:500">${hint}</small>` : ''}</span><input type="checkbox" data-pdf="${path}" data-type="check" ${optGet(o, path) ? 'checked' : ''}></label>`;
+  const swp = (o, path, label, hint) => `<label class="switch"><span>${label}</span><input type="checkbox" data-pdf="${path}" data-type="check" ${optGet(o, path) ? 'checked' : ''}></label>`;
   const fp = (o, path, label, x) => {
     x = x || {}; const v = optGet(o, path);
     const val = x.type === 'pct' ? (v ? C.numBR(v * 100, 2) : '') : (v === undefined || v === null ? '' : v);
     const ctl = x.area
       ? `<textarea class="input" rows="${x.rows || 3}" data-pdf="${path}" data-type="text"${x.ph ? ` placeholder="${esc(x.ph)}"` : ''}>${esc(val)}</textarea>`
       : `<input class="input" data-pdf="${path}" data-type="${x.type || 'text'}" value="${esc(val)}"${x.im ? ` inputmode="${x.im}"` : ''}${x.ph ? ` placeholder="${esc(x.ph)}"` : ''}>`;
-    return `<div class="field${x.full ? ' full' : ''}"><label>${label}</label>${ctl}${x.hint ? `<div class="hint">${x.hint}</div>` : ''}</div>`;
+    return `<div class="field${x.full ? ' full' : ''}"><label>${label}</label>${ctl}</div>`;
   };
   const acc = (id, titulo, corpo) => `<details class="acc" data-acc="${id}"${UI.acc.has(id) ? ' open' : ''}><summary>${titulo}</summary><div class="acc-body">${corpo}</div></details>`;
 
@@ -7347,7 +7332,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const decl = C.DECL_PROPOSTA.map(([k, t, x]) => swp(o, 'decl.' + k, t, k === 'representante' ? 'Nome, CPF, RG, estado civil, e-mail e telefone do titular (só o que estiver preenchido em Config › Meus dados). Sai fora da proposta sem identificação.' : esc(x.replace('{numero}', pz.numero || '…')))).join('');
     const cab = `
       <details class="card pd-blk pd-b2 pdf-avanc" data-k="pdfB2"${UI.pdfB2 ? ' open' : ''}><summary><h3>2 · Documento da proposta <span class="grow"></span><span class="saved-ind" id="savedInd">Salvo</span></h3></summary>
-        <p class="tiny muted" style="margin:0 0 8px">Todos os pregões saem no seu modelo padrão. Aqui você só ajusta as condições deste edital e, se ele pedir, a versão sem identificação. As declarações do edital são feitas à parte, conforme cada pregão pede.</p>
+        
         ${(() => { if (UI.pdf.tipo === 'final') return ''; const pz = store.get().pregoes.find((x) => x.id === UI.pdf.pregaoId), k = confereIdent(pz, o); if (!k) return '';
           return `<div class="alert ${k.ok ? 'ok' : 'bad'}" style="margin:0 0 10px">${icon(k.ok ? 'check' : 'alert', 'sm')}<div class="grow">Edital: ${regraIdentTxt(k.r)}. ${k.ok ? 'A proposta está configurada assim.' : '<b>A chavinha abaixo está diferente do edital.</b> O app não gera assim sem você confirmar.'}${k.r.observacoes ? '<br><span class="tiny">' + esc(k.r.observacoes) + '</span>' : ''}</div>${k.ok ? '' : '<button type="button" class="btn sm" data-act="pdf-ident-edital">Ajustar</button>'}</div>`; })()}
         ${UI.pdf.tipo === 'final' ? '' : swp(o, 'anonima', 'Proposta inicial sem identificação da empresa', 'Para o edital que proíbe identificar o licitante. Sai sem nome, CNPJ, cabeçalho, dados bancários, local, assinatura, declarações e cláusulas com dados da empresa. Vale só para este pregão; a proposta final sai identificada.')}
@@ -7358,21 +7343,21 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
           ${fp(o, 'validade', 'Validade (dias)', { type: 'int', im: 'numeric' })}
           ${fp(o, 'pagamento', 'Prazo de pagamento', { ph: pz.pagamentoDias ? pz.pagamentoDias + ' dias (do pregão)' : 'ex.: 30 dias' })}
           ${fp(o, 'prazoEntrega', 'Prazo de entrega', { ph: pz.prazoEntregaDias ? pz.prazoEntregaDias + ' dias (do pregão)' : 'ex.: 10 dias' })}
-          ${fp(o, 'garantia', 'Garantia', { ph: 'ex.: 12 meses (conforme o edital)', hint: 'Em branco = frase padrão ("conforme o edital"). Preenchido, a frase da Garantia sai com este prazo.' })}
-          ${fp(o, 'localEntrega', 'Local de entrega', { ph: C.localEntregaPadrao(pz, store.get().itens.filter((i) => i.pregaoId === pz.id && !i.deleted)) || 'local do pregão', hint: 'Em branco = usa o local do pregão. Escreva aqui só para mudar.' })}
+          ${fp(o, 'garantia', 'Garantia', { ph: 'ex.: 12 meses (conforme o edital)' })}
+          ${fp(o, 'localEntrega', 'Local de entrega', { ph: C.localEntregaPadrao(pz, store.get().itens.filter((i) => i.pregaoId === pz.id && !i.deleted)) || 'local do pregão' })}
         </div>
-        <p class="tiny muted" style="margin:6px 0 0">Tudo aqui vale só para este pregão (vem do edital). Em branco: prazo de entrega e pagamento saem do cadastro do pregão; validade, do padrão da Config.</p>
+        
       </details>
       <details class="card pd-blk pd-b4 pdf-avanc" data-k="pdfB4"${UI.pdfB4 ? ' open' : ''}><summary><h3>4 · O que os pregões costumam pedir</h3></summary>
-        <p class="tiny muted" style="margin:0 0 8px">Frases fixas que saem no fim da proposta, antes do local e da assinatura. Desligue a que não quiser; a escolha vira o padrão dos próximos pregões.</p>
+        
         <div class="swgrid sw1">${decl}</div>
       </details>`;
     const corpo = [
       acc('acc-tit', 'Títulos e faixa',
-        `${swp(o, 'desc.titulo', 'Título do documento')}${fp(o, 'desc.tituloTexto', 'Título', { area: true, rows: 2, full: true, hint: 'Sai em caixa alta e negrito, ajustado às margens. Enter = nova linha.' })}
+        `${swp(o, 'desc.titulo', 'Título do documento')}${fp(o, 'desc.tituloTexto', 'Título', { area: true, rows: 2, full: true })}
          ${swp(o, 'desc.faixa', 'Faixa com o número do edital')}${fp(o, 'desc.faixaTexto', 'Texto da faixa', { hint: '{numero} vira o “Nº do pregão”' })}`),
       acc('acc-grade', 'Dados do órgão e do processo', `${swp(o, 'com.grade', 'Mostrar órgão, processo, validade, pagamento e entrega')}${fp(o, 'prorrogacao', 'Prorrogação (dias)', { type: 'int', im: 'numeric' })}`),
-      acc('acc-forn', 'Dados do fornecedor', `${swp(o, 'desc.fornecedor', 'Mostrar o quadro “Dados do fornecedor”')}<div class="swgrid">${campos}</div><p class="tiny muted">Aqui só escolhe o que aparece. Os dados ficam em Config › Meus dados. Campo desligado some do quadro.</p>`),
+      acc('acc-forn', 'Dados do fornecedor', `${swp(o, 'desc.fornecedor', 'Mostrar o quadro “Dados do fornecedor”')}<div class="swgrid">${campos}</div>`),
       acc('acc-banco', 'Dados bancários', `${swp(o, 'com.bancarios', 'Mostrar o quadro “Dados bancários”')}<div class="swgrid">${camposBanco}</div>`),
       acc('acc-itens', 'Itens da proposta (um bloco por item)', `${swp(o, 'com.itens', 'Mostrar os itens em blocos, com descrição e marca')}`),
       acc('acc-resumo', 'Valor total', `${swp(o, 'com.resumo', 'Resumo comercial (valor global)')}${swp(o, 'com.extenso', 'Valor por extenso')}${fp(o, 'observacoes', 'Texto extra da proposta (opcional, sai no PDF)', { area: true, rows: 1, full: true })}`),
@@ -7407,7 +7392,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
 
   function meusDadosHtml(e) {
     const cf = (path, type, val, ph) => `data-cfg="${path}" data-type="${type}" value="${esc(val == null ? '' : val)}"${ph ? ` placeholder="${esc(ph)}"` : ''}`;
-    const fld = (label, path, type, val, o) => `<div class="field${o && o.full ? ' full' : ''}"><label>${label}</label><input class="input" ${o && o.im ? `inputmode="${o.im}"` : ''} ${cf(path, type, val, o && o.ph)}>${o && o.hint ? `<div class="hint">${o.hint}</div>` : ''}</div>`;
+    const fld = (label, path, type, val, o) => `<div class="field${o && o.full ? ' full' : ''}"><label>${label}</label><input class="input" ${o && o.im ? `inputmode="${o.im}"` : ''} ${cf(path, type, val, o && o.ph)}>${o && o.hint ? `` : ''}</div>`;
     return `<details class="card pd-blk pd-b8 pdf-avanc cfg-dados" data-k="meusDados"${UI.meusDados ? ' open' : ''}><summary><h3>Meus dados · empresa, titular e banco</h3></summary>
         <div class="small muted" style="margin-bottom:8px">Empresa, titular (CPF, RG, estado civil) e banco. Vão na proposta e nas declarações. ${dadosResumo(e)}</div>
         <h4 class="cfg-sub">Empresa e titular</h4><div class="formgrid">
@@ -7420,7 +7405,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         ${fld('Órgão emissor do RG', 'empresa.rgOrgao', 'text', e.rgOrgao, { ph: 'SESP/PR' })}
         ${fld('Estado civil', 'empresa.estadoCivil', 'text', e.estadoCivil, { ph: 'solteiro, casado…' })}
         ${fld('Profissão', 'empresa.profissao', 'text', e.profissao, { ph: 'empresário' })}
-        ${fld('Endereço residencial do titular', 'empresa.enderecoResidencial', 'text', e.enderecoResidencial, { full: true, hint: 'Alguns editais pedem nas declarações. Usado só no PDF.' })}
+        ${fld('Endereço residencial do titular', 'empresa.enderecoResidencial', 'text', e.enderecoResidencial, { full: true })}
         ${fld('Endereço', 'empresa.endereco', 'text', e.endereco, { full: true })}
         ${fld('Bairro', 'empresa.bairro', 'text', e.bairro)}
         ${fld('CEP', 'empresa.cep', 'text', e.cep, { im: 'numeric', ph: '00000-000' })}
@@ -7436,7 +7421,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         ${fld('Agência', 'empresa.agencia', 'text', e.agencia, { im: 'numeric' })}
         ${fld('Conta', 'empresa.conta', 'text', e.conta)}
         ${fld('PIX', 'empresa.pix', 'text', e.pix)}
-        ${fld('Favorecido', 'empresa.favorecido', 'text', e.favorecido, { full: true, hint: 'Vazio = usa o nome da empresa.' })}</div></details>`;
+        ${fld('Favorecido', 'empresa.favorecido', 'text', e.favorecido, { full: true })}</div></details>`;
   }
   function renderPDF() {
     const st = store.get(), cfg = st.config, p = cfg.proposta, w = cfg.marcaDagua, e = cfg.empresa;
@@ -7448,9 +7433,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const opts = C.resolverPdfOpts(pz0, cfg, UI.pdf.tipo);
     const L = C.linhasProposta(st, UI.pdf.pregaoId, UI.pdf.fonte, opts.icmsAliq, UI.pdf.tipo);
     const tipoHtml = `<div class="seg-ctl pdf-tipo" style="margin-bottom:10px">${[['inicial', 'Proposta inicial'], ['final', 'Proposta final (readequada)']].map(([v, l]) => `<button type="button" data-act="pdf-tipo" data-v="${v}" class="${UI.pdf.tipo === v ? 'on' : ''}">${l}</button>`).join('')}</div>
-        <p class="tiny muted" style="margin:-2px 0 12px">${FINAL
-          ? 'Só os itens que você marcou como <b>Venci</b>, com o valor ajustado. Antes de gerar, o app pede para confirmar o preço de cada item. Os ajustes de texto feitos aqui valem só para a proposta final deste pregão.'
-          : 'Todos os itens da disputa, com o preço da cotação. Na 1ª vez que você gerar, os preços ficam guardados: depois ela sai sempre igual, mesmo que você mude custos. Com lance final preenchido, sai o lance.'}</p>
+        
         ${!FINAL && L.congelados ? `<div class="alert info" style="margin-bottom:12px">${icon('info', 'sm')}<div class="grow">${L.congelados === L.linhas.length ? 'Preços' : L.congelados + ' preço(s)'} da proposta inicial guardados${pz0.precoInicialEm ? ' em ' + esc(fmtDM(pz0.precoInicialEm)) : ''}. A proposta inicial sai com esses valores.</div><button class="btn sm" data-act="pdf-recalcular" data-id="${pz0.id}">Recalcular</button></div>` : ''}
         ${FINAL && !L.ganho ? `<div class="alert warn" style="margin-bottom:12px">${icon('alert', 'sm')}<span>Nenhum item marcado como <b>Venci</b> neste pregão: a proposta final sairia com todos os itens. Marque os itens vencidos na guia Itens ou Acompanhar.</span></div>` : ''}`;
     const pz = L.pregao || {};
@@ -7489,7 +7472,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         <div class="field"><label>Tamanho (altura): <span id="lbHa">${hd.altura}</span></label><input type="range" min="20" max="120" step="2" data-cfg="cabecalho.altura" data-type="range" data-lb="lbHa" value="${hd.altura}"></div>
         <div class="field"><label>Opacidade: <span id="lbHo">${Math.round(hd.opacidade * 100)}%</span></label><input type="range" min="10" max="100" step="5" data-cfg="cabecalho.opacidade" data-type="pctrange" data-lb="lbHo" value="${Math.round(hd.opacidade * 100)}"></div>
         <div class="field"><label>Ajuste horizontal: <span id="lbHx">${hd.offX}</span></label><input type="range" min="-150" max="150" step="2" data-cfg="cabecalho.offX" data-type="range" data-lb="lbHx" value="${hd.offX}"></div>
-        <div class="field"><label>Ajuste vertical: <span id="lbHy">${hd.offY}</span></label><input type="range" min="-40" max="40" step="1" data-cfg="cabecalho.offY" data-type="range" data-lb="lbHy" value="${hd.offY}"></div>` : `<p class="small muted">Sem imagem, o cabeçalho sai só com o nome e os dados da empresa.</p>`}
+        <div class="field"><label>Ajuste vertical: <span id="lbHy">${hd.offY}</span></label><input type="range" min="-40" max="40" step="1" data-cfg="cabecalho.offY" data-type="range" data-lb="lbHy" value="${hd.offY}"></div>` : ``}
       </div>
       <div class="card"><h3>Marca d’água</h3>
         <div class="seg-ctl" role="tablist">${[['nenhuma', 'Nenhuma'], ['texto', 'Texto'], ['imagem', 'Imagem']].map(([v, l]) => `<button type="button" data-act="wm-tipo" data-v="${v}" class="${w.tipo === v ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -7678,7 +7661,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const off = UI.pdf.busy || falt.length ? 'disabled' : '';
     return `<details class="card pd-blk pd-b7 pdf-avanc" data-k="pdfB7" id="gerarCard" style="scroll-margin-top:80px"${UI.pdfB7 ? ' open' : ''}><summary><h3>${icon('pdf', 'sm')} Gerar</h3></summary>
       ${bloq}${aviso}
-      ${L.linhas.length ? `<label class="switch m-hide" style="margin-bottom:10px"><span>Anexar o catálogo ao final da proposta<small class="hint" style="display:block;font-weight:500">Ligado: o botão “Gerar PDF da proposta” já sai com o catálogo nas últimas páginas, num arquivo só.</small></span><input type="checkbox" data-cfg="proposta.catalogoJunto" data-type="check" ${st.config.proposta.catalogoJunto ? 'checked' : ''}></label>` : ''}
+      ${L.linhas.length ? `<label class="switch m-hide" style="margin-bottom:10px"><span>Anexar o catálogo ao final da proposta</span><input type="checkbox" data-cfg="proposta.catalogoJunto" data-type="check" ${st.config.proposta.catalogoJunto ? 'checked' : ''}></label>` : ''}
       <button class="btn primary block" data-act="pdf-gerar" ${off}>${icon('pdf')} ${UI.pdf.busy ? 'Gerando…' : 'Gerar PDF da proposta'}</button>
       <button class="btn block" style="margin-top:8px" data-act="pdf-previa" ${UI.pdf.busy ? 'disabled' : ''} title="Gera o PDF mesmo faltando marca, modelo, descritivo ou fotos, só para ver e ajustar o visual. Não guarda preços nem serve para enviar.">${icon('pdf', 'sm')} Visualizar (rascunho, mesmo com dados faltando)</button>
       ${L.linhas.length ? `<div class="grid2 m-hide" style="margin-top:10px">
@@ -7698,7 +7681,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
           return cps.map((cp) => `<a class="btn sm cat-buy" href="${esc(cp.href)}" target="_blank" rel="noopener noreferrer" data-act="link-externo" title="${esc('Abrir o site da compra deste item: ' + (cp.label || 'link'))}">${icon('cart', 'sm')}<span class="ell">${esc('Comprar' + (cps.length > 1 ? ' ' + (cps.indexOf(cp) + 1) : ''))}</span></a>`).join('') || `<span class="btn sm cat-buy off" title="Coloque o link de compra no item para abrir a loja daqui">${icon('cart', 'sm')}<span class="ell">Sem link</span></span>`;
         })()}</div>
         <div class="cat-edital"><b>Exigido no edital</b>${ln.descEdital ? esc(ln.descEdital) : '<span class="muted">Sem descrição do edital no item. Preencha “Descrição completa (vai para o edital)” no item.</span>'}</div>
-        <div class="cat-tits"><div class="cat-tit-add"><input class="input" list="catTitList" data-cat-tit-in="${esc(ln.id)}" placeholder="Título (ex.: Marca, Modelo, Voltagem)" autocapitalize="characters" enterkeyhint="done"><button type="button" class="btn sm primary" data-act="cat-tit-add" data-id="${esc(ln.id)}" title="Incluir título na descrição" aria-label="Incluir título">${icon('plus', 'sm')}</button></div>
+        <div class="cat-tits"><div class="cat-tit-add"><input class="input" list="catTitList" data-cat-tit-in="${esc(ln.id)}" placeholder="Título" autocapitalize="characters" enterkeyhint="done"><button type="button" class="btn sm primary" data-act="cat-tit-add" data-id="${esc(ln.id)}" title="Incluir título na descrição" aria-label="Incluir título">${icon('plus', 'sm')}</button></div>
           ${catTitSug(ln.catalogo, ln.id)}</div>
         <div class="tiny" style="margin-top:8px;font-weight:800;color:var(--muted)">DESCRITIVO DO ITEM OFERTADO * <span style="font-weight:600">· sai na proposta e no catálogo, em texto corrido</span></div>
         <textarea class="input" rows="5" data-cat-desc="${esc(ln.id)}" spellcheck="true" lang="pt-BR" autocorrect="on" placeholder="Descritivo do item ofertado: descrição pormenorizada do produto (características técnicas, medidas, material, composição, normas, garantia…)" style="margin-top:4px">${esc(ln.catalogo)}</textarea>
@@ -7706,7 +7689,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     setTimeout(preencherFotosCatalogo, 0);
     const dl = `<datalist id="catTitList">${catTitulosOrdem().map((t) => `<option value="${esc(t)}">`).join('')}</datalist>`;
     return `<details class="card pd-blk pd-b6 pdf-avanc" data-k="pdfB6" id="catCard" style="scroll-margin-top:80px"${UI.pdfB6 ? ' open' : ''}><summary><h3>${icon('image', 'sm')} Catálogo dos produtos</h3></summary>${dl}
-        <p class="tiny muted" style="margin:0 0 10px">Para o pregoeiro confrontar o edital com o que você oferece. Cada item sai com o que o edital exige, a marca/modelo, as especificações, a sua descrição detalhada e as fotos (até 4 por item). As fotos são reduzidas e sincronizadas com a sua conta (Config › Nuvem), para aparecerem nos outros aparelhos.</p>
+        
         ${itens}
       </details>`;
   }
@@ -8134,12 +8117,12 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
   function backupCard() {
     const e = Backup.estado(), dt = (iso) => (iso ? iso.split('-').reverse().join('/') : '—');
     const hm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-    if (!Backup.suportado()) return `<div class="card m-hide"><h3>Backup automático</h3><p class="small muted">Só funciona no Chrome ou Edge do PC. Use o Exportar acima.</p></div>`;
+    if (!Backup.suportado()) return `<div class="card m-hide"><h3>Backup automático</h3></div>`;
     const linha = (tipo, nome, ult, erro, dica) => `<div class="bk-row"><div class="grow"><b>${nome}</b><span class="tiny muted">${dica}</span>
         <span class="small">${(tipo === 'diaria' ? e.pastaDiaria : e.pastaSemanal) ? '📁 ' + esc(tipo === 'diaria' ? e.pastaDiaria : e.pastaSemanal) : '<span class="muted">pasta não escolhida</span>'} · último: <b>${dt(ult)}</b>${erro ? ' · <span style="color:var(--red)">' + esc(erro) + ' (clique em qualquer lugar do app para autorizar)</span>' : ''}</span></div>
         <div class="row" style="gap:6px"><button class="btn sm" data-act="bk-pasta" data-v="${tipo}">${(tipo === 'diaria' ? e.pastaDiaria : e.pastaSemanal) ? 'Trocar pasta' : 'Escolher pasta'}</button>${(tipo === 'diaria' ? e.pastaDiaria : e.pastaSemanal) ? `<button class="btn sm ghost" data-act="bk-tirar" data-v="${tipo}">Tirar</button>` : ''}</div></div>`;
     return `<div class="card m-hide"><h3>Backup automático</h3>
-      <p class="tiny muted" style="margin:0 0 8px">Com o app aberto no PC, todo dia num horário sorteado entre 12h e 20h ele grava sozinho um arquivo com a data, sem avisar. Guarda os 30 diários e os 12 semanais mais novos. Para restaurar: Importar › Mesclar.</p>
+      
       ${linha('diaria', 'Diário', e.ultDiaria, e.erroDiaria, ' · ex.: D:\\Backups\\MeusPregoes')}
       ${linha('semanal', 'Semanal (Google Drive)', e.ultSemanalDia, e.erroSemanal, ' · pasta do Google Drive para computador')}
       <div class="row between" style="margin-top:8px"><span class="tiny muted">Horário de hoje: ${e.sorteioDia === C.hojeISO() && e.sorteioMin != null ? hm(e.sorteioMin) : '—'}</span><button class="btn sm" data-act="bk-agora">Fazer agora</button></div></div>`;
@@ -8155,45 +8138,46 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const st = store.get(), c = st.config, e = c.empresa;
     const lim = C.limiteMEI(c);
     const cf = (path, type, val, ph) => `data-cfg="${path}" data-type="${type}" value="${esc(val == null ? '' : val)}"${ph ? ` placeholder="${esc(ph)}"` : ''}`;
-    const fld = (label, path, type, val, o) => `<div class="field${o && o.full ? ' full' : ''}"><label>${label}</label><input class="input" ${o && o.im ? `inputmode="${o.im}"` : ''} ${cf(path, type, val, o && o.ph)}>${o && o.hint ? `<div class="hint">${o.hint}</div>` : ''}</div>`;
+    const fld = (label, path, type, val, o) => `<div class="field${o && o.full ? ' full' : ''}"><label>${label}</label><input class="input" ${o && o.im ? `inputmode="${o.im}"` : ''} ${cf(path, type, val, o && o.ph)}>${o && o.hint ? `` : ''}</div>`;
     const syncCls = S.state === 'erro' ? 'err' : (S.state === 'offline' ? 'off' : '');
     return `<div class="page">
       <div class="row between"><h2 style="font-size:17px">Configurações</h2><span class="saved-ind" id="savedInd">Salvo</span></div>
-      <p class="small muted" style="margin-top:-8px">As alterações são salvas automaticamente.</p>
-      <div class="card"><h3>Tema</h3><div class="seg-ctl" role="group" aria-label="Tema">${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']].map(([v, l]) => `<button type="button" data-act="tema" data-v="${v}"${temaEscolhido() === v ? ' class="on"' : ''}>${l}</button>`).join('')}</div><p class="tiny muted" style="margin-top:8px">Automático segue o modo claro/escuro do aparelho. A escolha vale para todos os seus apps neste aparelho.</p></div>
+      
+      <div class="card m-hide"><h3>Ferramentas</h3><a class="btn sm" href="depurador/" target="_blank" rel="noopener" data-depurador>🔧 Abrir o Depurador</a></div>
+      <div class="card"><h3>Tema</h3><div class="seg-ctl" role="group" aria-label="Tema">${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']].map(([v, l]) => `<button type="button" data-act="tema" data-v="${v}"${temaEscolhido() === v ? ' class="on"' : ''}>${l}</button>`).join('')}</div></div>
       <div class="card"><h3>Margem e entrega de carro</h3><div class="formgrid">
-        ${fld('Minha margem padrão (%)', 'margemPadrao', 'pct', C.numBR(c.margemPadrao * 100, 2), { im: 'decimal', hint: 'Sobre o preço de venda. Vale para itens sem margem própria.' })}
-        ${fld('Lucro que já compensa (R$ por item)', 'lucroBom', 'num', C.numBR(c.lucroBom != null ? c.lucroBom : 1000, 2), { im: 'decimal', hint: 'Item que dá esse lucro (ou metade dele) ganha nota maior, mesmo com margem abaixo da padrão.' })}
+        ${fld('Minha margem padrão (%)', 'margemPadrao', 'pct', C.numBR(c.margemPadrao * 100, 2), { im: 'decimal' })}
+        ${fld('Lucro que já compensa (R$ por item)', 'lucroBom', 'num', C.numBR(c.lucroBom != null ? c.lucroBom : 1000, 2), { im: 'decimal' })}
         ${fld('Consumo do carro (km/l)', 'consumo', 'num', C.numBR(c.consumo, 2), { im: 'decimal' })}
         ${fld('Combustível (R$/l)', 'combustivel', 'num', C.numBR(c.combustivel, 2), { im: 'decimal' })}
-        ${fld('Desgaste do carro (R$/km)', 'desgaste', 'num', C.numBR(c.desgaste, 2), { im: 'decimal', hint: 'Pneu, óleo, manutenção. Estimativa: ajuste ou zere.' })}
-        ${fld('Capital de giro disponível (R$)', 'capitalGiro', 'num', C.numBR(c.capitalGiro || 0, 2), { im: 'decimal', hint: 'Quanto dá para comprar antes de receber. O aviso de entrega parcelada compara com ele.' })}
+        ${fld('Desgaste do carro (R$/km)', 'desgaste', 'num', C.numBR(c.desgaste, 2), { im: 'decimal' })}
+        ${fld('Capital de giro disponível (R$)', 'capitalGiro', 'num', C.numBR(c.capitalGiro || 0, 2), { im: 'decimal' })}
         ${fld('Selic (% ao ano)', 'selicPct', 'num', C.numBR(c.selicPct != null ? c.selicPct : 13.75, 2), { im: 'decimal', hint: c.selicEm ? 'Atualizada sozinha pelo Banco Central (meta Copom) em ' + esc(c.selicEm.split('-').reverse().join('/')) + '. Compara o lucro com o Tesouro Selic.' : 'O app busca sozinho no Banco Central uma vez por dia (meta Copom). Compara o lucro com o Tesouro Selic.' })}
-        ${fld('Dias com o dinheiro fora (padrão)', 'diasDinheiroFora', 'int', c.diasDinheiroFora != null ? c.diasDinheiroFora : 45, { im: 'numeric', hint: 'Usado quando o pregão não tem prazo de entrega e de pagamento.' })}</div></div>
+        ${fld('Dias com o dinheiro fora (padrão)', 'diasDinheiroFora', 'int', c.diasDinheiroFora != null ? c.diasDinheiroFora : 45, { im: 'numeric' })}</div></div>
       <div class="card"><h3>Praça Curitiba</h3>
-        <div class="field full"><label for="cidCwb">Cidades da praça Curitiba (uma por linha)</label><textarea class="input" id="cidCwb" rows="4" data-cfg="cidadesCwb" data-type="lista">${esc((Array.isArray(c.cidadesCwb) ? c.cidadesCwb : []).join('\n'))}</textarea><div class="hint">Pregão de órgão numa destas cidades vai sozinho para a praça Curitiba (faixa amarela nos cartões e acerto próprio). Dá para trocar a praça na mão dentro de cada pregão.</div></div>
+        <div class="field full"><label for="cidCwb">Cidades da praça Curitiba (uma por linha)</label><textarea class="input" id="cidCwb" rows="4" data-cfg="cidadesCwb" data-type="lista">${esc((Array.isArray(c.cidadesCwb) ? c.cidadesCwb : []).join('\n'))}</textarea></div>
         <div class="formgrid">
-        ${fld('Endereço de saída em Curitiba (rua, nº, bairro, cidade)', 'origemCwb', 'text', c.origemCwb || '', { full: true, hint: 'Km, combustível e tempo de ida e volta dos pregões da praça Curitiba saem deste endereço (e não de Telêmaco Borba).' })}
-        ${fld('Parte de Curitiba no lucro líquido (%)', 'acertoPct', 'num', C.numBR(c.acertoPct != null ? c.acertoPct : 50, 2), { im: 'decimal', hint: 'Vale também para o prejuízo. Lucro líquido = venda − compra, frete, viagem, imposto e as despesas lançadas no pregão.' })}
-        ${fld('Taxa da BLL por pregão ganho (R$)', 'taxaBll', 'num', C.numBR(c.taxaBll || 0, 2), { im: 'decimal', hint: 'Valor sugerido no botão “Taxa BLL” das despesas do pregão. Pode mudar em cada pregão.' })}</div>
-        <div class="field full" style="margin-top:6px"><button type="button" class="btn sm" data-act="recalc-km">Recalcular km e tempo de todos os pregões</button><div class="hint">Refaz o trajeto dos pregões cujo km foi calculado pelo app (os que você digitou à mão ficam como estão), saindo do endereço certo: o da empresa (Telêmaco) ou o de Curitiba. Também roda sozinho quando o endereço muda.</div></div>
-        <div class="field full" style="margin-top:6px"><label class="chk"><input type="checkbox" id="modoCwb"${CWB.modo ? ' checked' : ''}> Usar ESTE aparelho no modo Curitiba</label><div class="hint">Mesma conta e mesmos dados, mas só aparecem os pregões da praça Curitiba, em amarelo/laranja. Serve para o aparelho do seu irmão. Também liga com o link <b>…/MeusPregoes/?cwb=1</b> (e desliga com <b>?cwb=0</b>).</div></div></div>
+        ${fld('Endereço de saída em Curitiba (rua, nº, bairro, cidade)', 'origemCwb', 'text', c.origemCwb || '', { full: true })}
+        ${fld('Parte de Curitiba no lucro líquido (%)', 'acertoPct', 'num', C.numBR(c.acertoPct != null ? c.acertoPct : 50, 2), { im: 'decimal' })}
+        ${fld('Taxa da BLL por pregão ganho (R$)', 'taxaBll', 'num', C.numBR(c.taxaBll || 0, 2), { im: 'decimal' })}</div>
+        <div class="field full" style="margin-top:6px"><button type="button" class="btn sm" data-act="recalc-km">Recalcular km e tempo de todos os pregões</button></div>
+        <div class="field full" style="margin-top:6px"><label class="chk"><input type="checkbox" id="modoCwb"${CWB.modo ? ' checked' : ''}> Usar ESTE aparelho no modo Curitiba</label></div></div>
       <div class="card"><h3>Limite do MEI</h3><div class="formgrid">
         ${fld('Ano de referência', 'anoRef', 'int', c.anoRef, { im: 'numeric' })}
-        ${fld('Limite anual cheio (R$)', 'limiteCheio', 'num', C.numBR(c.limiteCheio, 2), { im: 'decimal', hint: 'Valor de referência. Confirme o vigente.' })}
-        ${fld('Ano de abertura do MEI', 'anoAbertura', 'intnull', c.anoAbertura == null ? '' : c.anoAbertura, { im: 'numeric', hint: 'Só se abriu no ano de referência.' })}
-        ${fld('Mês de abertura (1 a 12)', 'mesAbertura', 'intnull', c.mesAbertura == null ? '' : c.mesAbertura, { im: 'numeric', hint: 'No ano da abertura o limite é proporcional.' })}
-        ${fld('Faturado fora do app no ano (R$)', 'fatFora', 'num', C.numBR(c.fatFora, 2), { im: 'decimal', full: true, hint: 'Notas já emitidas que não estão nos pregões.' })}</div>
+        ${fld('Limite anual cheio (R$)', 'limiteCheio', 'num', C.numBR(c.limiteCheio, 2), { im: 'decimal' })}
+        ${fld('Ano de abertura do MEI', 'anoAbertura', 'intnull', c.anoAbertura == null ? '' : c.anoAbertura, { im: 'numeric' })}
+        ${fld('Mês de abertura (1 a 12)', 'mesAbertura', 'intnull', c.mesAbertura == null ? '' : c.mesAbertura, { im: 'numeric' })}
+        ${fld('Faturado fora do app no ano (R$)', 'fatFora', 'num', C.numBR(c.fatFora, 2), { im: 'decimal', full: true })}</div>
         <div class="alert info" style="margin-top:6px">${icon('info', 'sm')}<span id="limAplic">Limite aplicável no ano: <b>${C.brl(lim)}</b></span></div>
-        <p class="tiny muted" style="margin-top:8px">Excesso sobre o limite tem regras próprias (até 20% gera DAS complementar; acima disso, desenquadramento). Confirme com um contador.</p></div>
+        </div>
       <div class="card"><h3>Tributos</h3>
         <div class="field"><label for="ativMei">Atividade do MEI</label><select class="input" id="ativMei" data-cfg="atividadeMei" data-type="text">
           ${[['comercio', 'Comércio / indústria (ICMS R$ 1)'], ['servicos', 'Serviços (ISS R$ 5)'], ['ambos', 'Comércio e serviços (R$ 6)']].map(([v, l]) => `<option value="${v}"${c.atividadeMei === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
         <div class="formgrid">
-        ${fld('Salário mínimo (R$)', 'salarioMinimo', 'num', C.numBR(c.salarioMinimo, 2), { im: 'decimal', hint: 'Base do INSS do MEI (5%). Atualize todo ano.' })}
-        ${fld('Imposto sobre a venda (%)', 'impostoPct', 'pct', C.numBR(c.impostoPct * 100, 2), { im: 'decimal', hint: 'MEI: deixe 0. Use só se sair do MEI (alíquota do Simples).' })}</div>
+        ${fld('Salário mínimo (R$)', 'salarioMinimo', 'num', C.numBR(c.salarioMinimo, 2), { im: 'decimal' })}
+        ${fld('Imposto sobre a venda (%)', 'impostoPct', 'pct', C.numBR(c.impostoPct * 100, 2), { im: 'decimal' })}</div>
         <div class="alert info" style="margin-top:6px">${icon('info', 'sm')}<span id="dasInfo">DAS mensal: <b>${C.brl(C.dasMensal(c))}</b> (5% do salário mínimo + ICMS/ISS)</span></div>
-        <p class="tiny muted" style="margin-top:8px">Em 2026: INSS R$ 81,05 + ICMS R$ 1,00 (comércio) e/ou ISS R$ 5,00 (serviços). Com o imposto sobre a venda acima de 0, o valor mínimo da proposta já o considera. O DAS é fixo e aparece no Painel.</p></div>
+        </div>
       ${CWB.modo ? '' : `<div class="card"><h3>Meus dados</h3>
         <div class="row between wrap" style="gap:10px"><span class="small muted">Empresa, titular e banco agora ficam na guia <b>Proposta</b>. ${dadosResumo(e)}</span>
         <button class="btn primary" data-act="abrir-meus-dados">Abrir em Proposta</button></div></div>`}
@@ -8206,7 +8190,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         <div><span>Versão</span><b>${C.APP_VERSION}</b></div></div>
         <div style="margin-top:12px"><button class="btn block" data-act="atualizar">${icon('refresh', 'sm')} Buscar atualização</button></div>
         ${UI.deferredPrompt ? `<button class="btn primary block" style="margin-top:10px" data-act="instalar">Instalar o app</button>` : ''}
-        <p class="tiny muted" style="margin-top:10px">iPhone/iPad: toque em Compartilhar › “Adicionar à Tela de Início”. Android/PC: menu do navegador › “Instalar app”.</p></div></div>`;
+        </div></div>`;
   }
 
   /* ---------- certidões: botões para os sites onde baixo cada uma, com emissão e vencimento ---------- */
@@ -8250,7 +8234,7 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
         <button type="button" class="btn ghost cert-ed" data-act="editar-certidao" data-id="${esc(c.id)}" aria-label="Editar ${esc(c.nome)}">${icon('edit', 'sm')}</button></div>`).join('');
     const resumo = lista.length ? `<div class="cert-resumo">${emDia ? `<span class="cert-chip ok">${icon('check', 'sm')}${emDia} em dia</span>` : ''}${atencao ? `<span class="cert-chip ${infos.some((o) => o.ci.nivel === 'bad') ? 'bad' : 'warn'}">${icon('alert', 'sm')}${atencao} pedindo atenção</span>` : ''}${semData ? `<span class="cert-chip">${icon('calendar', 'sm')}${semData} sem data</span>` : ''}</div>` : '';
     return `<div class="page">${cnpjCard}<div class="card"><h3>${icon('certidoes', 'sm')}<span class="grow">Onde baixar as certidões</span>${atencao ? `<span class="prazo ${infos.some((o) => o.ci.nivel === 'bad') ? 'bad' : 'warn'}">${atencao} pedindo atenção</span>` : ''}</h3>
-        ${resumo}${lista.length ? `<div class="cert-grid">${linhas}</div><p class="tiny muted" style="margin-top:12px">Baixou uma certidão? Toque em ✓ para registrar a emissão de hoje. O vencimento aparece aqui e no Painel.</p>` : `<p class="muted small">Nenhum botão ainda. Toque em “Incluir certidão” para adicionar.</p>`}</div>
+        ${resumo}${lista.length ? `<div class="cert-grid">${linhas}</div>` : `<p class="muted small">Nenhum botão ainda. Toque em “Incluir certidão” para adicionar.</p>`}</div>
       <button type="button" class="btn primary block" data-act="nova-certidao">${icon('plus')} Incluir certidão</button></div>`;
   }
 
@@ -8263,10 +8247,10 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
       values: { certNome: c ? c.nome : '', certUrl: c ? c.url : '', certEmissao: c ? (c.emissao || '') : '', certValidade: c && c.validadeDias ? String(c.validadeDias) : '', certVence: c ? (c.venceEm || '') : '' },
       body: `<div class="formgrid">
         ${field({ label: 'Nome da certidão', name: 'certNome', value: c ? c.nome : '', full: true, ph: 'Ex.: CND Estadual (PR)' })}
-        ${field({ label: 'Link do site onde baixa', name: 'certUrl', type: 'url', value: c ? c.url : '', full: true, ph: 'https://…', inputmode: 'url', hint: 'Vira um botão na guia Certidões.' })}
+        ${field({ label: 'Link do site onde baixa', name: 'certUrl', type: 'url', value: c ? c.url : '', full: true, ph: 'https://…', inputmode: 'url' })}
         ${field({ label: 'Emitida em', name: 'certEmissao', type: 'date', value: c ? (c.emissao || '') : '' })}
         ${field({ label: 'Validade (dias)', name: 'certValidade', value: c && c.validadeDias ? String(c.validadeDias) : '', inputmode: 'numeric', ph: '180' })}
-        ${field({ label: 'Vence em (data)', name: 'certVence', type: 'date', value: c ? (c.venceEm || '') : '', full: true, hint: 'Opcional. Se preencher, vale esta data (a do documento) no lugar de emissão + dias.' })}
+        ${field({ label: 'Vence em (data)', name: 'certVence', type: 'date', value: c ? (c.venceEm || '') : '', full: true })}
         <div class="full hint" style="margin:-4px 0 10px">Em geral: CND Federal e CNDT 180 dias, CRF do FGTS 30 dias. Estadual e municipal variam; confira no documento.</div></div>`,
       saveLabel: id ? 'Salvar' : 'Incluir',
       deleteLabel: 'Excluir botão',
@@ -8858,15 +8842,15 @@ html[data-theme="dark"]:not(.cwb) .topbar .logo { background: #2E5090; }
     const u = Cloud.user;
     let corpo;
     if (Cloud.estado === 'carregando' || Cloud.estado === 'inicial') corpo = `<p class="small muted">Conectando ao Firebase…</p>`;
-    else if (Cloud.estado === 'erro') corpo = `<div class="alert warn">${icon('alert', 'sm')}<span>${esc(Cloud.erro)}</span></div><button class="btn block" style="margin-top:10px" data-act="nuvem-tentar">Tentar de novo</button><p class="tiny muted" style="margin-top:8px">O app funciona normalmente sem a nuvem; seus dados ficam salvos no aparelho.</p>`;
+    else if (Cloud.estado === 'erro') corpo = `<div class="alert warn">${icon('alert', 'sm')}<span>${esc(Cloud.erro)}</span></div><button class="btn block" style="margin-top:10px" data-act="nuvem-tentar">Tentar de novo</button>`;
     else if (u) corpo = `<div class="kv-list"><div><span>Conta</span><b>${esc(u.email || '')}</b></div><div><span>Situação</span><b id="syncMsg">${esc(S.message)}</b></div>
         <div><span>Sem enviar para a nuvem</span><b id="syncPend">${syncInfo().pend}</b></div>
         <div><span>Escuta ao vivo</span><b id="syncVivo">${syncInfo().vivo}</b></div>
         <div><span>Relógio deste aparelho</span><b id="syncRel">${syncInfo().rel}</b></div></div>
       <div class="grid2" style="margin-top:12px"><button class="btn" data-act="sync-agora">${icon('cloud', 'sm')} Sincronizar</button><button class="btn" data-act="sync-verificar">${icon('check', 'sm')} Verificar com a nuvem</button></div>
       <button class="btn danger block" style="margin-top:8px" data-act="nuvem-sair">Sair da conta</button>
-      <p class="tiny muted" style="margin-top:10px">Papel timbrado e marca d’água também sincronizam (a imagem mais recente vale; cada uma é reduzida para ~450 KB).</p>`;
-    else corpo = `<p class="small muted" style="margin-bottom:12px">Entre com a mesma conta em todos os aparelhos para manter os dados iguais.</p>
+      `;
+    else corpo = `
       <div class="field"><label for="cEmail">E-mail</label><input class="input" id="cEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="none"></div>
       <div class="field"><label for="cSenha">Senha</label><input class="input" id="cSenha" type="password" autocomplete="current-password"></div>
       <button class="btn primary block" data-act="nuvem-entrar">Entrar</button>`;

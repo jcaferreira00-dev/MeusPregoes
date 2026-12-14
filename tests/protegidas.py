@@ -68,7 +68,7 @@ with sync_playwright() as p:
     ex = pg.evaluate("()=>{const p=window.__app.store.get().pregoes.find(x=>x.id==='p1');return [p.obs,p.exigencias]}")
     ok(ex[0] == 'Ligar antes\nExigências: SICAF e CND estadual' and not ex[1], 'Exigências juntadas às Observações (F82), sem perder o texto')
     pg.evaluate("()=>localStorage.setItem('mp.ui',JSON.stringify({tab:'painel'}))"); pg.reload(); pg.wait_for_timeout(800)
-    pt = pg.inner_text('#main')
+    pt = pg.evaluate("()=>document.querySelector('#main').textContent")  # v1.187.0: Análises recolhidas no PC (conteúdo existe, só fechado)
     ok(all(k.upper() in pt.upper() for k in ['LIMITE DO MEI', 'Saldo disponível', 'Comprometido', 'LUCRO GARANTIDO', 'Garantido depois do DAS', 'Ata sem empenho', 'DAS no ano', 'RESULTADO DAS PROPOSTAS', 'Margem dos ganhos', 'Em aberto', 'Encerrados', 'Livre']), 'Painel: limite do MEI, DAS, resultado e status continuam visíveis (Rodada 2)')
     ok(all(k.upper() in pt.upper() for k in ['LUCRO DAS VENDAS', 'Consolidado', 'Entregue · falta o Pix', 'Falta entregar']), 'Painel: Lucro das vendas (previsto x consolidado, v1.186.0)')
     # limite do MEI (10/11/2026, v1.151.0): ata de registro de preços ganha SEM empenho não compromete o limite; com empenho compromete; compra direta compromete
@@ -134,18 +134,19 @@ with sync_playwright() as p:
     stc = json.loads(json.dumps(st)); stc['pregoes'][0]['plataforma'] = 'Compras.gov.br'; stc['pregoes'][0]['uasg'] = '987763'
     pg.set_viewport_size({'width': 1500, 'height': 950})
     pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s);localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stc)); pg.reload(); pg.wait_for_timeout(800)
-    tab = pg.query_selector('[data-id=p1] .plat-tab')
-    ok(tab is not None and 'Compras.gov' in tab.inner_text() and 'UASG 987763' in tab.inner_text(), 'Compras.gov: cartão mostra o selo com o UASG')
+    # v1.187.0 (pedido do João, 14/12/2026): o selo de plataforma saiu do cartão (poluía); fica no topo do pregão e no alerta "Pregão hoje"
+    ok(pg.query_selector('[data-id=p1] .plat-tab') is None, 'Selo de plataforma não polui o cartão (v1.187.0)')
     pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(600)
     ok('UASG 987763' in pg.inner_text('.hero-tags') and 'Compras.gov' in pg.inner_text('.hero-tags'), 'Compras.gov: topo do pregão mostra UASG e selo ao lado do tipo')
     stb = json.loads(json.dumps(stc)); stb['pregoes'][0]['plataforma'] = 'BLL'; stb['pregoes'][0]['uasg'] = ''
     pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s);localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stb)); pg.reload(); pg.wait_for_timeout(800)
-    bl = pg.query_selector('[data-id=p1] .plat-tab.bll')
-    ok(bl is not None and bl.inner_text().strip() == 'BLL', 'Selo verde BLL no cartão da BLL (sem UASG)')
+    pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(600)
+    ok('BLL' in pg.inner_text('.hero-tags'), 'Selo BLL no topo do pregão (sem UASG)')
+    pg.evaluate("()=>localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))")
     stx = json.loads(json.dumps(stb)); stx['pregoes'][0]['plataforma'] = 'Licitanet'
     pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s);localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stx)); pg.reload(); pg.wait_for_timeout(800)
-    ou = pg.query_selector('[data-id=p1] .plat-tab.ou')
-    ok(ou is not None and ou.inner_text().strip() == 'Licitanet', 'Selo de outra plataforma mostra o nome dela')
+    pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(600)
+    ok('Licitanet' in pg.inner_text('.hero-tags'), 'Selo de outra plataforma mostra o nome dela no topo do pregão')
     b.close()
 ok(not erros, 'Sem erro de JavaScript em nenhuma guia (PC, tela dividida e celular)' + ('' if not erros else ': ' + erros[0][:120]))
 print('\n' + ('TUDO OK' if not falhas else str(len(falhas)) + ' FALHA(S): NÃO PUBLICAR'))

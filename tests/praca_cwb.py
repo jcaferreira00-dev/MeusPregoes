@@ -32,8 +32,8 @@ with sync_playwright() as p:
     def tab(t): pg.evaluate("(t)=>localStorage.setItem('mp.ui',JSON.stringify({tab:t}))", t); pg.reload(); pg.wait_for_timeout(900)
     # ---- visão do João
     tab('painel'); txt = pg.inner_text('#main')
-    ok('curitiba · praça do irmão' in txt.lower(), 'João: card Curitiba no Painel')
-    ok('acerto com curitiba' in txt.lower(), 'João: card Acerto no Painel')
+    ok('curitiba · praça do irmão' not in txt.lower(), 'João: sem card Curitiba no Painel (v1.187.0, ainda não está em uso)')
+    ok('acerto com curitiba' not in txt.lower(), 'João: sem card Acerto no Painel (v1.187.0)')
     OUT and pg.screenshot(path=OUT+'/joao_painel.png')
     tab('pregoes'); txt = pg.inner_text('#main')
     ok(pg.locator('.pr-chip').count()==3, 'João: filtro Todas/Telêmaco/Curitiba')
