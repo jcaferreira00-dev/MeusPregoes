@@ -1833,7 +1833,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 .qf-row { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .qf-c { padding: 9px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; } .qf-c + .qf-c { border-left: 1px solid var(--line); }
 .qf-c small { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.qf-c b { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qf-c b { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .qf-c.neg b, .qf .neg { color: var(--red); }
 .qf-c > b:not(:has(.neg)):not(:has(.muted)) { color: var(--green); }
 .qf-c em b.sm { font-size: 12px; font-weight: 800; color: var(--ink); display: inline; }
@@ -1842,7 +1842,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 .dec.bad .qf-min { background: var(--red-soft); } .dec.bad .qf-min small, .dec.bad .qf-min > b { color: var(--red); }
 .qf-lance > b { color: var(--green); } .qf-lance > b.neg { color: var(--red); }
 .sheet-wide .side-col .qf-min > b, .sheet-wide .side-col .qf-lance > b { font-size: 19px; } .sheet-wide .side-col .qf-lance em { display: none; } .sheet-wide .side-col .qf-min em { font-size: 10.5px; }
-.sheet-wide .side-col .qf-row { grid-template-columns: 1fr; } .sheet-wide .side-col .qf-c + .qf-c { border-left: 0; border-top: 1px solid var(--line); } .sheet-wide .side-col .qf-c b { font-size: 15px; } .sheet-wide .side-col .qf-c em { font-size: 10.5px; }
+.sheet-wide .side-col .qf-row { grid-template-columns: 1fr; } .sheet-wide .side-col .qf-c + .qf-c { border-left: 0; border-top: 1px solid var(--line); } .sheet-wide .side-col .qf-c b { font-size: 22px; } .sheet-wide .side-col .qf-c em { font-size: 10.5px; }
 @media (max-width: 600px) { .qf-min > b, .qf-lance > b { font-size: 19px; } .qf-min em, .qf-lance em { display: none; } .qf-c b { font-size: 15px; } }
 
 /* janela do item (14/12/2026): Excluir pequeno no rodapé; lápis de anotações vira retângulo amarelo; Anotações · Posso ganhar · Colocação numa linha abaixo de Unidade/Quantidade */
@@ -1877,7 +1877,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.190.0';
+  const APP_VERSION = '1.191.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -5276,9 +5276,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         <details class="full obs-pen${String(v.obs || '').trim() ? ' tem' : ''}${/^\s*\W*\s*RISCO DE VOLATILIDADE/i.test(String(v.obs || '')) ? ' volat' : ''}"${/^\s*\W*\s*RISCO DE VOLATILIDADE/i.test(String(v.obs || '')) ? ' open' : ''}><summary title="Anotações do item" aria-label="Anotações do item">${icon('edit', 'sm')}</summary>
           ${field({ label: 'Anotações (só para mim)', name: 'obs', type: 'textarea', rows: 3, value: v.obs, full: true, ph: 'O que conferir neste item…' })}</details>
         </div>
-        <span hidden data-mv-home="posso"></span><div data-mv="posso" class="full">
-        <div class="full"><label class="switch"><span>Posso ganhar</span><input type="checkbox" name="possivelGanhar"${v.possivelGanhar ? ' checked' : ''}></label></div>
-        </div>
+        <input type="hidden" name="possivelGanhar" value="${v.possivelGanhar ? '1' : ''}">
         <input type="hidden" name="margem" value="${esc(v.margem)}">
         <input type="hidden" name="colocacao" value="${esc(v.colocacao)}">
         <input type="hidden" name="vencedor" value="${esc(v.vencedor)}">
@@ -5289,7 +5287,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         // PC: lance final e valor do vencedor ocupam a coluna da esquerda (abaixo do resumo); celular: ficam no lugar de sempre
         { const slot = $('#lanceSlot', form), uq = $('#uqSlot', form), pgS = $('#pgSlot', form), tt = $('#tetoSlot', form), mq = window.matchMedia('(min-width: 900px)');
           const mqL = window.matchMedia('(min-width: 1200px)');   // tela dividida (900–1199 px): marca e modelo ficam no formulário
-          const coloca = () => { if (!form.isConnected) return; ['lance', 'marca', 'modelo', 'un', 'qt', 'custo', 'frete', 'teto', 'obs', 'posso'].forEach((k) => { const w = $('[data-mv="' + k + '"]', form), h = $('[data-mv-home="' + k + '"]', form); if (!w || !h) return; const vai = mq.matches && (k === 'marca' || k === 'modelo' ? mqL.matches : true); if (vai) (k === 'teto' ? tt : k === 'un' || k === 'qt' || k === 'custo' || k === 'frete' ? uq : k === 'obs' || k === 'posso' ? pgS : slot).appendChild(w); else h.after(w); }); };
+          const coloca = () => { if (!form.isConnected) return; ['lance', 'marca', 'modelo', 'un', 'qt', 'custo', 'frete', 'teto', 'obs'].forEach((k) => { const w = $('[data-mv="' + k + '"]', form), h = $('[data-mv-home="' + k + '"]', form); if (!w || !h) return; const vai = mq.matches && (k === 'marca' || k === 'modelo' ? mqL.matches : true); if (vai) (k === 'teto' ? tt : k === 'un' || k === 'qt' || k === 'custo' || k === 'frete' ? uq : k === 'obs' ? pgS : slot).appendChild(w); else h.after(w); }); };
           // PC: "Opções de compra" sobe para a linha do "Incluir imagem"
           { const lb = $('#linkBox', form), oh = document.createElement('span'), os = $('#opcSlot', form); oh.hidden = true; lb.before(oh);
             const mvO = () => { if (!form.isConnected) return; if (mq.matches) os.appendChild(lb); else oh.after(lb); }; mvO(); if (mq.addEventListener) mq.addEventListener('change', mvO); else mq.addListener(mvO); }
@@ -6518,11 +6516,18 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
     const emp = (s && s.empate != null) ? s.empate : (c.custoUnit != null ? Math.ceil(c.custoUnit * 100 - 1e-6) / 100 : null);
     const minB = d.min != null ? C.brl(d.min) : 'Não compensa';
     const minSub = d.min != null ? esc(d.minSub) : (emp != null && c.teto != null ? 'precisaria de ' + C.brl(emp) + ' · teto ' + C.brl(c.teto) : esc(d.minSub));
-    const det = [lucroTetoJunto != null ? 'lucro pelo teto ' + (lucroTetoJunto <= 0 ? 'prejuízo ' + C.brl(-lucroTetoJunto) : C.brl(lucroTetoJunto)) + (pctTeto(lucroTetoJunto) ? ' (' + pctTeto(lucroTetoJunto) + ')' : '') : '', soloOk ? 'ganhando só este: ' + (lucroTetoSolo <= 0 ? 'prejuízo ' + C.brl(-lucroTetoSolo) : C.brl(lucroTetoSolo)) + ' · sem prejuízo: <b class="sm">' + C.brl(s.empate * q) + '</b> no total (' + C.brl(s.empate) + '/un.) · viagem ' + C.brl(s.entrega) : ''].filter(Boolean).join(' · ');
+    const det = soloOk ? 'sem prejuízo ganhando só este: <b class="sm">' + C.brl(s.empate * q) + '</b> no total (' + C.brl(s.empate) + '/un.) · viagem ' + C.brl(s.entrega) : '';
     const cor = (v) => v == null ? '' : v <= 0 ? ' neg' : '';
+    const refTxt = d.comLance ? 'no lance' : 'pelo teto';
+    const luSolo = c.solo ? (d.comLance ? c.solo.lucro : c.solo.lucroTeto) : null, luJunto = d.comLance ? c.lucro : lucroTetoJunto;
+    const pctDe = (lucro) => (lucro != null && q > 0 && c.totalVenda > 0) ? C.pct(lucro / c.totalVenda, 0) + ' sobre a venda' : '';
         return `<div class="dec qf ${d.tipo}${d.comLance ? ' com-lance' : ''}" title="${esc(s ? `Ganhando só este, a entrega de carro fica toda nele: ${C.brl(s.entrega)} (no rateio: ${C.brl(s.entrega - s.extra)}).` : '')}">
       ${d.txt ? `<div class="dec-hd">${icon(d.tipo === 'ok' ? 'check' : 'alert', 'sm')}<span>${d.txt}</span></div>` : ''}
       <div class="qf-min"><div><small>Valor mínimo p/ proposta (unit.)</small><em>${minSub}${c.custoUnit != null ? ' · custo final ' + C.brl(c.custoUnit) : ''}</em></div><b class="${d.min == null ? 'neg' : ''}">${minB}</b></div>
+      <div class="qf-row">
+        <div class="qf-c${cor(luSolo)}"><small>Lucro ${refTxt} · ganhando só este</small><b>${val(luSolo)}</b></div>
+        <div class="qf-c${cor(luJunto)}"><small>Lucro ${refTxt} · com os outros</small><b>${val(luJunto)}</b><em>${pctDe(luJunto)}</em></div>
+      </div>
       ${det ? `<div class="qf-det">${det}</div>` : ''}
       ${d.comLance ? `<div class="qf-lance"><div><small>Meu lucro no lance</small><em>lance ${C.brl(c.lance)} · ${C.pct(c.margemReal, 1)} sobre a venda${c.viab ? ' · ' + esc(c.viab) : ''}</em></div><b class="${c.lucro != null && c.lucro <= 0 ? 'neg' : ''}">${c.lucro == null ? '—' : val(c.lucro)}</b></div>` : ''}
     </div>`;
@@ -6892,7 +6897,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         const v = Number(e.lance);
         if (v > 0 && (it.teto == null || v <= it.teto + 0.004)) store.upsertItem({ id: e.id, lanceFinal: Math.round(v * 100) / 100 });
         marcarGanho(e.id, true);
-      } else if (e.res === 'perdi') { definirResultado(e.id, 'perdi'); const n = parseInt(e.coloc, 10); if (n >= 1 && n <= 999) store.upsertItem({ id: e.id, colocacao: n }); const vw = Number(e.venc); if (vw > 0) store.upsertItem({ id: e.id, vencedor: Math.round(vw * 100) / 100 }); }
+      } else if (e.res === 'perdi') { definirResultado(e.id, 'perdi'); const n = parseInt(e.coloc, 10); if (n >= 1 && n <= 999) store.upsertItem({ id: e.id, colocacao: n, possivelGanhar: n <= 3 }); const vw = Number(e.venc); if (vw > 0) store.upsertItem({ id: e.id, vencedor: Math.round(vw * 100) / 100 }); }
       else if (e.res === '') definirResultado(e.id, '');
     }
   }
@@ -8792,7 +8797,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
     if (t.dataset.coloc) {
       const iid = t.dataset.coloc, v = colocacaoDe(t.value);
       t.value = v || '';
-      store.patchItem(iid, (x) => { x.colocacao = v; });
+      store.patchItem(iid, (x) => { x.colocacao = v; if (!x.ganhou) x.possivelGanhar = !!(v && v <= 3); });   // até o 3º lugar = "posso ganhar" sozinho (14/12/2026)
       setTimeout(() => { const a = document.activeElement, k = a && a.dataset && (a.dataset.coloc || a.dataset.acompLance); const attr = a && a.dataset && a.dataset.coloc ? 'data-coloc' : 'data-acomp-lance'; UI.keepScroll = true; render(); if (k) { const el = $(`[${attr}="${k}"]`); if (el) { el.focus(); el.select(); } } }, 0);
       return;
     }
