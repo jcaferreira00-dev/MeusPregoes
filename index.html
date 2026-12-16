@@ -1879,7 +1879,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.195.0';
+  const APP_VERSION = '1.196.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -3887,11 +3887,11 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         }
         y -= 4;
         if (fotos.length) {
-          // quadro com título "IMAGEM ILUSTRATIVA", borda e margem interna (mesmo estilo do quadro do item)
+          // quadro com título "IMAGEM DO PRODUTO", borda e margem interna (mesmo estilo do quadro do item)
           // duas fotos lado a lado por linha; as demais (até 6) seguem para baixo, passando para a página seguinte se precisar
           const gap = 10, pad = 10, hH = 16, n = fotos.length, porLinha = n === 1 ? 1 : 2, cellW = (CW - pad * 2 - gap * (porLinha - 1)) / porLinha;
           const lado = Math.min(cellW, n === 1 ? 230 : 210);   // quadro quadrado, igual para todas
-          const tituloF = n > 1 ? 'IMAGENS ILUSTRATIVAS' : 'IMAGEM ILUSTRATIVA';
+          const tituloF = n > 1 ? 'IMAGENS DO PRODUTO' : 'IMAGEM DO PRODUTO';
           let yt = y;
           const abreQuadro = (tit) => { yt = y; page.drawRectangle({ x: M, y: y - hH, width: CW, height: hH, color: ACC, opacity: 0.1 }); T(tit, M + 6, y - 11.5, 8, bold, ACCT); y -= hH + pad; };
           const fechaQuadro = () => { page.drawRectangle({ x: M, y, width: CW, height: yt - y, borderColor: ACC, borderWidth: 0.8 }); };
@@ -4373,7 +4373,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         if (fotos.length) {
           const n = fotos.length, lado = Math.min(Math.floor((CW_EMU - 250000 * Math.min(n, 2)) / Math.min(n, 2)), n === 1 ? 2900000 : 2650000), w = lado, h = lado;
           body += p('', esp(0, 0)) + `<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>${bordas(COR, 6)}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="9638"/></w:tblGrid>
-          <w:tr><w:trPr><w:cantSplit/></w:trPr>${cel(p(run(n > 1 ? 'IMAGENS ILUSTRATIVAS' : 'IMAGEM ILUSTRATIVA', { b: true, cor: COR, sz: 16 })), 9638, 'F3F3F3')}</w:tr>
+          <w:tr><w:trPr><w:cantSplit/></w:trPr>${cel(p(run(n > 1 ? 'IMAGENS DO PRODUTO' : 'IMAGEM DO PRODUTO', { b: true, cor: COR, sz: 16 })), 9638, 'F3F3F3')}</w:tr>
           <w:tr><w:trPr><w:cantSplit/></w:trPr>${cel(p(fotos.map((u) => imagem(u, w, h)).join('<w:r><w:t xml:space="preserve">   </w:t></w:r>'), jc('center') + esp(120, 120)), 9638)}</w:tr></w:tbl>`;
         }
       }
