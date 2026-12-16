@@ -362,6 +362,9 @@ O João chama as etapas assim: 1 = busca, 2 = cotação, 3 = revisão. A etapa 3
 4. **Entrega da análise:** JSON com as cotações (link direto, uma loja basta), observações e as pastas no Google Drive (seção 8) com LEIA-ME e declarações.
 5. **Revisão item por item** (a "etapa 3" do João: 1 busca, 2 cotação, 3 revisão): seção 3, "Etapa 3". Só nela entram descritivo, marca, modelo e fotos.
 
+### Pasta dos documentos baixados (decisão do João, 16/12/2026)
+Os editais e anexos que o João baixa ficam no PC dele em `E:\Licitações\AAAA\Semana NN\Busca N\` (semana ISO, segunda a domingo; Busca N = ordem das buscas dentro da semana ISO; ex.: `E:\Licitações\2026\Semana 51\Busca 1`, a busca de 16/12). Ele baixa tudo solto na pasta da busca; eu leio, identifico o pregão pelo conteúdo e organizo em subpastas `<Cidade> <PE|Disp.> <nº>` (ex.: `Ibaiti PE 56`), só movendo e renomeando (nada é apagado; o que sobrar vai para `_para_apagar`). Leitura local (pdftotext) em vez de pelo navegador, para gastar menos token. Ref.: Semana 50 = Busca 1 (09/12), 2 (12/12) e 3 (13/12).
+
 ### Filtro da varredura
 - Fonte: **PNCP** (não usar o e-mail do João). Ver "Busca no PNCP" abaixo.
 - Raio: até ~150 km de estrada de Telêmaco Borba/PR, MAIS Ponta Grossa (~126 km) — decisão do João de 16/12/2026 (subiu de ~120 km; antes, em 22/10/2026, 180 km tinha ficado longe demais). O "~N km" da lista de municípios é a estimativa de estrada (linha reta × 1,3); o `km`/`tempoMin` do JSON continua vindo do OSRM. Quanto mais perto, melhor: está começando e sem caixa para frete grande.
