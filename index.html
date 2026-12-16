@@ -1879,7 +1879,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.194.0';
+  const APP_VERSION = '1.195.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -3424,7 +3424,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
             return r.resultado;
           });
         },
-        // fotos do catálogo: um documento por item (até 4 fotos reduzidas), fora do documento principal
+        // fotos do catálogo: um documento por item (até 6 fotos reduzidas), fora do documento principal
         async salvarFotos(uid, itemId, dados) { await mFs.setDoc(mFs.doc(db, COLECAO_CAT + itemId, uid), dados); },
         async buscarFotos(uid, itemId) { const snap = await mFs.getDoc(mFs.doc(db, COLECAO_CAT + itemId, uid)); return snap.exists() ? snap.data() : null; },
         ouvirImagens(uid, callback) {
@@ -3822,7 +3822,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
       const imgs = o.imagens || {};
       for (const ln of L.linhas) {
         const fotos = [];
-        for (const u of (imgs[ln.id] || []).slice(0, 4)) { const im = await embedImg(u); if (im) fotos.push(im); }
+        for (const u of (imgs[ln.id] || []).slice(0, 6)) { const im = await embedImg(u); if (im) fotos.push(im); }
         const tit = wrap(`${ln.rotulo} - ${String(ln.descricao || '').toUpperCase()}`, bold, 10.5, CW - 16);
         const hT = tit.length * 13 + 8;
         // o item inteiro (texto + fotos) cabe numa página nova mas não no resto desta? começa na próxima, para a foto não ficar longe do texto
@@ -3888,22 +3888,28 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         y -= 4;
         if (fotos.length) {
           // quadro com título "IMAGEM ILUSTRATIVA", borda e margem interna (mesmo estilo do quadro do item)
-          const gap = 10, pad = 10, hH = 16, n = fotos.length, cellW = (CW - pad * 2 - gap * (n - 1)) / n;
-          const lado = Math.min(cellW, n === 1 ? 230 : n === 2 ? 210 : 160);   // quadro quadrado, igual para todas
-          const larg = n * lado + gap * (n - 1), x00 = M + (CW - larg) / 2;
+          // duas fotos lado a lado por linha; as demais (até 6) seguem para baixo, passando para a página seguinte se precisar
+          const gap = 10, pad = 10, hH = 16, n = fotos.length, porLinha = n === 1 ? 1 : 2, cellW = (CW - pad * 2 - gap * (porLinha - 1)) / porLinha;
+          const lado = Math.min(cellW, n === 1 ? 230 : 210);   // quadro quadrado, igual para todas
+          const tituloF = n > 1 ? 'IMAGENS ILUSTRATIVAS' : 'IMAGEM ILUSTRATIVA';
+          let yt = y;
+          const abreQuadro = (tit) => { yt = y; page.drawRectangle({ x: M, y: y - hH, width: CW, height: hH, color: ACC, opacity: 0.1 }); T(tit, M + 6, y - 11.5, 8, bold, ACCT); y -= hH + pad; };
+          const fechaQuadro = () => { page.drawRectangle({ x: M, y, width: CW, height: yt - y, borderColor: ACC, borderWidth: 0.8 }); };
           garantir(hH + lado + pad * 2 + 6);
-          const yTop = y;
-          page.drawRectangle({ x: M, y: y - hH, width: CW, height: hH, color: ACC, opacity: 0.1 });
-          T(n > 1 ? 'IMAGENS ILUSTRATIVAS' : 'IMAGEM ILUSTRATIVA', M + 6, y - 11.5, 8, bold, ACCT);
-          y -= hH + pad;
-          fotos.forEach((im, k) => {
-            const s0 = Math.min(lado / im.width, lado / im.height), w = im.width * s0, hh = im.height * s0;
-            const xq = x00 + k * (lado + gap), yq = y - lado;
-            page.drawImage(im, { x: xq + (lado - w) / 2, y: yq + (lado - hh) / 2, width: w, height: hh });
-            page.drawRectangle({ x: xq, y: yq, width: lado, height: lado, borderColor: rgb(0.8, 0.8, 0.82), borderWidth: 0.6 });
-          });
-          y -= lado + pad;
-          page.drawRectangle({ x: M, y, width: CW, height: yTop - y, borderColor: ACC, borderWidth: 0.8 });
+          abreQuadro(tituloF);
+          for (let ini = 0; ini < n; ini += porLinha) {
+            if (ini > 0 && y - lado - pad < BOTTOM) { y -= 0; fechaQuadro(); novaPagina(); abreQuadro(tituloF + ' (continuação)'); }
+            const m = Math.min(porLinha, n - ini), larg = m * lado + gap * (m - 1), x00 = M + (CW - larg) / 2;
+            for (let c = 0; c < m; c++) {
+              const im = fotos[ini + c];
+              const s0 = Math.min(lado / im.width, lado / im.height), w = im.width * s0, hh = im.height * s0;
+              const xq = x00 + c * (lado + gap), yq = y - lado;
+              page.drawImage(im, { x: xq + (lado - w) / 2, y: yq + (lado - hh) / 2, width: w, height: hh });
+              page.drawRectangle({ x: xq, y: yq, width: lado, height: lado, borderColor: rgb(0.8, 0.8, 0.82), borderWidth: 0.6 });
+            }
+            y -= lado + (ini + porLinha < n ? gap : pad);
+          }
+          fechaQuadro();
           y -= 6;
         }
         y -= 14;
@@ -4363,9 +4369,9 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
         body += `<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>${bordas(COR, 6)}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="4819"/><w:gridCol w:w="4819"/></w:tblGrid>
           <w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${cel(p(run('EXIGIDO NO EDITAL', { b: true, cor: COR, sz: 16 })), 4819, 'F3F3F3')}${cel(p(run('PRODUTO COTADO', { b: true, cor: COR, sz: 16 })), 4819, 'F3F3F3')}</w:tr>
           <w:tr>${cel(esq, 4819)}${cel(dir, 4819)}</w:tr></w:tbl>`;
-        const fotos = ((o.imagens || {})[ln.id] || []).slice(0, 4);
+        const fotos = ((o.imagens || {})[ln.id] || []).slice(0, 6);
         if (fotos.length) {
-          const n = fotos.length, lado = Math.min(Math.floor((CW_EMU - 250000 * n) / n), n === 1 ? 2900000 : n === 2 ? 2650000 : 2000000), w = lado, h = lado;
+          const n = fotos.length, lado = Math.min(Math.floor((CW_EMU - 250000 * Math.min(n, 2)) / Math.min(n, 2)), n === 1 ? 2900000 : 2650000), w = lado, h = lado;
           body += p('', esp(0, 0)) + `<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>${bordas(COR, 6)}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="9638"/></w:tblGrid>
           <w:tr><w:trPr><w:cantSplit/></w:trPr>${cel(p(run(n > 1 ? 'IMAGENS ILUSTRATIVAS' : 'IMAGEM ILUSTRATIVA', { b: true, cor: COR, sz: 16 })), 9638, 'F3F3F3')}</w:tr>
           <w:tr><w:trPr><w:cantSplit/></w:trPr>${cel(p(fotos.map((u) => imagem(u, w, h)).join('<w:r><w:t xml:space="preserve">   </w:t></w:r>'), jc('center') + esp(120, 120)), 9638)}</w:tr></w:tbl>`;
@@ -7877,7 +7883,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
           // PNG para manter o fundo transparente; reduz o tamanho até ficar leve para sincronizar
           const gera = (L) => { const c2 = document.createElement('canvas'); c2.width = L; c2.height = L; desenhar(c2.getContext('2d'), L); return c2.toDataURL('image/png'); };
           let out = gera(900);
-          for (const L of [800, 700, 600, 520, 450, 400, 360, 320]) { if (out.length <= 230000) break; out = gera(L); }
+          for (const L of [800, 700, 600, 520, 450, 400, 360, 320]) { if (out.length <= 150000) break; out = gera(L); }
           w.remove(); resolve(out);
         });
       };
@@ -7888,7 +7894,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
     try {
       const arr = (await fotosDoItem(id)).slice();
       let novas = 0;
-      for (let k = 0; k < files.length; k++) { if (arr.length >= 4) { toast('Máximo de 4 fotos por item'); break; } const u = await fotoCatalogo(files[k], k + 1, files.length); if (u) { arr.push(u); novas += 1; } }
+      for (let k = 0; k < files.length; k++) { if (arr.length >= 6) { toast('Máximo de 6 fotos por item'); break; } const u = await fotoCatalogo(files[k], k + 1, files.length); if (u) { arr.push(u); novas += 1; } }
       if (!novas) return;
       await gravarFotos(id, arr); preencherFotosCatalogo(); toast(Cloud.user ? 'Foto incluída e sincronizada' : 'Foto incluída (entre na conta em Config para sincronizar)');
     } catch (e) { toast(e.message || 'Não foi possível usar essa imagem'); }
