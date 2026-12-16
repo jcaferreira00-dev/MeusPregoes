@@ -1879,7 +1879,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.196.0';
+  const APP_VERSION = '1.197.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -4849,6 +4849,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
           const atual = store.get().pregoes.find((x) => x.id === p.id);
           if (!atual || !precisa(atual)) continue;
           store.upsertPregao({ id: p.id, km: r.km, tempoMin: r.min, kmOrigem: origemSig(p), viagens: C.n0(atual.viagens) > 0 ? atual.viagens : 1, kmAuto: true });
+          AutoKm.falhou.add(p.id);   // v1.197.0: uma vez por pregão por sessão; registro com updatedAt à frente (JSON) fazia a sincronização desfazer o km e o app recalcular sem parar
           feitos.push(cidadeFmt(p.cidadeUf) + ' ' + C.numBR(r.km, 0) + ' km');
         } catch (e) { AutoKm.falhou.add(p.id); if (/empresa|Curitiba/i.test(String(e && e.message))) { toast(e.message); break; } }
       }
