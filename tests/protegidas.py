@@ -83,7 +83,7 @@ with sync_playwright() as p:
       const p={id:'z',numero:'9/2026',pagamentoDias:15,pdfOpts:{validade:90,prazoEntrega:'5 dias',desc:{tabela:true,tituloTexto:'EDITAL',blocos:[{titulo:'CL',texto:'t'}]},documentos:[{titulo:'D'}],anonima:true}};
       const o=C.resolverPdfOpts(p,cfg,'inicial'), f=C.resolverPdfOpts(p,cfg,'final');
       return [o.pagamento,o.validade,o.prazoEntrega,o.desc.tabela,o.desc.tituloTexto,o.documentos.length,o.desc.blocos.map(b=>b.titulo).join('|'),o.anonima,f.anonima];}""")
-    ok(rp == ['15 dias', 90, '5 dias', False, 'PROPOSTA DE PREÇOS', 0, 'Preços|Condições do edital|Produtos|Garantia|Entrega|Enquadramento|Representante legal', True, False], 'Proposta: modelo padrão para todos (só as condições do pregão valem; sem cláusulas/declarações do edital) %s' % rp)
+    ok(rp == ['15 dias', 90, '5 dias', False, 'PROPOSTA DE PREÇOS', 0, 'Preços|Custos trabalhistas (art. 63, § 1º)|Condições do edital|Produtos|Garantia|Entrega|Enquadramento|Representante legal', True, False], 'Proposta: modelo padrão para todos (só as condições do pregão valem; sem cláusulas/declarações do edital) %s' % rp)
     gr = pg.evaluate("""()=>{const C=window.Core;const g=(po)=>C.resolverPdfOpts({id:'g',numero:'1/2026',pdfOpts:po},{proposta:{},empresa:{}},'inicial').desc.blocos.find(b=>b.titulo==='Garantia').texto;
       return [g({garantia:'12 meses'}),g({})];}""")
     ok('garantia de 12 meses' in gr[0] and 'garantia legal' in gr[1], 'Proposta: campo Garantia do pregão (12 meses) e frase padrão quando vazio')

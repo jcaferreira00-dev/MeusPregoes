@@ -1879,7 +1879,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
 (function (root) {
   'use strict';
 
-  const APP_VERSION = '1.193.0';
+  const APP_VERSION = '1.194.0';
   // "ganhar" é por item (botão Venci no item), não um status do pregão. 'Ganhou' antigo continua sendo lido (dados de antes).
   // Status do pregão (decisão do João, 11/11/2026): padrão da BLL + os dele (Falta dados, Analisando, Empenho, Concluído, Desisti).
   // O que muda nas contas e no Dashboard é ter ou não item Venci (pst.ganho), não o nome do status.
@@ -2512,6 +2512,7 @@ html body .pq-grid .pcard .m-count.urg { background: transparent !important; col
   // costumam pedir no texto da proposta vira estas frases fixas, cada uma com chavinha. [chave, título, texto, ligada]
   const DECL_PROPOSTA = [
     ['precos', 'Preços', 'Nos preços ofertados estão incluídas todas as despesas com tributos, fretes, embalagens, seguros, encargos e demais custos necessários ao fornecimento, nada mais podendo ser cobrado além do valor proposto.', true],
+    ['trabalhista', 'Custos trabalhistas (art. 63, § 1º)', 'Declaramos, para fins de participação no certame, e em atendimento ao disposto no § 1º do art. 63 da Lei nº 14.133/2021, que a proposta econômica apresentada compreende a integralidade dos custos necessários para atendimento de todos os direitos trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas de trabalho e nos termos de ajustamento de condutas vigentes na data de entrega da proposta.', true],
     ['edital', 'Condições do edital', 'Declaramos que conhecemos e aceitamos todas as condições do edital do Pregão Eletrônico nº {numero} e de seus anexos, e que os produtos ofertados atendem a todas as especificações exigidas no Termo de Referência.', true],
     ['produtos', 'Produtos', 'Os produtos ofertados são novos, de primeira qualidade, sem uso e serão entregues em suas embalagens originais, nas quantidades, prazos e locais definidos no edital.', true],
     ['garantia', 'Garantia', 'Os produtos têm garantia conforme o edital e, no mínimo, a garantia legal do Código de Defesa do Consumidor, contada do recebimento definitivo; substituiremos sem custo o que apresentar defeito ou estiver fora da especificação.', true],
