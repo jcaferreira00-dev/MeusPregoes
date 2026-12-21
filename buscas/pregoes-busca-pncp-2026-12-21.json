@@ -44,21 +44,22 @@
    "id": "pz_rio_branco_do_ivai_disp_45_2026",
    "numero": "Disp. 45/2026",
    "orgao": "Prefeitura Municipal de Rio Branco do Ivaí",
-   "plataforma": "",
+   "plataforma": "BNC",
    "cidadeUf": "Rio Branco do Ivaí/PR",
    "prazoPropostas": "2026-12-23T08:00",
    "sessao": "2026-12-23T08:00",
-   "status": "Falta dados",
+   "status": "Desisti",
    "tipoCompra": "Aquisição",
    "km": 208,
    "tempoMin": 310,
    "viagens": 1,
    "link": "https://pncp.gov.br/app/editais/01612413000190/2026/90",
    "linkLicitacao": "https://pncp.gov.br/app/editais/01612413000190/2026/90",
-   "obs": "Busca PNCP 21/12/2026: dispensa, material permanente das emendas impositivas, 12 itens, ~R$ 61,6 mil (estante de aço, bebedouro 100 L, computador, impressora, ar-condicionado split, cadeiras, mesas, foco auxiliar, cuba rim e seladora). PRAZO CURTO: 23/12 às 08:00. Publicado por Elotech (não recebe proposta): ver no aviso/edital como a proposta é enviada; plataforma vazia.",
+   "obs": "BNC: plataforma paga, sem cadastro (informado pelo João em 21/12/2026). Dispensa, material permanente das emendas, 12 itens, ~R$ 61,6 mil. Não analisado.",
    "createdAt": 1797865432740,
-   "updatedAt": 1797865432740,
-   "deleted": false
+   "updatedAt": 1797866000676,
+   "deleted": false,
+   "modalidade": "Dispensa"
   }
  ],
  "itens": []
