@@ -4,6 +4,7 @@ O Firebase falso guarda os documentos num servidor local e faz transações de v
 import json, os, re, sys, threading, time, copy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from _dados import SEMEAR, LER
 
 APP = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'index.html'))
 UID = 'u-teste'
@@ -113,7 +114,7 @@ with sync_playwright() as p:
         for h in ['**/nominatim.openstreetmap.org/**', '**/router.project-osrm.org/**', '**/api.bcb.gov.br/**']: ctx.route(h, lambda r: r.abort())
         pg = ctx.new_page(); pg.on('pageerror', lambda e: erros.append(nome + ': ' + str(e)))
         pg.goto(APP)
-        pg.evaluate("(s)=>{localStorage.clear(); if(s) localStorage.setItem('mp.state.v1',s)}", json.dumps(estado) if estado else None)
+        pg.evaluate("async (s)=>{localStorage.clear(); await (" + SEMEAR + ")(s)}", json.dumps(estado) if estado else None)
         pg.reload(); return ctx, pg
 
     # ---- 1. migração: a nuvem só tem a ficha antiga (como hoje) ----

@@ -629,7 +629,7 @@ const Nuvem = (() => {
       const app = a.initializeApp(cfg), auth = au.getAuth(app), db = fs.getFirestore(app);
       F = { au, fs, auth, db };
       au.onAuthStateChanged(auth, (u) => { user = u; estado = u ? 'ok' : 'login'; $('#btnConta').hidden = !u; render(); if (u) { sync(false); ouvir(); lerMeus(false); } else { if (ouvindo) ouvindo(); ouvindo = null; st('Fora da conta'); } });
-    } catch (e) { estado = temLocal() ? 'semnet' : 'offline'; st('Sem internet', 'err'); lerMeusLocal(); render(); }
+    } catch (e) { estado = temLocal() ? 'semnet' : 'offline'; st('Sem internet', 'err'); lerMeusLocal().then(() => render()); }
   }
   function mesclar(a, b) {
     const out = { at: Math.max(a.at || 0, b.at || 0) }; let mudouA = false, mudouB = false;
@@ -651,15 +651,24 @@ const Nuvem = (() => {
   function ouvir() { if (ouvindo) return; ouvindo = F.fs.onSnapshot(ref(), (s) => { if (!s.exists() || s.metadata.hasPendingWrites) return; const m = mesclar(OVER, JSON.parse(s.data().json || '{}')); if (m.mudouA) { OVER = Object.assign(vazio(), m.out); save(); MEU_IDX = null; VENC_IDX = null; render(); } if (m.mudouB) agendar(); }, () => {}); }
   function agendar() { if (!user) return; clearTimeout(tmr); st('Alterado…', 'run'); tmr = setTimeout(() => sync(false), 1500); }
   // Meus Pregões: lê da mesma conta (índice + uma ficha por pregão), só leitura; sem nuvem, tenta o aparelho
-  function lerMeusLocal() { try { const d = JSON.parse(localStorage.getItem('mp.state.v1') || 'null'); if (d && d.pregoes) { MEUS = { pregoes: d.pregoes, itens: d.itens || [], fonte: 'este aparelho' }; MEU_IDX = null; VENC_IDX = null; } } catch (e) { /* */ } }
+  const lerAparelho = () => new Promise((ok) => {
+    const doLS = () => { try { return JSON.parse(localStorage.getItem('mp.state.v1') || 'null'); } catch (e) { return null; } };
+    try {
+      const r = indexedDB.open('mp.dados', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onerror = () => ok(doLS());
+      r.onsuccess = () => { const db = r.result; const g = db.transaction('kv').objectStore('kv').get('mp.state.v1'); g.onsuccess = () => { db.close(); ok(g.result || doLS()); }; g.onerror = () => { db.close(); ok(doLS()); }; };
+    } catch (e) { ok(doLS()); }
+  });
+  async function lerMeusLocal() { try { const d = await lerAparelho(); if (d && d.pregoes) { MEUS = { pregoes: d.pregoes, itens: d.itens || [], fonte: 'este aparelho' }; MEU_IDX = null; VENC_IDX = null; } } catch (e) { /* */ } }
   async function lerMeus(avisar) {
     try {
       const si = await F.fs.getDoc(F.fs.doc(F.db, 'pregoesmei_idx', user.uid));
-      if (!si.exists()) { lerMeusLocal(); render(); return; }
+      if (!si.exists()) { await lerMeusLocal(); render(); return; }
       const ks = (si.data().pz || []).map((x) => x.k), pregoes = [], itens = [];
       await Promise.all(ks.map(async (k) => { const s = await F.fs.getDoc(F.fs.doc(F.db, 'pregoesmei_pz_' + k, user.uid)); if (!s.exists()) return; const d = s.data(); if (d.pregao) pregoes.push(d.pregao); (d.itens || []).forEach((i) => itens.push(i)); }));
       MEUS = { pregoes, itens, fonte: 'sua nuvem' }; MEU_IDX = null; VENC_IDX = null; render();
-    } catch (e) { lerMeusLocal(); render(); if (avisar) alert('Não consegui ler o Meus Pregões da nuvem: ' + e.message); }
+    } catch (e) { await lerMeusLocal(); render(); if (avisar) alert('Não consegui ler o Meus Pregões da nuvem: ' + e.message); }
   }
   function conta() { if (!F || !user) return; if (confirm('Sair da conta? Os dados deste aparelho são apagados (continuam na sua nuvem).')) { OVER = vazio(); MEUS = null; try { localStorage.removeItem(LS); } catch (e) { /* */ } F.au.signOut(F.auth); } }
   async function entrar(d) { if (!F) return alert('Sem conexão com a nuvem agora.'); try { await F.au.signInWithEmailAndPassword(F.auth, (d.email || '').trim(), d.senha || ''); } catch (e) { alert('Não entrou: confira o e-mail e a senha (' + e.code + ').'); } }

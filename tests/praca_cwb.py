@@ -1,6 +1,7 @@
 """Praça Curitiba (v1.169.0): visão do João x visão de Curitiba, acerto e despesas. Rodar: python3 tests/praca_cwb.py (SHOTS_DIR=pasta para guardar as telas)."""
 import json, sys, time, os
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from _dados import SEMEAR, LER
 APP = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'index.html'))
 OUT = os.environ.get('SHOTS_DIR') or None
 t = int(time.time() * 1000)
@@ -28,7 +29,7 @@ with sync_playwright() as p:
     for h in ['**/gstatic.com/**','**/nominatim.openstreetmap.org/**','**/router.project-osrm.org/**']: pg.route(h, lambda r: r.abort())
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.on('console', lambda m: erros.append('console: '+m.text) if m.type=='error' and 'Failed to load resource' not in m.text and 'net::' not in m.text else None)
-    pg.goto(APP); pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s)}", json.dumps(st))
+    pg.goto(APP); pg.evaluate(SEMEAR, json.dumps(st))
     def tab(t): pg.evaluate("(t)=>localStorage.setItem('mp.ui',JSON.stringify({tab:t}))", t); pg.reload(); pg.wait_for_timeout(900)
     # ---- visão do João
     tab('painel'); txt = pg.inner_text('#main')

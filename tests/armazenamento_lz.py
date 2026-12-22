@@ -14,6 +14,7 @@ for k in ('pregoes', 'itens'):
 LS = "()=>localStorage.getItem('mp.state.v1')"
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
+    pg.add_init_script("Object.defineProperty(window, 'indexedDB', {value: undefined, configurable: true})")   # sem IndexedDB: reserva
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(APP); pg.evaluate("(s)=>{localStorage.clear();localStorage.setItem('mp.state.v1',s)}", json.dumps(st)); pg.reload(); pg.wait_for_timeout(800)
     plano = len(pg.evaluate(LS)); print('  JSON puro:', plano, 'caracteres,', len(st['itens']), 'itens')

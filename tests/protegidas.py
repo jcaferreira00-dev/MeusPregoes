@@ -2,6 +2,7 @@
 Se alguma falhar, NÃO publicar: alguma coisa que o João usa sumiu."""
 import json, sys, time, os
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from _dados import SEMEAR, LER
 APP = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'index.html'))
 t = int(time.time() * 1000)
 P = lambda **k: dict(dict(cidadeUf='Tibagi/PR', plataforma='BLL', status='Analisando', viagens=1, pedagio=0, createdAt=t, updatedAt=t, deleted=False), **k)
@@ -22,7 +23,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1500, 'height': 950})
     for h in ['**/gstatic.com/**', '**/nominatim.openstreetmap.org/**', '**/router.project-osrm.org/**']: pg.route(h, lambda r: r.abort())
     pg.on('pageerror', lambda e: erros.append(str(e)))
-    pg.goto(APP); pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s)}", json.dumps(st))
+    pg.goto(APP); pg.evaluate(SEMEAR, json.dumps(st))
     for vw in [(1500, 950), (960, 1000), (390, 844)]:
         pg.set_viewport_size({'width': vw[0], 'height': vw[1]})
         for tab in ['painel', 'pregoes', 'itens', 'acomp', 'pdf', 'config']:
@@ -63,7 +64,7 @@ with sync_playwright() as p:
     pg.click('[data-act=novo-pregao]'); pg.wait_for_timeout(700)
     pg.fill('[name=numero]', '99/2026'); pg.fill('[name=orgao]', 'Teste'); pg.fill('[name=km]', '')
     pg.click('.sheet button[type=submit]'); pg.wait_for_timeout(600)
-    salvo = any(x['numero'] == '99/2026' for x in json.loads(pg.evaluate("()=>localStorage.getItem('mp.state.v1')"))['pregoes'])
+    salvo = any(x['numero'] == '99/2026' for x in json.loads(pg.evaluate(LER))['pregoes'])
     ok(not salvo, 'Cadastro do pregão: não salva sem km')
     ex = pg.evaluate("()=>{const p=window.__app.store.get().pregoes.find(x=>x.id==='p1');return [p.obs,p.exigencias]}")
     ok(ex[0] == 'Ligar antes\nExigências: SICAF e CND estadual' and not ex[1], 'Exigências juntadas às Observações (F82), sem perder o texto')
@@ -100,7 +101,7 @@ with sync_playwright() as p:
     ok(u[0] == u[1], 'Selic automática não muda a data da config')
     # Modo pregão (07/11/2026): botão só com status "Proposta enviada"; abre janela com piso e trava abaixo do piso
     stm = json.loads(json.dumps(st)); stm['pregoes'][0]['status'] = 'Proposta enviada'
-    pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s);localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stm)); pg.reload(); pg.wait_for_timeout(800)
+    pg.evaluate("async (s)=>{await (" + SEMEAR + ")(s); localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stm)); pg.reload(); pg.wait_for_timeout(800)
     pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(700)
     btn = pg.query_selector('[data-act=modo-pregao]'); ok(btn is not None, 'Modo pregão: botão aparece com o pregão em Proposta enviada')
     if btn:
@@ -121,30 +122,30 @@ with sync_playwright() as p:
     ok(ra == [True, 9.5, False], 'Modo pregão: Venci grava lance final e vence; Já foi marca não ganho (proposta final só com vencidos) %s' % ra)
     pg.evaluate("()=>{localStorage.setItem('mp.modo.fila',JSON.stringify([{k:'3',id:'a',res:'',lance:null}]));window.dispatchEvent(new Event('focus'))}"); pg.wait_for_timeout(400)
     ok(pg.evaluate("()=>window.__app.store.get().itens.find(x=>x.id==='a').ganhou") is None, 'Modo pregão: Reabrir volta o item para aguardando')
-    pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s)}", json.dumps(st)); pg.reload(); pg.wait_for_timeout(500)
+    pg.evaluate(SEMEAR, json.dumps(st)); pg.reload(); pg.wait_for_timeout(500)
     pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(600)
     ok(pg.query_selector('[data-act=modo-pregao]') is not None, 'Modo pregão: botão aparece em pregão viável de qualquer status ativo')
     std = json.loads(json.dumps(st))
     for _i in std['itens']:
         if _i['pregaoId'] == 'p1': _i['semLance'] = True
-    pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s)}", json.dumps(std)); pg.reload(); pg.wait_for_timeout(500)
+    pg.evaluate(SEMEAR, json.dumps(std)); pg.reload(); pg.wait_for_timeout(500)
     pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(600)
     ok(pg.query_selector('[data-act=modo-pregao]') is None, 'Modo pregão: botão não aparece sem nenhum item na disputa')
     # Compras.gov (24/11/2026, v1.174.0): selo na etiqueta do cartão e UASG ao lado do tipo no topo do pregão; BLL com selo verde; outras plataformas com selo roxo e o nome
     stc = json.loads(json.dumps(st)); stc['pregoes'][0]['plataforma'] = 'Compras.gov.br'; stc['pregoes'][0]['uasg'] = '987763'
     pg.set_viewport_size({'width': 1500, 'height': 950})
-    pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s);localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stc)); pg.reload(); pg.wait_for_timeout(800)
+    pg.evaluate("async (s)=>{await (" + SEMEAR + ")(s); localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stc)); pg.reload(); pg.wait_for_timeout(800)
     # v1.187.0 (pedido do João, 14/12/2026): o selo de plataforma saiu do cartão (poluía); fica no topo do pregão e no alerta "Pregão hoje"
     ok(pg.query_selector('[data-id=p1] .plat-tab') is None, 'Selo de plataforma não polui o cartão (v1.187.0)')
     pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(600)
     ok('UASG 987763' in pg.inner_text('.hero-tags') and 'Compras.gov' in pg.inner_text('.hero-tags'), 'Compras.gov: topo do pregão mostra UASG e selo ao lado do tipo')
     stb = json.loads(json.dumps(stc)); stb['pregoes'][0]['plataforma'] = 'BLL'; stb['pregoes'][0]['uasg'] = ''
-    pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s);localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stb)); pg.reload(); pg.wait_for_timeout(800)
+    pg.evaluate("async (s)=>{await (" + SEMEAR + ")(s); localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stb)); pg.reload(); pg.wait_for_timeout(800)
     pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(600)
     ok('BLL' in pg.inner_text('.hero-tags'), 'Selo BLL no topo do pregão (sem UASG)')
     pg.evaluate("()=>localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))")
     stx = json.loads(json.dumps(stb)); stx['pregoes'][0]['plataforma'] = 'Licitanet'
-    pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s);localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stx)); pg.reload(); pg.wait_for_timeout(800)
+    pg.evaluate("async (s)=>{await (" + SEMEAR + ")(s); localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))}", json.dumps(stx)); pg.reload(); pg.wait_for_timeout(800)
     pg.evaluate("()=>document.querySelector('[data-act=abrir-pregao][data-id=p1]').click()"); pg.wait_for_timeout(600)
     ok('Licitanet' in pg.inner_text('.hero-tags'), 'Selo de outra plataforma mostra o nome dela no topo do pregão')
     b.close()

@@ -124,9 +124,20 @@ function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch
 /* ---------- dados do app ---------- */
 const S = { state: null, origem: '', appVersion: '', swVersion: '', texto: '', erros: [], uso: lsGet('dep.uso', {}), dec: lsGet('dep.decisoes', {}), insp: false };
 function frWin() { try { return $('#fr').contentWindow; } catch (e) { return null; } }
+// dados do app no IndexedDB (v1.198.0 do app)
+let DISCO = null;
+const lerDisco = () => new Promise((ok) => {
+  try {
+    const r = indexedDB.open('mp.dados', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onerror = () => ok();
+    r.onsuccess = () => { const db = r.result; const g = db.transaction('kv').objectStore('kv').get('mp.state.v1'); g.onsuccess = () => { DISCO = g.result || null; db.close(); ok(); }; g.onerror = () => { db.close(); ok(); }; };
+  } catch (e) { ok(); }
+});
 function lerEstado() {
   const w = frWin();
   try { if (w && w.__app && w.__app.store) { S.state = w.__app.store.get(); S.origem = 'app aberto aqui ao lado'; return; } } catch (e) { /* tenta o armazenamento */ }
+  if (DISCO) { S.state = DISCO; S.origem = 'dados deste navegador'; return; }
   try { const r = localStorage.getItem('mp.state.v1'); if (r) { S.state = JSON.parse(r); S.origem = 'dados deste navegador'; return; } } catch (e) { /* nada */ }
   if (!S.state) { S.state = { pregoes: [], itens: [], config: {} }; S.origem = 'sem dados (carregue um backup)'; }
 }
@@ -393,7 +404,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------- partida ---------- */
 (async function () {
-  setupFiltros(); await lerCodigo(); lerEstado(); renderTudo();
+  setupFiltros(); await lerCodigo(); await lerDisco(); lerEstado(); renderTudo();
   $('#fr').addEventListener('load', () => setTimeout(ligarFrame, 600));
   // aberto em outra guia pelo app: Fechar fecha a guia; se não der (aberto direto), volta para o app
   { const v = document.getElementById('voltarApp'); if (v) v.addEventListener('click', (e) => { e.preventDefault(); window.close(); setTimeout(() => { location.href = '../'; }, 200); }); }

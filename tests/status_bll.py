@@ -2,6 +2,7 @@
 Confere a conversão dos nomes antigos, selo/borda verde com item Venci em qualquer status, encerrados sem ganho e o Dashboard."""
 import json, sys, time, os
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from _dados import SEMEAR, LER
 APP = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'index.html'))
 t = int(time.time() * 1000)
 P = lambda **k: dict(dict(cidadeUf='Tibagi/PR', plataforma='BLL', status='Analisando', viagens=1, pedagio=0, km=100, tipoCompra='Aquisição', createdAt=t, updatedAt=t, deleted=False), **k)
@@ -27,7 +28,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1500, 'height': 950})
     for h in ['**/gstatic.com/**', '**/nominatim.openstreetmap.org/**', '**/router.project-osrm.org/**']: pg.route(h, lambda r: r.abort())
     pg.on('pageerror', lambda e: erros.append(str(e)))
-    pg.goto(APP); pg.evaluate("(s)=>{localStorage.setItem('mp.state.v1',s)}", json.dumps(st))
+    pg.goto(APP); pg.evaluate(SEMEAR, json.dumps(st))
     pg.evaluate("()=>localStorage.setItem('mp.ui',JSON.stringify({tab:'pregoes'}))"); pg.reload(); pg.wait_for_timeout(1000)
     S = pg.evaluate("()=>Object.fromEntries(window.__app.store.get().pregoes.map(p=>[p.id,p.status]))")
     ok(S['old_pe'] == 'Enviada' and S['old_pd'] == 'Homologado' and S['an'] == 'Cotando' and S['des'] == 'Anulado' and S['old_fa'] == 'Empenho', 'Nomes antigos viram o padrão BLL ' + str(S))

@@ -3,6 +3,7 @@ Rodar: python3 tests/canal_cwb.py   (reaproveita o servidor falso do teste de si
 import json, os, re, sys, threading, time, copy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from _dados import SEMEAR, LER
 
 APP = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'index.html'))
 UID = 'u-teste'
@@ -104,7 +105,7 @@ with sync_playwright() as p:
         for _ in range(3):
             try:
                 pg.wait_for_load_state('load'); time.sleep(0.4)
-                pg.evaluate("(s)=>{localStorage.clear(); if(s) localStorage.setItem('mp.state.v1',s)}", json.dumps(est) if est else None)
+                pg.evaluate("async (s)=>{localStorage.clear(); await (" + SEMEAR + ")(s)}", json.dumps(est) if est else None)
                 pg.reload(); break
             except Exception: time.sleep(1)
         time.sleep(1.5); return ctx, pg
