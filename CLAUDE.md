@@ -438,7 +438,7 @@ filtro, raio, ramos ou o que já foi analisado. Se precisar mudar uma regra, mud
 - Distância: usar a tabela "Km de estrada (OSRM)" abaixo. NÃO usar mais linha reta × 1,3 (decisão do João, 22/11/2026): ficava 15% a 60% abaixo da estrada real e o custo da viagem subia muito ao clicar em "Recalcular trajeto". Os "~N km" da lista de municípios são a estimativa antiga em linha reta, só para o raio da busca.
 
 **Km de estrada (OSRM), IDA E VOLTA a partir de Telêmaco Borba (centro), e tempo de carro — calculado em 22/11/2026 com a mesma rota do app (Nominatim + router.project-osrm.org). É esse o `km` e o `tempoMin` do JSON:**
-Telêmaco Borba 0 km/0 min; Siqueira Campos 311/299; Jardim Alegre 364/308; Ivaiporã 381/323; Prudentópolis 390/304; Ariranha do Ivaí 434/367; Imbaú 46/49; Tibagi 90/87; Curiúva 98/97; Ortigueira 105/101; Sapopema 146/142; Reserva 149/133; Figueira 151/146; Ventania 162/137; Rio Branco do Ivaí 208/310; Ibaiti 210/200; São Jerônimo da Serra 212/204; Castro 215/204; Mauá da Serra 218/182; Ipiranga 224/227; Japira 228/214; Rosário do Ivaí 234/275; Nova Santa Bárbara 241/232; Pinhalão 248/233; Faxinal 251/214; Jaboti 252/238; Congonhinhas 254/287; Ivaí 256/302; Santa Cecília do Pavão 259/249; Piraí do Sul 262/234; Conselheiro Mairinck 267/242; Arapoti 270/239; Tamarana 270/222; Tomazina 273/256; Cruzmaltina 277/238; Carambeí 285/225; Cândido de Abreu 295/270; Ponta Grossa 297/257; Santo Antônio do Paraíso 302/291; Grandes Rios 319/284.
+Telêmaco Borba 0 km/0 min; Siqueira Campos 311/299; Jardim Alegre 364/308; Ivaiporã 381/323; Prudentópolis 390/304; Ariranha do Ivaí 434/367; Imbaú 46/49; Tibagi 90/87; Curiúva 98/97; Ortigueira 105/101; Sapopema 146/142; Reserva 149/133; Figueira 151/146; Ventania 162/137; Rio Branco do Ivaí 208/310; Ibaiti 210/200; São Jerônimo da Serra 212/204; Castro 215/204; Mauá da Serra 218/182; Ipiranga 224/227; Japira 228/214; Rosário do Ivaí 234/275; Nova Santa Bárbara 241/232; Pinhalão 248/233; Faxinal 251/214; Jaboti 252/238; Congonhinhas 254/287; Ivaí 256/302; Santa Cecília do Pavão 259/249; Piraí do Sul 262/234; Conselheiro Mairinck 267/242; Arapoti 270/239; Tamarana 270/222; Tomazina 273/256; Cruzmaltina 277/238; Carambeí 285/225; Cândido de Abreu 295/270; Ponta Grossa 297/257; Santo Antônio do Paraíso 302/291; Grandes Rios 319/284; Guamiranga 352/275.
 (Entrega dentro de Telêmaco: o app calcula a partir do endereço da empresa; no JSON mandar 10 km.)
 
 **Municípios da busca — até ~150 km + Ponta Grossa (60; os 35 de antes e, no fim da lista, os 25 incluídos em 16/12/2026):**
@@ -510,6 +510,8 @@ Trazidos na busca PNCP de 21/12 (aguardando escolha): Imbaú PE 111 e 113; Rio B
 Vistos e descartados na busca de 21/12: Imbaú 110 e 112; Telêmaco 8/2027 (PCE 110), 9/2027, 10/2027 (PCE 111) e 11/2027 (PCE 112); Reserva Disp. 060; Cândido de Abreu 88 e 89; Arapoti PDE 40; Congonhinhas 30 e 31; UEPG Disp. 59; Ariranha do Ivaí 033; Prudentópolis 3/2027; Siqueira Campos DE 86 e 87.
 (Quando o João mandar um backup do app ou os PDFs de um pregão, atualizar esta lista.)
 
+Trazidos em 23/12 (avisos BLL): Ortigueira PE 127/2026 e Guamiranga PE 39/2026.
+
 ### Orientações adicionais do João
 - (nenhuma pendente; Ipiranga 78 e Rio Branco do Ivaí 36 foram trazidos de novo na busca de 29/10/2026)
 <!-- acrescentar aqui as novas orientações de busca -->
@@ -539,6 +541,7 @@ ou na lista "Já no app ou já descartados" — comparar por órgão + nº do pr
 | 13/12/2026 | PNCP via Chrome do João (refeita a pedido, só a região de Telêmaco), 35 municípios, pregões + dispensas até 12/02/2027 (112 compras, sem falhas) | nenhum: as mesmas 112 compras de 12/12, todas já trazidas ou descartadas | — |
 | 16/12/2026 | PNCP via Chrome do João (quarta, raio de ~150 km: 60 municípios), pregões + dispensas até 14/02/2027 (148 compras, sem falhas), itens de 32 candidatos | 8: Ibaiti PE 56; Ivaiporã PE 165; Ortigueira PE 125; Siqueira Campos PE 60 e 61; Prudentópolis 0000178; Jardim Alegre 059; Telêmaco 79 (= PCE 109) | buscas/2026-12-16.md + pregoes-busca-pncp-2026-12-16.json |
 | 21/12/2026 | PNCP pelo navegador do app (segunda, pedida pelo João junto com o e-mail da BLL de 16, 18 e 21/12 só para cruzar): 60 municípios, pregões + dispensas publicados de 16 a 21/12 com proposta aberta (23 compras, sem falhas), itens de 3 candidatos | 3: Imbaú PE 111 e 113; Rio Branco do Ivaí Disp. 45 (BNC = Desisti) | buscas/2026-12-21.md + pregoes-busca-pncp-2026-12-21.json |
+| 23/12/2026 | Consulta rápida aos avisos BLL do e-mail (14 a 23/12, pedida pelo João) + itens no PNCP dos 2 novos, pelo Chrome; importados no app | 2: Ortigueira PE 127; Guamiranga PE 39 | buscas/2026-12-23.md |
 
 
 ---
