@@ -1,0 +1,27 @@
+{
+ "pregoes": [
+  {
+   "id": "pz_ponta_grossa_199_2026",
+   "numero": "199/2026",
+   "orgao": "Prefeitura Municipal de Ponta Grossa",
+   "plataforma": "Portal de Compras Públicas",
+   "cidadeUf": "Ponta Grossa/PR",
+   "praca": "TB",
+   "prazoPropostas": "2027-01-25T08:00",
+   "sessao": "2027-01-25T08:30",
+   "status": "Desisti",
+   "modalidade": "Pregão",
+   "tipoCompra": "Aquisição",
+   "km": 297,
+   "tempoMin": 257,
+   "viagens": 1,
+   "link": "https://pncp.gov.br/app/editais/76175884000187/2026/551",
+   "linkLicitacao": "https://pncp.gov.br/app/editais/76175884000187/2026/551",
+   "obs": "Desisti: exige balanço patrimonial e DRE dos 2 últimos exercícios registrados, obrigatório independentemente do porte (edital 14.4.1.3.1), mais atestado nos lotes 17, 23, 24, 25, 27 e 37. Busca PNCP 25/12/2026: instrumentos musicais, som e ferramentas, 65 itens, R$ 204.930,90, por lote, exclusivo ME/EPP/MEI. Plataforma: Portal de Compras Públicas (precisa de cadastro).",
+   "createdAt": 1798244426425,
+   "updatedAt": 1798244426425,
+   "deleted": false
+  }
+ ],
+ "itens": []
+}

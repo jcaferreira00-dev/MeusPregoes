@@ -511,6 +511,8 @@ Vistos e descartados na busca de 21/12: Imbaú 110 e 112; Telêmaco 8/2027 (PCE 
 (Quando o João mandar um backup do app ou os PDFs de um pregão, atualizar esta lista.)
 
 Trazidos em 23/12 (avisos BLL): Ortigueira PE 127/2026 e Guamiranga PE 39/2026.
+Trazido na busca PNCP de 25/12: Ponta Grossa PE 199/2026 (Desisti: balanço obrigatório de todos os portes).
+Vistos e descartados na busca de 25/12: Manoel Ribas 79 (~3 h de ida) e 80; Congonhinhas 29; Prudentópolis 1/2027 e 2/2027; Jardim Alegre 060 e 061; Califórnia 79 a 83; Cândido de Abreu 90; Grandes Rios 56; Ortigueira 124 e 126; Imbituva 41 e 042; Ivaiporã 164 e 166; Rio Bom 47 e 48; Santo Antônio do Paraíso 52; Wenceslau Braz 34 e 38; Telêmaco 71/PCE 108 e 74/PCE 107.
 
 ### Orientações adicionais do João
 - (nenhuma pendente; Ipiranga 78 e Rio Branco do Ivaí 36 foram trazidos de novo na busca de 29/10/2026)
@@ -542,6 +544,7 @@ ou na lista "Já no app ou já descartados" — comparar por órgão + nº do pr
 | 16/12/2026 | PNCP via Chrome do João (quarta, raio de ~150 km: 60 municípios), pregões + dispensas até 14/02/2027 (148 compras, sem falhas), itens de 32 candidatos | 8: Ibaiti PE 56; Ivaiporã PE 165; Ortigueira PE 125; Siqueira Campos PE 60 e 61; Prudentópolis 0000178; Jardim Alegre 059; Telêmaco 79 (= PCE 109) | buscas/2026-12-16.md + pregoes-busca-pncp-2026-12-16.json |
 | 21/12/2026 | PNCP pelo navegador do app (segunda, pedida pelo João junto com o e-mail da BLL de 16, 18 e 21/12 só para cruzar): 60 municípios, pregões + dispensas publicados de 16 a 21/12 com proposta aberta (23 compras, sem falhas), itens de 3 candidatos | 3: Imbaú PE 111 e 113; Rio Branco do Ivaí Disp. 45 (BNC = Desisti) | buscas/2026-12-21.md + pregoes-busca-pncp-2026-12-21.json |
 | 23/12/2026 | Consulta rápida aos avisos BLL do e-mail (14 a 23/12, pedida pelo João) + itens no PNCP dos 2 novos, pelo Chrome; importados no app | 2: Ortigueira PE 127; Guamiranga PE 39 | buscas/2026-12-23.md |
+| 25/12/2026 | PNCP via Chrome do João (sexta, pedida por ele), 60 municípios, pregões + dispensas até 23/02/2027 (95 compras, sem falhas, uma consulta por vez com 2 a 3 s), itens de 6 candidatos | nenhum viável; Ponta Grossa PE 199 entra como Desisti (balanço) | buscas/2026-12-25.md + pregoes-busca-pncp-2026-12-25.json |
 
 
 ---
