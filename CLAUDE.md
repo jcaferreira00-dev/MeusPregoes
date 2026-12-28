@@ -513,6 +513,7 @@ Vistos e descartados na busca de 21/12: Imbaú 110 e 112; Telêmaco 8/2027 (PCE 
 Trazidos em 23/12 (avisos BLL): Ortigueira PE 127/2026 e Guamiranga PE 39/2026.
 Trazido na busca PNCP de 25/12: Ponta Grossa PE 199/2026 (Desisti: balanço obrigatório de todos os portes).
 Vistos e descartados na busca de 25/12: Manoel Ribas 79 (~3 h de ida) e 80; Congonhinhas 29; Prudentópolis 1/2027 e 2/2027; Jardim Alegre 060 e 061; Califórnia 79 a 83; Cândido de Abreu 90; Grandes Rios 56; Ortigueira 124 e 126; Imbituva 41 e 042; Ivaiporã 164 e 166; Rio Bom 47 e 48; Santo Antônio do Paraíso 52; Wenceslau Braz 34 e 38; Telêmaco 71/PCE 108 e 74/PCE 107.
+Vistos e descartados na busca de 28/12: Guamiranga 38 (alimentos); Rosário do Ivaí 44 (refeições). Nada novo na região.
 
 Reconferidos em 25/12/2026, item por item, ficha do anúncio contra o edital (lançado direto no app, pelo Chrome): Ivaiporã 165 (Cotando; proposta até 28/12 às 13:30), Imbaú 111, Imbaú 113, Ortigueira 125 e Ortigueira 127 (Falta dados, só com o que não achei). Guamiranga 39 = Desisti (balanço dos 2 últimos exercícios sem dispensa ao MEI, 1.4.1.1, e atestado em todos os lotes, 1.5.1). Ponta Grossa 199 = Desisti (balanço).
 LIÇÃO DE 25/12/2026: na cotação, abrir a ficha de CADA anúncio antes de lançar o custo. Das cotações de 19 e 21/12 feitas pelo primeiro resultado da busca, várias eram de outro produto (vaporizador no lugar de ferro, bola adulta no lugar da infantil, rede de 2 mm no lugar de 4 e 6 mm, travessa de 550 ml no lugar de 1,8 L), de usado ou de anúncio pausado. Conferir sempre: estado (novo ou usado), estoque, medidas, material, voltagem e se o kit é por unidade.
@@ -550,6 +551,7 @@ ou na lista "Já no app ou já descartados" — comparar por órgão + nº do pr
 | 21/12/2026 | PNCP pelo navegador do app (segunda, pedida pelo João junto com o e-mail da BLL de 16, 18 e 21/12 só para cruzar): 60 municípios, pregões + dispensas publicados de 16 a 21/12 com proposta aberta (23 compras, sem falhas), itens de 3 candidatos | 3: Imbaú PE 111 e 113; Rio Branco do Ivaí Disp. 45 (BNC = Desisti) | buscas/2026-12-21.md + pregoes-busca-pncp-2026-12-21.json |
 | 23/12/2026 | Consulta rápida aos avisos BLL do e-mail (14 a 23/12, pedida pelo João) + itens no PNCP dos 2 novos, pelo Chrome; importados no app | 2: Ortigueira PE 127; Guamiranga PE 39 | buscas/2026-12-23.md |
 | 25/12/2026 | PNCP via Chrome do João (sexta, pedida por ele), 60 municípios, pregões + dispensas até 23/02/2027 (95 compras, sem falhas, uma consulta por vez com 2 a 3 s), itens de 6 candidatos | nenhum viável; Ponta Grossa PE 199 entra como Desisti (balanço) | buscas/2026-12-25.md + pregoes-busca-pncp-2026-12-25.json |
+| 28/12/2026 | PNCP via Chrome do João (segunda, pedida por ele), 60 municípios, pregões + dispensas até 26/02/2027 (81 compras, sem falhas) + conferência pela publicação de 24 a 28/12 no PR | nenhum: nada novo na região desde 23/12 | buscas/2026-12-28.md |
 
 
 ---
