@@ -520,6 +520,8 @@ LIÇÃO DE 25/12/2026: na cotação, abrir a ficha de CADA anúncio antes de lan
 
 Recotação de 26/12/2026 (lançada direto no app): dos 22 itens que faltavam, 3 entraram na disputa (Ortigueira 125, itens 1, 27 e 38) e 19 ficaram fora (sem margem ou sem produto no varejo). Ortigueira 125 e 127 e Imbaú 111 e 113 sem pendência de cotação = Cotando.
 
+Etapa 3 (revisão) feita em 28/12/2026, lançada direto no app (marca, modelo, descritivo, fotos e `revisar`): Imbaú 111 (22 itens; item 29, peneira, fora por falta de produto conforme), Ortigueira 125 (17), Imbaú 113 (16) e Ortigueira 127 (19), todos em Cotando. Ivaiporã 165 = Desisti (decisão do João, 28/12). Registros do Inmetro NÃO conferidos na base (o site deu erro em 26/12).
+
 ### Orientações adicionais do João
 - (nenhuma pendente; Ipiranga 78 e Rio Branco do Ivaí 36 foram trazidos de novo na busca de 29/10/2026)
 <!-- acrescentar aqui as novas orientações de busca -->
